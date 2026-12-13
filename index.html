@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#faf7f2" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Family Table" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
+
+  <title>The Family Table — Menus, Swaps, Groceries &amp; Chef AI</title>
+  <meta name="description" content="Our custom family dinner app with 1-tap meal swapping, auto-updating grocery checklists, family ratings, and direct Chef AI feedback." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Sticky Editorial Masthead -->
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a href="#top" class="brand" onclick="setView('menu'); return false;">
+        <span class="brand-title">The Family Table</span>
+        <span class="brand-sub">Custom Family Kitchen · Low FODMAP</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <button type="button" class="nav-pill" data-view="menu" aria-current="page" onclick="setView('menu')">Menu &amp; Swaps</button>
+        <button type="button" class="nav-pill" data-view="groceries" onclick="setView('groceries')">Groceries (<span id="desktop-grocery-count">0</span>)</button>
+        <button type="button" class="nav-pill" data-view="reviews" onclick="setView('reviews')">Ratings (<span id="desktop-review-count">0</span>)</button>
+        <button type="button" class="nav-pill" data-view="ai" onclick="setView('ai')">✦ Chef AI</button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="sync-status-btn" class="sync-pill" onclick="openSyncModal()" title="Live iPhone &amp; AI Cloud Sync">
+          <span class="sync-dot"></span>
+          <span id="sync-status-label">Sync</span>
+        </button>
+        <button type="button" id="header-share-btn" class="share-btn" onclick="shareWebsite()">
+          <span>Share</span>
+          <span aria-hidden="true">↗</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Week Switcher Bar -->
+    <div class="week-bar">
+      <div class="week-bar-inner">
+        <div id="week-tabs-container" class="week-tabs" role="tablist" aria-label="Select week"></div>
+        <span id="week-meta-label" class="week-meta-label">Tap ⇄ Swap on any night to change dinners</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+
+    <!-- VIEW 1: 7-DAY EDITORIAL MENU & SWAPPER -->
+    <section id="view-menu" class="view-section active" aria-label="Weekly Dinner Menu">
+      <article class="hero">
+        <div class="hero-media">
+          <img id="hero-img" src="images/w2_sun.jpg" alt="Featured Sunday dinner" />
+        </div>
+        <div class="hero-content">
+          <div id="hero-kicker" class="kicker">Week 2 · Sun–Sat</div>
+          <h1 id="hero-title" class="hero-title">Herb-butter pork tenderloin, cozy mild chili &amp; sizzling fajitas.</h1>
+          <p id="hero-desc" class="hero-desc"></p>
+          <div class="dietary-strip">
+            <span class="dietary-note">⇄ Swap Any Night (Auto-Updates Groceries)</span>
+            <span class="dietary-note">★ Tap Any Card to Rate</span>
+          </div>
+          <div class="hero-actions">
+            <button type="button" id="hero-primary-btn" class="btn-primary" onclick="openHeroRecipe()">Sunday’s Anchor Dish</button>
+            <button type="button" class="btn-secondary" onclick="openSwapModal(0)">⇄ Swap Sunday</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Compact Cook-Once-Eat-Twice Banner -->
+      <div id="prep-inline-banner" class="ai-banner"></div>
+
+      <div class="menu-controls">
+        <h2 class="section-heading">This Week’s Lineup</h2>
+        <div class="filter-bar" role="tablist" aria-label="Filter dinners">
+          <button type="button" class="filter-chip active" data-filter="all" onclick="setFilter('all')">All 7 Nights</button>
+          <button type="button" class="filter-chip" data-filter="quick" onclick="setFilter('quick')">Quick ≤25m</button>
+          <button type="button" class="filter-chip" data-filter="oven" onclick="setFilter('oven')">Oven</button>
+          <button type="button" class="filter-chip" data-filter="slow" onclick="setFilter('slow')">Slow Cooker</button>
+          <button type="button" class="filter-chip" data-filter="emerson" onclick="setFilter('emerson')">Emerson Hits</button>
+        </div>
+      </div>
+
+      <div id="meal-grid" class="meal-grid"></div>
+    </section>
+
+    <!-- VIEW 2: AUTO-COMPUTED GROCERY LIST -->
+    <section id="view-groceries" class="view-section" aria-label="Grocery List">
+      <div class="grocery-header">
+        <div>
+          <div id="grocery-kicker" class="kicker">Auto-Synced to Your 7 Active Dinners</div>
+          <h2 class="section-heading">Grocery List by Aisle</h2>
+          <div class="progress-wrap">
+            <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+            <span id="progress-label" class="progress-label">0 of 0 in cart</span>
+          </div>
+        </div>
+        <div class="grocery-actions">
+          <button type="button" class="btn-secondary" onclick="uncheckAll()">Reset</button>
+          <button type="button" class="btn-secondary" onclick="copyGroceryText()">Copy List</button>
+          <button type="button" class="btn-primary" onclick="shareWebsite()">Share to Wife’s iPhone</button>
+        </div>
+      </div>
+
+      <form class="add-item-form" onsubmit="addCustomItem(event)">
+        <input id="custom-item-input" class="add-item-input" type="text" placeholder="Add extra item (e.g., snacks, berries, coffee, paper towels)…" aria-label="Add custom grocery item" />
+        <button type="submit" class="btn-primary">Add</button>
+      </form>
+
+      <div id="aisle-grid" class="aisle-grid"></div>
+
+      <div class="pantry-box">
+        <h3>House &amp; Pantry Staples (Check Before Shopping)</h3>
+        <div id="pantry-pills" class="pantry-pills"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: RATINGS & TASTE BOOK -->
+    <section id="view-reviews" class="view-section" aria-label="Family Ratings and Notes">
+      <div class="grocery-header">
+        <div>
+          <div class="kicker">Family Taste Book · All 20 Recipes</div>
+          <h2 class="section-heading">Ratings &amp; Recipe Vault</h2>
+          <p style="margin:6px 0 0; color:var(--ink-secondary); font-size:0.9rem;">
+            Tap any recipe below to rate it, add notes for next time, or slot it onto this week’s menu.
+          </p>
+        </div>
+        <div class="grocery-actions">
+          <span id="reviews-count-label" style="font-size:0.82rem; color:var(--ink-muted); align-self:center;">0 rated</span>
+          <button type="button" class="btn-primary" onclick="setView('ai')">Send to Chef AI →</button>
+        </div>
+      </div>
+
+      <div id="review-cards" class="review-cards"></div>
+    </section>
+
+    <!-- VIEW 4: CHEF AI FEEDBACK & DIRECT SYNC HUB -->
+    <section id="view-ai" class="view-section" aria-label="Chef AI Feedback and Requests">
+      <div class="grocery-header">
+        <div>
+          <div class="kicker">Direct AI Connection</div>
+          <h2 class="section-heading">Feedback &amp; Next Week Requests</h2>
+          <p style="margin:6px 0 0; color:var(--ink-secondary); font-size:0.9rem;">
+            Drop notes anytime during the week — what worked, what Emerson ate, or cravings for next week. Your Chef AI reads these directly to build your next menu.
+          </p>
+        </div>
+        <div class="grocery-actions">
+          <button type="button" class="btn-secondary" onclick="openSyncModal()">Cloud Sync Settings</button>
+          <button type="button" class="btn-primary" onclick="copyFullSnapshotForAI()">Copy Snapshot for AI Chat</button>
+        </div>
+      </div>
+
+      <div id="chef-ai-banner" class="ai-banner">
+        <div>
+          <div class="kicker">Latest from Chef AI</div>
+          <div id="chef-banner-text" style="font-size:0.9rem; color:var(--ink); margin-top:3px;">
+            Weeks 1 &amp; 2 + 6 Swap Vault dinners are loaded! Swap any night on the Menu, rate meals after dinner, or leave requests below.
+          </div>
+        </div>
+      </div>
+
+      <form class="ai-composer" onsubmit="submitFeedback(event)">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+          <span style="font-size:0.8rem; font-weight:600; color:var(--ink-secondary);">Who’s leaving a note?</span>
+          <div id="author-pills" class="author-pills">
+            <button type="button" class="verdict-chip active" data-author="Husband" onclick="setFeedbackAuthor('Husband')">Husband</button>
+            <button type="button" class="verdict-chip" data-author="Wife" onclick="setFeedbackAuthor('Wife')">Wife</button>
+            <button type="button" class="verdict-chip" data-author="Emerson" onclick="setFeedbackAuthor('Emerson')">Emerson</button>
+          </div>
+        </div>
+
+        <div class="prompt-pills">
+          <button type="button" class="filter-chip" onclick="prefillPrompt('Build Week 3 around our 4–5 star Keepers and add 2 new sheet-pan or slow-cooker ideas: ')">+ Plan Week 3</button>
+          <button type="button" class="filter-chip" onclick="prefillPrompt('Schedule tweak for next week (busy nights): ')">+ Schedule Change</button>
+          <button type="button" class="filter-chip" onclick="prefillPrompt('Craving / new NYT Cooking dish to adapt Low-FODMAP: ')">+ Craving / New Dish</button>
+          <button type="button" class="filter-chip" onclick="prefillPrompt('Emerson update: ')">+ Emerson Note</button>
+        </div>
+
+        <textarea id="ai-feedback-input" class="notes-textarea" style="min-height:92px;"
+          placeholder="e.g., 'Loved the pork tenderloin and mild chili! Next week Thursday is super busy, let’s do slow cooker on Thursday and skip shrimp.'"></textarea>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+          <span id="ai-sync-hint" style="font-size:0.78rem; color:var(--ink-muted);">Saves to your family feed &amp; AI Inbox.</span>
+          <button type="submit" class="btn-primary">Save Note for Chef AI</button>
+        </div>
+      </form>
+
+      <div>
+        <h3 style="font-family:var(--font-serif); font-size:1.2rem; font-weight:500; margin:0 0 12px;">Queued Feedback &amp; Notes</h3>
+        <div id="feedback-feed" class="feed-list"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Recipe Detail & Rating Drawer -->
+  <div id="recipe-backdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-label="Recipe Details">
+    <div id="recipe-drawer-content" class="drawer"></div>
+  </div>
+
+  <!-- Swap Dinner Vault Modal -->
+  <div id="swap-backdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-label="Swap Dinner Vault">
+    <div id="swap-drawer-content" class="drawer"></div>
+  </div>
+
+  <!-- Cloud Sync Setup Modal -->
+  <div id="sync-backdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-label="Live Cloud Sync">
+    <div id="sync-drawer-content" class="drawer"></div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <button type="button" class="mobile-nav-btn active" data-view="menu" onclick="setView('menu')">
+      <span class="mobile-nav-icon" aria-hidden="true">🍽</span>
+      <span>Menu</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-view="groceries" onclick="setView('groceries')">
+      <span class="mobile-nav-icon" aria-hidden="true">✓</span>
+      <span>Shop (<span id="mobile-grocery-count">0</span>)</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-view="reviews" onclick="setView('reviews')">
+      <span class="mobile-nav-icon" aria-hidden="true">★</span>
+      <span>Ratings (<span id="mobile-review-count">0</span>)</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-view="ai" onclick="setView('ai')">
+      <span class="mobile-nav-icon" aria-hidden="true">✦</span>
+      <span>Chef AI</span>
+    </button>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
