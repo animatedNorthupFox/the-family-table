@@ -539,6 +539,7 @@ const PANTRY_STAPLES = [
 
 const STORAGE_KEY = 'family_table_v3_state';
 const SYNC_URL_KEY = 'family_table_sync_url';
+const DEFAULT_SYNC_URL = 'https://script.google.com/macros/s/AKfycbwYxr7ozyLDw6RsYx4-A3NOjw2VO_VITWpqiuNBY8n7sQJpUTxiciOk7B0r7tl5Pa7HDQ/exec';
 
 let state = {
   week: 'w2',
@@ -554,7 +555,7 @@ let state = {
   feedback: [],
   feedbackAuthor: 'Husband',
   aiOverrides: { customMeals: {}, customWeeks: {}, chefBanner: '' },
-  syncUrl: '',
+  syncUrl: DEFAULT_SYNC_URL,
   syncOnline: false,
   swapTargetIndex: 0,
   swapFilter: 'recommended'
@@ -597,8 +598,10 @@ function hasReviewContent(r) {
 function loadState() {
   try {
     const savedUrl = localStorage.getItem(SYNC_URL_KEY);
-    if (savedUrl) state.syncUrl = savedUrl;
-  } catch (e) {}
+    state.syncUrl = savedUrl || DEFAULT_SYNC_URL;
+  } catch (e) {
+    state.syncUrl = DEFAULT_SYNC_URL;
+  }
 
   // Check URL hash (#sync=...) for instant link sharing between phones
   if (window.location.hash && window.location.hash.startsWith('#sync=')) {
@@ -649,18 +652,23 @@ function saveToStorage() {
 }
 
 let pushTimer = null;
+let isPushing = false;
 function scheduleCloudPush(newFeedbackItem = null) {
   saveToStorage();
   if (!state.syncUrl) return;
   clearTimeout(pushTimer);
-  pushTimer = setTimeout(() => pushToCloud(newFeedbackItem), 350);
+  pushTimer = setTimeout(() => {
+    pushTimer = null;
+    pushToCloud(newFeedbackItem);
+  }, 350);
 }
 
 async function pullFromCloud(silent = false) {
-  if (!state.syncUrl) return;
+  if (!state.syncUrl || pushTimer || isPushing) return;
   try {
     const res = await fetch(state.syncUrl, { method: 'GET' });
     const data = await res.json();
+    if (pushTimer || isPushing) return;
     if (data && data.ok) {
       if (data.aiOverrides) state.aiOverrides = data.aiOverrides;
       if (data.state) applyExternalState(data.state);
@@ -685,6 +693,7 @@ async function pullFromCloud(silent = false) {
 
 async function pushToCloud(newFeedbackItem = null) {
   if (!state.syncUrl) return;
+  isPushing = true;
   try {
     const body = {
       state: {
@@ -709,6 +718,8 @@ async function pushToCloud(newFeedbackItem = null) {
   } catch (e) {
     state.syncOnline = false;
     updateSyncBadge();
+  } finally {
+    isPushing = false;
   }
 }
 
@@ -1673,6 +1684,15 @@ document.addEventListener('DOMContentLoaded', () => {
       closeRecipe();
       closeSwapModal();
       closeSyncModal();
+    }
+  });
+
+  // Auto-refresh when unlocking iPhone or switching back to the app (if no modal is open)
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      const anyModalOpen = ['recipe-backdrop', 'swap-backdrop', 'sync-backdrop']
+        .some((id) => document.getElementById(id).classList.contains('open'));
+      if (!anyModalOpen) pullFromCloud(true);
     }
   });
 });
