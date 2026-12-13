@@ -81,6 +81,21 @@ Respond ONLY with valid JSON matching this structure:
 """
 
 
+def parse_json_safely(raw: str, label: str = "response"):
+    cleaned = raw.strip()
+    if cleaned.startswith("```"):
+        lines = cleaned.splitlines()
+        if lines and lines[0].startswith("```"):
+            lines = lines[1:]
+        if lines and lines[-1].strip().startswith("```"):
+            lines = lines[:-1]
+        cleaned = "\n".join(lines).strip()
+    try:
+        return json.loads(cleaned)
+    except Exception as exc:
+        raise RuntimeError(f"Non-JSON {label}: {raw[:300]!r}") from exc
+
+
 def http_json(url, method="GET", payload=None, headers=None):
     hdrs = {"User-Agent": "TheFamilyTable-ChefWatcher/1.0", **(headers or {})}
     data = None
@@ -93,7 +108,7 @@ def http_json(url, method="GET", payload=None, headers=None):
             raw = resp.read().decode("utf-8")
             if not raw.strip():
                 raise RuntimeError(f"Empty response ({resp.status}) from {url}")
-            return json.loads(raw)
+            return parse_json_safely(raw, f"HTTP {resp.status} from {url}")
     except urllib.error.HTTPError as e:
         err_body = e.read().decode("utf-8", errors="replace")[:400]
         raise RuntimeError(f"HTTP {e.code} from {url}: {err_body}") from e
@@ -110,41 +125,31 @@ def call_low_tier_llm(user_payload: str) -> dict:
         }
         res = http_json(url, method="POST", payload=body)
         text = res["candidates"][0]["content"]["parts"][0]["text"]
-        return json.loads(text)
+        return parse_json_safely(text, "Gemini content")
 
     gh_token = os.environ.get("GITHUB_TOKEN", "").strip()
     if gh_token:
-        endpoints = [
-            ("https://models.github.ai/inference/chat/completions", "openai/gpt-4o-mini"),
-            ("https://models.inference.ai.azure.com/chat/completions", "gpt-4o-mini"),
-        ]
-        last_err = None
-        for url, model_name in endpoints:
-            try:
-                body = {
-                    "model": model_name,
-                    "temperature": 0.2,
-                    "response_format": {"type": "json_object"},
-                    "messages": [
-                        {"role": "system", "content": SYSTEM_PROMPT},
-                        {"role": "user", "content": user_payload},
-                    ],
-                }
-                res = http_json(
-                    url,
-                    method="POST",
-                    payload=body,
-                    headers={
-                        "Authorization": f"Bearer {gh_token}",
-                        "Accept": "application/json",
-                    },
-                )
-                content = res["choices"][0]["message"]["content"]
-                return json.loads(content)
-            except Exception as exc:
-                print(f"Endpoint {url} ({model_name}) failed: {exc}")
-                last_err = exc
-        raise RuntimeError(f"All GitHub Models endpoints failed: {last_err}")
+        url = "https://models.github.ai/inference/chat/completions"
+        body = {
+            "model": "openai/gpt-4o-mini",
+            "temperature": 0.2,
+            "messages": [
+                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "user", "content": user_payload},
+            ],
+        }
+        res = http_json(
+            url,
+            method="POST",
+            payload=body,
+            headers={
+                "Authorization": f"Bearer {gh_token}",
+                "Accept": "application/vnd.github+json",
+                "X-GitHub-Api-Version": "2022-11-28",
+            },
+        )
+        content = res["choices"][0]["message"]["content"]
+        return parse_json_safely(content, "GitHub Models content")
 
     raise RuntimeError("Neither GEMINI_API_KEY nor GITHUB_TOKEN is set.")
 
