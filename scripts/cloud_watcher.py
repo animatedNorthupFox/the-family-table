@@ -114,44 +114,141 @@ def http_json(url, method="GET", payload=None, headers=None):
         raise RuntimeError(f"HTTP {e.code} from {url}: {err_body}") from e
 
 
+DAY_ALIASES = {
+    "sunday": 0, "sun": 0,
+    "monday": 1, "mon": 1,
+    "tuesday": 2, "tue": 2, "tues": 2,
+    "wednesday": 3, "wed": 3, "weds": 3,
+    "thursday": 4, "thu": 4, "thur": 4, "thurs": 4,
+    "friday": 5, "fri": 5,
+    "saturday": 6, "sat": 6,
+}
+
+KEYWORD_TO_MEAL = [
+    (["eat out", "eating out", "night off", "going out", "restaurant", "no dinner", "skip dinner", "traveling"], "v_eatout"),
+    (["chowder", "potato soup", "creamy soup"], "v_chowder"),
+    (["wedding soup", "meatball soup", "soup"], "v_weddingsoup"),
+    (["chili"], "w2_wed"),
+    (["pizza", "tortilla pizza"], "v_pizzas"),
+    (["tender", "nugget", "chicken finger"], "v_tenders"),
+    (["teriyaki", "ground turkey"], "v_teriyaki"),
+    (["steak bite", "sirloin bite"], "v_steakbites"),
+    (["fajita"], "w2_sat"),
+    (["carnitas", "pork taco", "taco"], "w1_wed"),
+    (["cacio", "spaghetti"], "w1_thu"),
+    (["cutlet", "lemon chicken", "penne"], "w2_thu"),
+    (["fried rice"], "w1_fri"),
+    (["egg roll"], "v_eggroll"),
+    (["shrimp"], "w1_mon"),
+    (["asian salad", "chicken salad"], "w1_tue"),
+    (["meatball"], "w1_sat"),
+    (["roast chicken", "mashed potato"], "w1_sun"),
+    (["pork tenderloin", "smashed potato"], "w2_sun"),
+    (["beef and broccoli", "beef & broccoli", "ground beef", "beef bowl"], "w2_mon"),
+    (["baked potato"], "w2_fri"),
+]
+
+
+def smart_rule_engine(payload_obj: dict) -> dict:
+    """Zero-key deterministic natural-language Chef Engine fallback."""
+    import re
+    cur = payload_obj.get("currentState") or {}
+    wk = cur.get("week") or "w2"
+    slots_map = {k: list(v) for k, v in (cur.get("slots") or {}).items()}
+    if wk not in slots_map:
+        slots_map[wk] = ["w2_sun", "w2_mon", "w2_tue", "w2_wed", "w2_thu", "w2_fri", "w2_sat"]
+
+    reviews = payload_obj.get("familyRatingsAndNotes") or {}
+    new_weeks = {}
+    note_statuses = {}
+    summaries = []
+
+    for post in payload_obj.get("newPostsToApply") or []:
+        ts = post.get("ts", "")
+        raw_text = post.get("text", "")
+        low = raw_text.lower()
+
+        # Check if asking to build Week 3
+        if "week 3" in low:
+            keepers = [
+                mid for mid, r in reviews.items()
+                if (r.get("stars", 0) >= 4 or r.get("verdict") == "Keeper") and mid != "v_eatout"
+            ]
+            base_pool = keepers + ["v_tenders", "v_teriyaki", "v_steakbites", "v_chowder", "w1_thu", "v_pizzas", "w1_sun"]
+            dedup = []
+            for m in base_pool:
+                if m not in dedup:
+                    dedup.append(m)
+            w3_slots = dedup[:7]
+            new_weeks["w3"] = {
+                "label": "Week 3",
+                "heroTitle": "Family Keepers & fresh Vault favorites.",
+                "heroDesc": "Auto-built by Cloud Chef AI around your highest-rated Keepers and Low-FODMAP Vault picks.",
+                "defaultSlots": w3_slots,
+            }
+            slots_map["w3"] = list(w3_slots)
+            wk = "w3"
+            msg = "✓ Auto-Built Week 3"
+            note_statuses[ts] = msg
+            summaries.append("Built Week 3 from your Keepers & Vault favorites")
+            continue
+
+        # Detect target days mentioned in the post
+        tokens = re.findall(r"[a-z]+", low)
+        matched_days = []
+        for tok in tokens:
+            if tok in DAY_ALIASES and DAY_ALIASES[tok] not in matched_days:
+                matched_days.append(DAY_ALIASES[tok])
+
+        # Detect target meal intent
+        chosen_meal = None
+        for phrases, meal_id in KEYWORD_TO_MEAL:
+            if any(p in low for p in phrases):
+                chosen_meal = meal_id
+                break
+
+        if matched_days and chosen_meal:
+            day_names = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+            for d_idx in matched_days:
+                slots_map[wk][d_idx] = chosen_meal
+            d_str = ", ".join(day_names[d] for d in matched_days)
+            note_statuses[ts] = f"✓ Auto-Applied ({d_str} → {chosen_meal})"
+            summaries.append(f"Updated {d_str}")
+        else:
+            note_statuses[ts] = "✓ Logged for Chef AI"
+            summaries.append("Logged family feedback note")
+
+    banner = ("Cloud Chef AI: " + "; ".join(summaries) + ".") if summaries else ""
+    return {
+        "activeWeek": wk,
+        "updatedSlots": slots_map,
+        "newCustomMeals": {},
+        "newCustomWeeks": new_weeks,
+        "chefBanner": banner,
+        "noteStatuses": note_statuses,
+    }
+
+
 def call_low_tier_llm(user_payload: str) -> dict:
     gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if gemini_key:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key={gemini_key}"
-        body = {
-            "systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]},
-            "contents": [{"role": "user", "parts": [{"text": user_payload}]}],
-            "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2},
-        }
-        res = http_json(url, method="POST", payload=body)
-        text = res["candidates"][0]["content"]["parts"][0]["text"]
-        return parse_json_safely(text, "Gemini content")
+        for model_id in ("gemini-2.5-flash-lite", "gemini-2.0-flash-lite", "gemini-2.5-flash"):
+            try:
+                url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_id}:generateContent?key={gemini_key}"
+                body = {
+                    "systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]},
+                    "contents": [{"role": "user", "parts": [{"text": user_payload}]}],
+                    "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2},
+                }
+                res = http_json(url, method="POST", payload=body)
+                text = res["candidates"][0]["content"]["parts"][0]["text"]
+                print(f"Used Gemini model: {model_id}")
+                return parse_json_safely(text, f"Gemini ({model_id}) content")
+            except Exception as exc:
+                print(f"Gemini {model_id} error: {exc}")
 
-    gh_token = os.environ.get("GITHUB_TOKEN", "").strip()
-    if gh_token:
-        url = "https://models.github.ai/inference/chat/completions"
-        body = {
-            "model": "openai/gpt-4o-mini",
-            "temperature": 0.2,
-            "messages": [
-                {"role": "system", "content": SYSTEM_PROMPT},
-                {"role": "user", "content": user_payload},
-            ],
-        }
-        res = http_json(
-            url,
-            method="POST",
-            payload=body,
-            headers={
-                "Authorization": f"Bearer {gh_token}",
-                "Accept": "application/vnd.github+json",
-                "X-GitHub-Api-Version": "2022-11-28",
-            },
-        )
-        content = res["choices"][0]["message"]["content"]
-        return parse_json_safely(content, "GitHub Models content")
-
-    raise RuntimeError("Neither GEMINI_API_KEY nor GITHUB_TOKEN is set.")
+    print("Using built-in Smart Chef Engine (add GEMINI_API_KEY secret for full generative custom recipes).")
+    return smart_rule_engine(json.loads(user_payload))
 
 
 def main():
