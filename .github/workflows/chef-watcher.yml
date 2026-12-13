@@ -1,0 +1,39 @@
+name: Chef AI Cloud Watcher
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  models: read
+
+concurrency:
+  group: chef-ai-watcher
+  cancel-in-progress: false
+
+jobs:
+  watch-and-update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check AI Inbox & Apply Updates
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/cloud_watcher.py
+
+      - name: Commit & Deploy Any AI Overrides
+        run: |
+          git config user.name "Chef AI Watcher"
+          git config user.email "chef-ai@users.noreply.github.com"
+          if ! git diff --quiet cloud_watcher_state.json; then
+            git add cloud_watcher_state.json
+            git commit -m "Auto-apply family Chef AI request [skip ci]"
+            git pull --rebase origin main
+            git push origin main
+          else
+            echo "No changes to commit."
+          fi

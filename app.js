@@ -710,17 +710,33 @@ function scheduleCloudPush(newFeedbackItem = null) {
 async function pullFromCloud(silent = false) {
   if (!state.syncUrl || pushTimer || isPushing) return;
   try {
-    const res = await fetch(state.syncUrl, { method: 'GET' });
+    const [res, watcherRes] = await Promise.all([
+      fetch(state.syncUrl, { method: 'GET' }),
+      window.location.protocol.startsWith('http')
+        ? fetch(`cloud_watcher_state.json?t=${Date.now()}`).catch(() => null)
+        : Promise.resolve(null)
+    ]);
     const data = await res.json();
+    const watcherData = (watcherRes && watcherRes.ok) ? await watcherRes.json().catch(() => null) : null;
     if (pushTimer || isPushing) return;
     if (data && data.ok) {
-      if (data.aiOverrides) state.aiOverrides = data.aiOverrides;
+      const sheetOverrides = data.aiOverrides || {};
+      const gitOverrides = (watcherData && watcherData.aiOverrides) || {};
+      state.aiOverrides = {
+        customMeals: { ...(sheetOverrides.customMeals || {}), ...(gitOverrides.customMeals || {}) },
+        customWeeks: { ...(sheetOverrides.customWeeks || {}), ...(gitOverrides.customWeeks || {}) },
+        chefBanner: gitOverrides.chefBanner || sheetOverrides.chefBanner || ''
+      };
       if (data.state) applyExternalState(data.state);
       if (data.reviews && Object.keys(data.reviews).length > 0) {
         state.reviews = { ...state.reviews, ...data.reviews };
       }
       if (Array.isArray(data.inbox) && data.inbox.length > 0) {
-        state.feedback = data.inbox;
+        const appliedMap = (watcherData && watcherData.appliedNotes) || {};
+        state.feedback = data.inbox.map((item) => ({
+          ...item,
+          status: appliedMap[item.ts] || item.status
+        }));
       }
       state.syncOnline = true;
       saveToStorage();
