@@ -23,7 +23,9 @@ const IMAGE_SOURCES = window.__EMBEDDED_IMAGES__ || {
   v_steakbites: 'images/v_steakbites.jpg',
   v_chowder: 'images/v_chowder.jpg',
   v_eggroll: 'images/v_eggroll.jpg',
-  v_pizzas: 'images/v_pizzas.jpg'
+  v_pizzas: 'images/v_pizzas.jpg',
+  v_eatout: 'images/v_eatout.jpg',
+  v_weddingsoup: 'images/v_weddingsoup.jpg'
 };
 
 const DAYS_OF_WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -511,6 +513,48 @@ const BASE_RECIPES = {
     ],
     emerson: 'Friday pizza night win! Emerson gets his own crispy plain cheese personal bar pizzas.',
     emersonShort: 'Emerson Favorite', emersonBackup: false
+  },
+
+  v_weddingsoup: {
+    id: 'v_weddingsoup', source: 'Swap Vault', imgKey: 'v_weddingsoup', pace: 'Slow Cooker · Soup', category: 'slow', time: '15m AM · 6h Low',
+    title: 'Slow-Cooker Parmesan Meatball, Carrot & Spinach Wedding Soup',
+    blurb: 'Tender herb-Parmesan mini meatballs simmered in golden low-FODMAP chicken broth with diced carrots, baby spinach, and tiny pasta pearls.',
+    nytTitle: 'Italian Wedding Soup — NYT Cooking (Low-FODMAP Slow Cooker)',
+    nytSearch: 'Italian Wedding Soup',
+    repurposeBadge: 'Swap Vault · Cozy Mild Soup',
+    repurposeNote: 'Roll quick bite-sized meatballs (or drop with a small scoop) straight into the slow cooker broth; stir in baby spinach and cooked acini di pepe/ditalini right at the end.',
+    swaps: [
+      'Zero onions, zero celery, zero fresh garlic cloves, zero spice!',
+      'Mix 1.25 lb ground turkey (or lean beef/pork mix) with 1 egg, ½ cup grated Parmesan, ¼ cup GF/regular breadcrumbs, 1 tsp dried Italian herbs, ¾ tsp garlic powder, and ½ tsp onion powder.',
+      'Simmer in 6 cups low-FODMAP chicken broth with diced carrots and a Parmesan rind; finish with fresh spinach and grated Parmesan.'
+    ],
+    ingredients: ['1.25 lb ground turkey (or beef/pork mix)', '6 cups low-FODMAP chicken broth + Parmesan rind/grated Parmesan', '3 carrots, diced + 3 cups fresh baby spinach', '1 egg + ¼ cup breadcrumbs + ½ cup small pasta (acini di pepe, stars, or GF pasta)'],
+    groceries: [
+      { aisle: 'Meat & Seafood', name: 'Ground turkey or beef/pork mix (1.25 lb, for soup meatballs)' },
+      { aisle: 'Produce', name: 'Carrots & baby spinach (check house staples)' },
+      { aisle: 'Dairy & Eggs (Hard Cheese & Butter)', name: 'Parmesan wedge & 1 egg' },
+      { aisle: 'Pantry, Pasta & Grains', name: 'Low-FODMAP chicken broth (2 cartons)' },
+      { aisle: 'Pantry, Pasta & Grains', name: 'Small soup pasta (acini di pepe, ditalini, or GF)' }
+    ],
+    emerson: 'Emerson loves non-spicy soups & pasta! Mild savory broth, mini meatballs, and pasta (keep spinach light or stir into adult bowls).',
+    emersonShort: 'Emerson Favorite', emersonBackup: false
+  },
+
+  v_eatout: {
+    id: 'v_eatout', source: 'Swap Vault', imgKey: 'v_eatout', pace: 'Night Off · 0m Prep', category: 'quick', time: 'No cooking · 0 groceries',
+    title: 'Eating Out — Kitchen Night Off',
+    blurb: 'Busy night out on the town — zero prep, zero dishes, and zero groceries added to this week’s shopping list.',
+    nytTitle: 'Night Off — No Recipe Needed',
+    nytSearch: 'Quick Dinner',
+    repurposeBadge: '0 Groceries Added',
+    repurposeNote: 'Slotting Eating Out automatically trims your Grocery List (and scales down any linked double-batch roast from earlier in the week).',
+    swaps: [
+      'Nothing to prep! Tap ⇄ Swap anytime if plans change and you want to put a 15-minute dinner back on the calendar.'
+    ],
+    ingredients: ['Zero groceries needed tonight!'],
+    groceries: [],
+    emerson: 'Restaurant night — everyone picks their own favorite!',
+    emersonShort: 'Night Out', emersonBackup: false
   }
 };
 
@@ -1198,7 +1242,14 @@ function computeDynamicAisles() {
     const dShort = SHORT_DAYS[dayIdx];
     if (m.emersonBackup) hasBackupNight = true;
 
-    (m.groceries || []).forEach((g) => addRow(g.aisle, g.name, dShort));
+    (m.groceries || []).forEach((g) => {
+      let itemName = g.name;
+      // Smart portion scaling: if Tuesday's leftover pork bowls were swapped/eating out, only buy 1 tenderloin for Sunday!
+      if (m.id === 'w2_sun' && itemName.includes('2 Pork tenderloins') && !slots.includes('w2_tue')) {
+        itemName = '1 Pork tenderloin (~1.25 lb — scaled for Sunday only)';
+      }
+      addRow(g.aisle, itemName, dShort);
+    });
 
     // If a leftover/repurpose dish is on the menu WITHOUT its anchor meal, add fallback protein!
     if (m.dependsOn && !slots.includes(m.dependsOn.mealId)) {
@@ -1688,11 +1739,13 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Auto-refresh when unlocking iPhone or switching back to the app (if no modal is open)
-  document.addEventListener('visibilitychange', () => {
+  const safeAutoPull = () => {
     if (document.visibilityState === 'visible') {
       const anyModalOpen = ['recipe-backdrop', 'swap-backdrop', 'sync-backdrop']
         .some((id) => document.getElementById(id).classList.contains('open'));
       if (!anyModalOpen) pullFromCloud(true);
     }
-  });
+  };
+  document.addEventListener('visibilitychange', safeAutoPull);
+  setInterval(safeAutoPull, 30000);
 });
