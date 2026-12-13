@@ -1555,3 +1555,125 @@ button {
   font-size: 0.75rem;
   color: var(--ink);
 }
+
+
+/* ==========================================================================
+   v4: "No Cooked Meal Tonight" Quick Toggle, Dependency Alerts & Recipe Creator
+   ========================================================================== */
+
+.card-action-group {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 2;
+}
+
+.card-action-group .card-swap-btn {
+  position: static;
+}
+
+.card-nomeal-btn {
+  background: rgba(250, 247, 242, 0.94);
+  color: var(--ink);
+  border: 1px solid rgba(30, 27, 24, 0.15);
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  transition: background 140ms ease, color 140ms ease, transform 120ms ease;
+}
+
+.card-nomeal-btn:hover {
+  background: var(--terracotta);
+  color: #ffffff;
+  border-color: var(--terracotta);
+}
+
+.meal-card.is-nocook {
+  background: var(--surface-warm);
+  border-style: dashed;
+  border-color: var(--border-strong);
+}
+
+.meal-card.is-nocook .meal-card-media {
+  aspect-ratio: 16 / 9;
+}
+
+.dep-warning-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--terracotta-soft);
+  color: var(--terracotta);
+  border: 1px solid rgba(184, 74, 39, 0.28);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 8px;
+  margin-top: 4px;
+}
+
+.swap-top-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 560px) {
+  .swap-top-actions {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.swap-QuickCard {
+  background: var(--surface);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 13px 15px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+
+.swap-QuickCard:hover {
+  border-color: var(--terracotta);
+  background: var(--terracotta-soft);
+}
+
+.swap-QuickCard strong {
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+.swap-QuickCard span {
+  font-size: 0.77rem;
+  color: var(--ink-secondary);
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 560px) {
+  .form-grid-2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.form-select {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  color: var(--ink);
+}

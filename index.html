@@ -74,7 +74,7 @@
           </div>
           <div class="hero-actions">
             <button type="button" id="hero-primary-btn" class="btn-primary" onclick="openHeroRecipe()">Sunday’s Anchor Dish</button>
-            <button type="button" class="btn-secondary" onclick="openSwapModal(0)">⇄ Swap Sunday</button>
+            <button type="button" class="btn-secondary" onclick="openCreateRecipeModal(null)">✦ New Recipe on the Fly</button>
           </div>
         </div>
       </article>
@@ -83,7 +83,10 @@
       <div id="prep-inline-banner" class="ai-banner"></div>
 
       <div class="menu-controls">
-        <h2 class="section-heading">This Week’s Lineup</h2>
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <h2 class="section-heading">This Week’s Lineup</h2>
+          <button type="button" class="btn-secondary" style="padding:6px 13px; font-size:0.78rem;" onclick="openCreateRecipeModal(null)">+ New Recipe</button>
+        </div>
         <div class="filter-bar" role="tablist" aria-label="Filter dinners">
           <button type="button" class="filter-chip active" data-filter="all" onclick="setFilter('all')">All 7 Nights</button>
           <button type="button" class="filter-chip" data-filter="quick" onclick="setFilter('quick')">Quick ≤25m</button>
@@ -218,6 +221,11 @@
   <!-- Cloud Sync Setup Modal -->
   <div id="sync-backdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-label="Live Cloud Sync">
     <div id="sync-drawer-content" class="drawer"></div>
+  </div>
+
+  <!-- Create New Recipe on the Fly Modal -->
+  <div id="create-backdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-label="Create New Recipe on the Fly">
+    <div id="create-drawer-content" class="drawer"></div>
   </div>
 
   <!-- Mobile Bottom Navigation -->

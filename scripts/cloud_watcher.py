@@ -125,7 +125,7 @@ DAY_ALIASES = {
 }
 
 KEYWORD_TO_MEAL = [
-    (["eat out", "eating out", "night off", "going out", "restaurant", "no dinner", "skip dinner", "traveling"], "v_eatout"),
+    (["no cooked meal", "no meal", "eat out", "eating out", "night off", "going out", "restaurant", "no dinner", "skip dinner", "traveling", "leftover"], "v_eatout"),
     (["chowder", "potato soup", "creamy soup"], "v_chowder"),
     (["wedding soup", "meatball soup", "soup"], "v_weddingsoup"),
     (["chili"], "w2_wed"),
@@ -312,12 +312,17 @@ def main():
         if not isinstance(sl, list) or len(sl) != 7:
             del updated_slots[wk_id]
 
+    merged_user_meals = {
+        **(current_state.get("userMeals") or {}),
+        **(result.get("newCustomMeals") or {}),
+    }
     new_week = result.get("activeWeek") or current_state.get("week", "w2")
     new_state = {
         "week": new_week,
         "slots": updated_slots,
         "checked": current_state.get("checked", []),
         "customItems": current_state.get("customItems", {"w1": [], "w2": []}),
+        "userMeals": merged_user_meals,
     }
 
     # Push updated state back to Google Sheet via Apps Script POST
