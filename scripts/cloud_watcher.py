@@ -152,6 +152,13 @@ def main():
     ]
 
     if not pending:
+        if os.environ.get("SMOKE_TEST_LLM") == "true":
+            sample = call_low_tier_llm(json.dumps({
+                "currentState": {"week": "w2", "slots": {"w2": ["w2_sun","v_eatout","v_eatout","v_weddingsoup","w2_thu","w2_mon","w2_sat"]}},
+                "newPostsToApply": [{"ts": "test", "author": "Husband", "text": "Swap Friday to crispy tortilla pizzas"}]
+            }))
+            print("SMOKE_TEST_SUCCESS:", json.dumps(sample))
+            return 0
         print("No new posts in AI_Inbox — nothing to do.")
         return 0
 

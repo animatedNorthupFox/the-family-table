@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '*/15 * * * *'
   workflow_dispatch:
+    inputs:
+      smoke_test:
+        description: 'Run non-mutating LLM smoke test'
+        required: false
+        default: 'false'
 
 permissions:
   contents: write
@@ -23,6 +28,7 @@ jobs:
       - name: Check AI Inbox & Apply Updates
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SMOKE_TEST_LLM: ${{ github.event.inputs.smoke_test || 'false' }}
         run: python3 scripts/cloud_watcher.py
 
       - name: Commit & Deploy Any AI Overrides
