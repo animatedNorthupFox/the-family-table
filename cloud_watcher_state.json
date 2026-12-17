@@ -3,13 +3,15 @@
     "2026-12-13T16:25:39.847Z",
     "2026-12-13T16:29:52.304Z",
     "2026-12-17T01:11:01.761Z",
-    "2026-12-17T01:13:41.611Z"
+    "2026-12-17T01:13:41.611Z",
+    "2026-12-17T01:26:24.859Z"
   ],
   "appliedNotes": {
     "2026-12-13T16:25:39.847Z": "\u2713 Applied by Chef AI (Mon & Tue \u2192 Eating Out)",
     "2026-12-13T16:29:52.304Z": "\u2713 Applied by Chef AI (Wed \u2192 Slow-Cooker Wedding Soup)",
     "2026-12-17T01:11:01.761Z": "\u2713 Auto-Added Mac & Cheese with Chicken to Swap Vault",
-    "2026-12-17T01:13:41.611Z": "\u2713 Auto-Placed Mac & Cheese on Monday of Week 2"
+    "2026-12-17T01:13:41.611Z": "\u2713 Auto-Placed Mac & Cheese on Monday of Week 2",
+    "2026-12-17T01:26:24.859Z": "\u2713 Auto-Applied by Chef AI (Added thick crust pizza for Friday night)"
   },
   "aiOverrides": {
     "customMeals": {
@@ -182,10 +184,84 @@
         "emerson": "A massive picky-eater favorite tailored safely for Emerson without any dairy cream or garlic cloves.",
         "emersonShort": "Emerson Favorite",
         "emersonBackup": false
+      },
+      "custom_thick_crust_pizza": {
+        "id": "custom_thick_crust_pizza",
+        "source": "Chef AI",
+        "servings": 4,
+        "prepTime": "20 mins",
+        "cookTime": "20 mins",
+        "imgKey": "v_pizzas",
+        "pace": "Oven",
+        "category": "oven",
+        "time": "20m prep \u00b7 20m cook",
+        "title": "Emerson's Thick-Crust Cheese & Pepperoni Pizza",
+        "blurb": "A comforting, low-FODMAP thick-crust pan pizza loaded with aged sharp cheddar, mozzarella, and savory toppings\u2014completely free of onion, garlic cloves, and canned tomato sauce!",
+        "sourceName": "Chef AI Original (Low-FODMAP)",
+        "sourceUrl": "",
+        "repurposeBadge": "Chef AI \u00b7 4 Servings",
+        "repurposeNote": "Created for Friday night thick crust pizza request",
+        "nutrition": {
+          "calories": 620,
+          "protein": "26g",
+          "carbs": "68g",
+          "fat": "28g",
+          "saturatedFat": "12g",
+          "fiber": "3g",
+          "sodium": "740mg"
+        },
+        "ingredients": [
+          "1 pre-made low-FODMAP thick pizza crust or 2 pre-baked thick flatbread bases",
+          "2 tbsp tomato paste (low-FODMAP compliant amount)",
+          "1 tbsp olive oil",
+          "0.5 tsp dried oregano",
+          "0.5 tsp garlic powder",
+          "2.5 cups (10 oz) shredded low-moisture mozzarella cheese",
+          "1 cup shredded aged sharp cheddar cheese",
+          "4 oz sliced pepperoni or cooked crumbled ground turkey"
+        ],
+        "steps": [
+          "Preheat your oven to 425\u00b0F (220\u00b0C).",
+          "In a small bowl, mix the tomato paste, olive oil, dried oregano, and garlic powder together to create a quick savory low-FODMAP pizza sauce.",
+          "Spread the tomato paste mixture evenly over the thick pizza crust.",
+          "Top generously with the shredded mozzarella and aged sharp cheddar cheeses.",
+          "Arrange the pepperoni slices or cooked ground turkey evenly across the cheese.",
+          "Bake in the preheated oven for 15 to 20 minutes until the crust is golden-brown and crispy and the cheese is bubbly and melted.",
+          "Slice into 4 portions and serve immediately!"
+        ],
+        "swaps": [
+          "Add green bell peppers or cooked chicken pieces as desired.",
+          "Use gluten-free thick pizza crust if needed."
+        ],
+        "groceries": [
+          {
+            "aisle": "Pantry, Pasta & Grains",
+            "name": "Pre-made thick pizza crust"
+          },
+          {
+            "aisle": "Pantry, Pasta & Grains",
+            "name": "Tomato paste"
+          },
+          {
+            "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
+            "name": "Mozzarella cheese (10 oz)"
+          },
+          {
+            "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
+            "name": "Aged sharp cheddar cheese (4 oz)"
+          },
+          {
+            "aisle": "Meat & Seafood",
+            "name": "Sliced pepperoni or ground turkey"
+          }
+        ],
+        "emerson": "A fantastic, customizable thick-crust pizza night favorite tailored safely for Emerson.",
+        "emersonShort": "Emerson Favorite",
+        "emersonBackup": false
       }
     },
     "customWeeks": {},
-    "chefBanner": "Created two custom low-FODMAP mac & cheese recipes (one with chicken for the vault, and one placed on Monday of Week 2) using our dairy-safe starch emulsification method."
+    "chefBanner": "Updated Week 2 Friday with a delicious low-FODMAP thick-crust pizza custom-built for Emerson!"
   },
-  "lastWatcherRun": "2026-12-17T01:19:32.454539+00:00"
+  "lastWatcherRun": "2026-12-17T01:26:35.470960+00:00"
 }
