@@ -142,10 +142,18 @@ DAY_ALIASES = {
 KEYWORD_TO_MEAL = [
     (["no cooked meal", "no meal", "eat out", "eating out", "night off", "going out", "restaurant", "no dinner", "skip dinner", "traveling", "leftover"], "v_eatout"),
     (["chowder", "potato soup", "creamy soup"], "v_chowder"),
+    (["chicken rice soup", "lemony chicken", "rice soup"], "v_chicken_rice_soup"),
     (["wedding soup", "meatball soup", "soup"], "v_weddingsoup"),
     (["chili"], "w2_wed"),
     (["pizza", "tortilla pizza"], "v_pizzas"),
+    (["smash burger", "cheeseburger", "burger"], "v_smash_burgers"),
     (["tender", "nugget", "chicken finger"], "v_tenders"),
+    (["lemon thigh", "chicken thigh"], "v_lemon_thighs"),
+    (["pulled chicken", "bbq chicken", "maple dijon"], "v_pulled_chicken"),
+    (["pork chop"], "v_pork_chops"),
+    (["mongolian"], "v_mongolian_beef"),
+    (["scampi", "shrimp pasta"], "v_shrimp_scampi"),
+    (["turkey taco"], "v_turkey_tacos"),
     (["teriyaki", "ground turkey"], "v_teriyaki"),
     (["steak bite", "sirloin bite"], "v_steakbites"),
     (["fajita"], "w2_sat"),
@@ -189,7 +197,7 @@ def smart_rule_engine(payload_obj: dict) -> dict:
                 mid for mid, r in reviews.items()
                 if (r.get("stars", 0) >= 4 or r.get("verdict") == "Keeper") and mid != "v_eatout"
             ]
-            base_pool = keepers + ["v_tenders", "v_teriyaki", "v_steakbites", "v_chowder", "w1_thu", "v_pizzas", "w1_sun"]
+            base_pool = keepers + ["v_lemon_thighs", "v_mongolian_beef", "v_shrimp_scampi", "v_chowder", "v_smash_burgers", "v_pulled_chicken", "w1_sun"]
             dedup = []
             for m in base_pool:
                 if m not in dedup:
@@ -244,23 +252,47 @@ def smart_rule_engine(payload_obj: dict) -> dict:
     }
 
 
+def discover_gemini_flash_models(gemini_key: str) -> list:
+    """Auto-discover active flash-lite / flash generateContent models if named versions rotate."""
+    try:
+        listing = http_json(f"https://generativelanguage.googleapis.com/v1beta/models?key={gemini_key}")
+        candidates = []
+        for m in listing.get("models") or []:
+            methods = m.get("supportedGenerationMethods") or []
+            name = (m.get("name") or "").replace("models/", "")
+            if "generateContent" in methods and "gemini" in name and "flash" in name and "tts" not in name and "image" not in name:
+                candidates.append(name)
+        candidates.sort(key=lambda n: (0 if "flash-lite" in n else 1, n), reverse=False)
+        return candidates[:3]
+    except Exception as exc:
+        print(f"Model discovery warning: {exc}")
+        return []
+
+
 def call_low_tier_llm(user_payload: str) -> dict:
     gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if gemini_key:
-        for model_id in ("gemini-2.5-flash-lite", "gemini-2.0-flash-lite", "gemini-2.5-flash"):
-            try:
-                url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_id}:generateContent?key={gemini_key}"
-                body = {
-                    "systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]},
-                    "contents": [{"role": "user", "parts": [{"text": user_payload}]}],
-                    "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2},
-                }
-                res = http_json(url, method="POST", payload=body)
-                text = res["candidates"][0]["content"]["parts"][0]["text"]
-                print(f"Used Gemini model: {model_id}")
-                return parse_json_safely(text, f"Gemini ({model_id}) content")
-            except Exception as exc:
-                print(f"Gemini {model_id} error: {exc}")
+        candidate_models = ["gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-2.5-flash-lite"]
+        tried = set()
+        for phase in ("preferred", "discovered"):
+            models = candidate_models if phase == "preferred" else discover_gemini_flash_models(gemini_key)
+            for model_id in models:
+                if model_id in tried:
+                    continue
+                tried.add(model_id)
+                try:
+                    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_id}:generateContent?key={gemini_key}"
+                    body = {
+                        "systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]},
+                        "contents": [{"role": "user", "parts": [{"text": user_payload}]}],
+                        "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2},
+                    }
+                    res = http_json(url, method="POST", payload=body)
+                    text = res["candidates"][0]["content"]["parts"][0]["text"]
+                    print(f"Used Gemini model: {model_id}")
+                    return parse_json_safely(text, f"Gemini ({model_id}) content")
+                except Exception as exc:
+                    print(f"Gemini {model_id} error: {exc}")
 
     print("Using built-in Smart Chef Engine (add GEMINI_API_KEY secret for full generative custom recipes).")
     return smart_rule_engine(json.loads(user_payload))
@@ -289,7 +321,7 @@ def main():
         if os.environ.get("SMOKE_TEST_LLM") == "true":
             sample = call_low_tier_llm(json.dumps({
                 "currentState": {"week": "w2", "slots": {"w2": ["w2_sun","v_eatout","v_eatout","v_weddingsoup","w2_thu","w2_mon","w2_sat"]}},
-                "newPostsToApply": [{"ts": "test", "author": "Husband", "text": "Swap Friday to crispy tortilla pizzas"}]
+                "newPostsToApply": [{"ts": "test", "author": "Husband", "text": "Make a brand new quick 4-serving maple-soy glazed chicken breast & green bean skillet for Friday"}]
             }))
             print("SMOKE_TEST_SUCCESS:", json.dumps(sample))
             return 0

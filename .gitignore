@@ -1,2 +1,3 @@
-the-family-table-site.zip
-sync_bridge.gs
+__pycache__/
+*.py[cod]
+.DS_Store
