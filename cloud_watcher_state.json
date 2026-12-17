@@ -1,16 +1,191 @@
 {
   "processedTimestamps": [
     "2026-12-13T16:25:39.847Z",
-    "2026-12-13T16:29:52.304Z"
+    "2026-12-13T16:29:52.304Z",
+    "2026-12-17T01:11:01.761Z",
+    "2026-12-17T01:13:41.611Z"
   ],
   "appliedNotes": {
-    "2026-12-13T16:25:39.847Z": "✓ Applied by Chef AI (Mon & Tue → Eating Out)",
-    "2026-12-13T16:29:52.304Z": "✓ Applied by Chef AI (Wed → Slow-Cooker Wedding Soup)"
+    "2026-12-13T16:25:39.847Z": "\u2713 Applied by Chef AI (Mon & Tue \u2192 Eating Out)",
+    "2026-12-13T16:29:52.304Z": "\u2713 Applied by Chef AI (Wed \u2192 Slow-Cooker Wedding Soup)",
+    "2026-12-17T01:11:01.761Z": "\u2713 Auto-Added Mac & Cheese with Chicken to Swap Vault",
+    "2026-12-17T01:13:41.611Z": "\u2713 Auto-Placed Mac & Cheese on Monday of Week 2"
   },
   "aiOverrides": {
-    "customMeals": {},
+    "customMeals": {
+      "custom_mac_and_cheese_with_chicken": {
+        "id": "custom_mac_and_cheese_with_chicken",
+        "source": "Chef AI",
+        "servings": 4,
+        "prepTime": "15 mins",
+        "cookTime": "20 mins",
+        "imgKey": "v_mac_cheese",
+        "pace": "Quick \u226425m",
+        "category": "quick",
+        "time": "15m prep \u00b7 20m cook",
+        "title": "Creamy Cheddar Mac & Cheese with Tender Chicken",
+        "blurb": "Silky, restaurant-style aged-cheddar pasta with pan-seared chicken breast bites (easy to keep separate for Emerson!), using our butter & starchy pasta-water emulsion\u2014zero milk or cream!",
+        "sourceName": "Chef AI Original (Low-FODMAP)",
+        "sourceUrl": "",
+        "repurposeBadge": "Chef AI \u00b7 4 Servings",
+        "repurposeNote": "Created for the Swap Vault",
+        "nutrition": {
+          "calories": 580,
+          "protein": "42g",
+          "carbs": "55g",
+          "fat": "20g",
+          "saturatedFat": "9g",
+          "fiber": "3g",
+          "sodium": "610mg"
+        },
+        "ingredients": [
+          "12 oz elbow macaroni (regular or gluten-free)",
+          "1.25 lb boneless, skinless chicken breasts, cut into bite-sized pieces",
+          "2 tbsp salted butter, divided",
+          "1 tbsp olive oil",
+          "1/2 tsp garlic powder",
+          "1 tbsp cornstarch",
+          "2 cups (8 oz) shredded aged sharp cheddar cheese",
+          "1/2 cup (1.5 oz) finely grated Parmesan cheese",
+          "1 cup low-FODMAP chicken broth",
+          "1 tsp Dijon mustard",
+          "3/4 tsp kosher salt, divided",
+          "1/4 tsp freshly cracked black pepper"
+        ],
+        "steps": [
+          "Bring a large pot of salted water to a boil and cook the macaroni according to package instructions. Reserve 1 cup of starchy pasta water before draining.",
+          "Season the chicken pieces with 0.25 tsp kosher salt and black pepper.",
+          "Heat 1 tbsp olive oil and 1 tbsp salted butter in a large skillet over medium-high heat. Toss chicken with garlic powder, 1/4 tsp salt, and black pepper, and sear for 6\u20138 minutes until golden and cooked through. Transfer to a separate plate (so Emerson can keep components separate if preferred).",
+          "In a bowl, toss the shredded aged sharp cheddar and grated Parmesan with the cornstarch.",
+          "In the same skillet over low heat, add the low-FODMAP chicken broth, Dijon mustard, and the remaining 1 tbsp of salted butter. Bring to a gentle simmer.",
+          "Gradually add the cheese-cornstarch mixture a handful at a time, whisking constantly along with 0.5 cup of the reserved hot starchy pasta water until completely smooth, glossy, and emulsified.",
+          "Fold the cooked macaroni and chicken back into the velvety cheese sauce, stirring gently over low heat until heated through. Add extra splashes of pasta water if needed to adjust consistency. Serve warm!"
+        ],
+        "swaps": [
+          "Swap regular pasta for certified gluten-free brown rice elbow pasta if preferred.",
+          "Add steamed broccoli florets on the side for Emerson."
+        ],
+        "groceries": [
+          {
+            "aisle": "Meat & Seafood",
+            "name": "Chicken breast (1.2 lb)"
+          },
+          {
+            "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
+            "name": "Aged sharp cheddar cheese (8 oz)"
+          },
+          {
+            "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
+            "name": "Parmesan cheese (grated, 0.5 cup)"
+          },
+          {
+            "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
+            "name": "Salted butter"
+          },
+          {
+            "aisle": "Pantry, Pasta & Grains",
+            "name": "Elbow macaroni pasta (12 oz)"
+          },
+          {
+            "aisle": "Pantry, Pasta & Grains",
+            "name": "Cornstarch"
+          },
+          {
+            "aisle": "Pantry, Pasta & Grains",
+            "name": "Low-FODMAP chicken broth"
+          },
+          {
+            "aisle": "Pantry, Pasta & Grains",
+            "name": "Dijon mustard"
+          }
+        ],
+        "emerson": "Emerson's absolute favorite comfort food combo, completely low-FODMAP and gentle on the stomach.",
+        "emersonShort": "Emerson Favorite",
+        "emersonBackup": false
+      },
+      "custom_mac_and_cheese": {
+        "id": "custom_mac_and_cheese",
+        "source": "Chef AI",
+        "servings": 4,
+        "prepTime": "10 mins",
+        "cookTime": "15 mins",
+        "imgKey": "v_mac_cheese",
+        "pace": "Quick \u226425m",
+        "category": "quick",
+        "time": "10m prep \u00b7 15m cook",
+        "title": "Emerson's Creamy Cheddar Mac & Cheese",
+        "blurb": "Velvety, restaurant-quality stovetop mac & cheese made with aged sharp cheddar, Parmesan, and a touch of cornstarch emulsified in pasta water\u2014zero milk or cream!",
+        "sourceName": "Chef AI Original (Low-FODMAP)",
+        "sourceUrl": "",
+        "repurposeBadge": "Chef AI \u00b7 4 Servings",
+        "repurposeNote": "Added to Monday of Week 2",
+        "nutrition": {
+          "calories": 510,
+          "protein": "22g",
+          "carbs": "62g",
+          "fat": "18g",
+          "saturatedFat": "9g",
+          "fiber": "2g",
+          "sodium": "580mg"
+        },
+        "ingredients": [
+          "12 oz elbow macaroni or gluten-free pasta",
+          "2 tbsp salted butter",
+          "1 tbsp cornstarch",
+          "2.5 cups shredded aged sharp cheddar cheese",
+          "0.5 cup finely grated Parmesan cheese",
+          "0.75 cup low-FODMAP chicken broth or water",
+          "1 tsp Dijon mustard",
+          "0.5 tsp kosher salt",
+          "0.25 tsp black pepper"
+        ],
+        "steps": [
+          "Boil elbow macaroni in salted water until al dente. Reserve 1 cup of hot starchy cooking water before draining.",
+          "Toss the shredded aged sharp cheddar and grated Parmesan in a bowl with the cornstarch.",
+          "In a large skillet over low heat, melt the salted butter and whisk in the chicken broth and Dijon mustard.",
+          "Gradually whisk in the cheese-cornstarch mixture and 0.5 cup of the reserved hot starchy pasta water until completely smooth, glossy, and emulsified.",
+          "Toss the drained macaroni directly into the velvety cheese sauce until fully coated. Season with kosher salt and black pepper, adding extra splashes of pasta water if needed. Serve hot!"
+        ],
+        "swaps": [
+          "Pair with steamed broccoli or baby carrots on the side."
+        ],
+        "groceries": [
+          {
+            "aisle": "Pantry, Pasta & Grains",
+            "name": "Elbow macaroni pasta (12 oz)"
+          },
+          {
+            "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
+            "name": "Aged sharp cheddar cheese (10 oz)"
+          },
+          {
+            "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
+            "name": "Parmesan cheese (grated)"
+          },
+          {
+            "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
+            "name": "Salted butter"
+          },
+          {
+            "aisle": "Pantry, Pasta & Grains",
+            "name": "Cornstarch"
+          },
+          {
+            "aisle": "Pantry, Pasta & Grains",
+            "name": "Low-FODMAP chicken broth"
+          },
+          {
+            "aisle": "Pantry, Pasta & Grains",
+            "name": "Dijon mustard"
+          }
+        ],
+        "emerson": "A massive picky-eater favorite tailored safely for Emerson without any dairy cream or garlic cloves.",
+        "emersonShort": "Emerson Favorite",
+        "emersonBackup": false
+      }
+    },
     "customWeeks": {},
-    "chefBanner": "29 complete 4-serving US Imperial recipes + Nutrition Facts are now built right into the app, and Gemini Flash-Lite on-the-fly recipe generation is active!"
+    "chefBanner": "Created two custom low-FODMAP mac & cheese recipes (one with chicken for the vault, and one placed on Monday of Week 2) using our dairy-safe starch emulsification method."
   },
-  "lastWatcherRun": "2026-12-13T16:38:00Z"
+  "lastWatcherRun": "2026-12-17T01:19:32.454539+00:00"
 }

@@ -2,7 +2,7 @@ name: Chef AI Cloud Watcher
 
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '*/5 * * * *'
   workflow_dispatch:
     inputs:
       smoke_test:
@@ -37,7 +37,7 @@ jobs:
           git config user.email "chef-ai@users.noreply.github.com"
           if ! git diff --quiet cloud_watcher_state.json; then
             git add cloud_watcher_state.json
-            git commit -m "Auto-apply family Chef AI request [skip ci]"
+            git commit -m "Auto-apply family Chef AI request"
             git pull --rebase origin main
             git push origin main
           else

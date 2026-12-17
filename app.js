@@ -33,7 +33,15 @@ const IMAGE_SOURCES = window.__EMBEDDED_IMAGES__ || {
   v_pork_chops: 'images/v_pork_chops.jpg',
   v_turkey_tacos: 'images/v_turkey_tacos.jpg',
   v_chicken_rice_soup: 'images/v_chicken_rice_soup.jpg',
-  v_smash_burgers: 'images/v_smash_burgers.jpg'
+  v_smash_burgers: 'images/v_smash_burgers.jpg',
+  v_mac_cheese: 'images/v_mac_cheese.jpg',
+  w1_sun: 'images/sun.jpg',
+  w1_mon: 'images/mon.jpg',
+  w1_tue: 'images/tue.jpg',
+  w1_wed: 'images/wed.jpg',
+  w1_thu: 'images/thu.jpg',
+  w1_fri: 'images/fri.jpg',
+  w1_sat: 'images/sat.jpg'
 };
 
 const DAYS_OF_WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -2568,6 +2576,18 @@ function applyExternalState(parsed) {
   if (parsed.m || parsed.userMeals) state.userMeals = { ...state.userMeals, ...(parsed.m || parsed.userMeals) };
   if (parsed.r || parsed.reviews) state.reviews = { ...state.reviews, ...(parsed.r || parsed.reviews) };
   if (Array.isArray(parsed.f || parsed.feedback)) state.feedback = parsed.f || parsed.feedback;
+  if (parsed.appliedNotes && typeof parsed.appliedNotes === 'object') {
+    state.appliedNotes = { ...(state.appliedNotes || {}), ...parsed.appliedNotes };
+  }
+  if (parsed.customWeeks && typeof parsed.customWeeks === 'object') {
+    state.aiOverrides = {
+      ...(state.aiOverrides || {}),
+      customWeeks: { ...((state.aiOverrides && state.aiOverrides.customWeeks) || {}), ...parsed.customWeeks }
+    };
+  }
+  if (parsed.chefBanner) {
+    state.aiOverrides = { ...(state.aiOverrides || {}), chefBanner: parsed.chefBanner };
+  }
 }
 
 function saveToStorage() {
@@ -2579,9 +2599,17 @@ function saveToStorage() {
       customItems: state.customItems,
       userMeals: state.userMeals,
       reviews: state.reviews,
-      feedback: state.feedback
+      feedback: state.feedback,
+      appliedNotes: state.appliedNotes || {}
     }));
   } catch (e) {}
+}
+
+function hasPendingAIRequests() {
+  return (state.feedback || []).some((f) => {
+    const st = String((f && f.status) || '');
+    return st && !st.startsWith('✓') && /queued|synced to ai/i.test(st);
+  });
 }
 
 let pushTimer = null;
@@ -2598,6 +2626,7 @@ function scheduleCloudPush(newFeedbackItem = null) {
 
 async function pullFromCloud(silent = false) {
   if (!state.syncUrl || pushTimer || isPushing) return;
+  const hadPendingBefore = hasPendingAIRequests();
   try {
     const [res, watcherRes] = await Promise.all([
       fetch(state.syncUrl, { method: 'GET' }),
@@ -2611,17 +2640,27 @@ async function pullFromCloud(silent = false) {
     if (data && data.ok) {
       const sheetOverrides = data.aiOverrides || {};
       const gitOverrides = (watcherData && watcherData.aiOverrides) || {};
+      const stateFromSheet = data.state || {};
       state.aiOverrides = {
         customMeals: { ...(sheetOverrides.customMeals || {}), ...(gitOverrides.customMeals || {}) },
-        customWeeks: { ...(sheetOverrides.customWeeks || {}), ...(gitOverrides.customWeeks || {}) },
-        chefBanner: gitOverrides.chefBanner || sheetOverrides.chefBanner || ''
+        customWeeks: {
+          ...(sheetOverrides.customWeeks || {}),
+          ...(gitOverrides.customWeeks || {}),
+          ...(stateFromSheet.customWeeks || {})
+        },
+        chefBanner: stateFromSheet.chefBanner || gitOverrides.chefBanner || sheetOverrides.chefBanner || ''
       };
       if (data.state) applyExternalState(data.state);
       if (data.reviews && Object.keys(data.reviews).length > 0) {
         state.reviews = { ...state.reviews, ...data.reviews };
       }
+      const appliedMap = {
+        ...(state.appliedNotes || {}),
+        ...(stateFromSheet.appliedNotes || {}),
+        ...((watcherData && watcherData.appliedNotes) || {})
+      };
+      state.appliedNotes = appliedMap;
       if (Array.isArray(data.inbox) && data.inbox.length > 0) {
-        const appliedMap = (watcherData && watcherData.appliedNotes) || {};
         state.feedback = data.inbox.map((item) => ({
           ...item,
           status: appliedMap[item.ts] || item.status
@@ -2631,7 +2670,11 @@ async function pullFromCloud(silent = false) {
       saveToStorage();
       updateSyncBadge();
       renderAll();
-      if (!silent) showToast('Synced live with Cloud & Chef AI!');
+      if (hadPendingBefore && !hasPendingAIRequests()) {
+        showToast(state.aiOverrides.chefBanner || '✦ Chef AI generated your new Low-FODMAP recipe!');
+      } else if (!silent) {
+        showToast('Synced live with Cloud & Chef AI!');
+      }
     }
   } catch (e) {
     state.syncOnline = false;
@@ -2644,13 +2687,20 @@ async function pushToCloud(newFeedbackItem = null) {
   if (!state.syncUrl) return;
   isPushing = true;
   try {
+    const mergedMeals = {
+      ...((state.aiOverrides && state.aiOverrides.customMeals) || {}),
+      ...(state.userMeals || {})
+    };
     const body = {
       state: {
         week: state.week,
         slots: state.slots,
         checked: Array.from(state.checked),
         customItems: state.customItems,
-        userMeals: state.userMeals
+        userMeals: mergedMeals,
+        customWeeks: (state.aiOverrides && state.aiOverrides.customWeeks) || {},
+        appliedNotes: state.appliedNotes || {},
+        chefBanner: (state.aiOverrides && state.aiOverrides.chefBanner) || ''
       },
       reviews: state.reviews,
       newFeedback: newFeedbackItem
@@ -3606,9 +3656,12 @@ function renderAIView() {
     document.getElementById('chef-banner-text').textContent = state.aiOverrides.chefBanner;
   }
 
-  document.getElementById('ai-sync-hint').textContent = state.syncOnline
-    ? '● Live Cloud Sync active — Chef AI can read your notes & ratings directly!'
-    : 'Saved on device · Connect Cloud Sync (or tap Copy Snapshot) to share with Chef AI.';
+  const pending = hasPendingAIRequests();
+  document.getElementById('ai-sync-hint').innerHTML = pending
+    ? `<strong style="color:var(--terracotta);">⏳ Chef AI is generating your custom Low-FODMAP recipe (~15s)…</strong> &nbsp;<button type="button" class="btn-secondary" style="padding:3px 10px; font-size:0.74rem;" onclick="pullFromCloud(false)">↻ Check Now</button>`
+    : (state.syncOnline
+      ? '● Live Cloud Sync active — Chef AI generates new recipes automatically in ~15 seconds!'
+      : 'Saved on device · Connect Cloud Sync (or tap Copy Snapshot) to share with Chef AI.');
 
   const feed = document.getElementById('feedback-feed');
   if (!state.feedback.length) {
@@ -3616,15 +3669,23 @@ function renderAIView() {
     return;
   }
 
-  feed.innerHTML = state.feedback.map((f) => `
+  feed.innerHTML = state.feedback.map((f) => {
+    const st = String(f.status || 'Saved');
+    const isDone = st.startsWith('✓');
+    const cleanText = String(f.text || '').replace(/^\[NEW_RECIPE[^\]]*\]\s*/i, '');
+    const statusBadge = isDone
+      ? `<span style="color:#2d6a4f; font-weight:700;">${escapeHtml(st)}</span>`
+      : `<span style="color:var(--terracotta); font-weight:600;">⏳ Generating recipe (~15s)…</span>`;
+    return `
     <div class="feed-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.75rem; color:var(--ink-muted);">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; font-size:0.75rem; color:var(--ink-muted);">
         <span><strong style="color:var(--terracotta);">${escapeHtml(f.author || 'Family')}</strong> · ${escapeHtml(f.context || '')}</span>
-        <span>${escapeHtml(f.status || 'Saved')}</span>
+        ${statusBadge}
       </div>
-      <div style="font-size:0.9rem; color:var(--ink);">${escapeHtml(f.text)}</div>
+      <div style="font-size:0.9rem; color:var(--ink);">${escapeHtml(cleanText)}</div>
     </div>
-  `).join('');
+  `;
+  }).join('');
 }
 
 async function copyFullSnapshotForAI() {
@@ -4112,17 +4173,23 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Auto-refresh when unlocking iPhone or switching back to the app (if no modal is open)
-  const safeAutoPull = () => {
+  // Auto-refresh when unlocking iPhone or switching back to the app (fast 6s poll while Chef AI is generating!)
+  let lastAutoPullTs = Date.now();
+  const safeAutoPull = (force = false) => {
     if (document.visibilityState === 'visible') {
       const anyModalOpen = ['recipe-backdrop', 'swap-backdrop', 'sync-backdrop', 'create-backdrop']
         .some((id) => {
           const el = document.getElementById(id);
           return el && el.classList.contains('open');
         });
-      if (!anyModalOpen) pullFromCloud(true);
+      if (anyModalOpen) return;
+      const intervalMs = hasPendingAIRequests() ? 6000 : 30000;
+      if (force || Date.now() - lastAutoPullTs >= intervalMs) {
+        lastAutoPullTs = Date.now();
+        pullFromCloud(true);
+      }
     }
   };
-  document.addEventListener('visibilitychange', safeAutoPull);
-  setInterval(safeAutoPull, 30000);
+  document.addEventListener('visibilitychange', () => safeAutoPull(true));
+  setInterval(() => safeAutoPull(false), 6000);
 });

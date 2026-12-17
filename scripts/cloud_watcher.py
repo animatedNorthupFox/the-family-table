@@ -25,12 +25,13 @@ Max active prep: 45 minutes.
 STRICT LOW-FODMAP & DIETARY RULES (NEVER VIOLATE):
 - NO onions, NO fresh garlic cloves, NO celery, NO peas, NOTHING spicy (no chili flakes, cayenne, jalapeño, hot sauce), NO honey.
 - Minimal tomato: max 1x/week small amount (1-2 tbsp) of tomato paste; no marinara or canned tomato sauces.
-- Dairy: Hard cheeses ONLY (Parmesan, Pecorino Romano, aged sharp cheddar) and butter. NO milk, heavy cream, sour cream, cream cheese, or ricotta.
-- Allowed flavor builders: garlic powder, onion powder, scallion greens (green tops only), dried herbs & spices, lemon/lime/orange, soy sauce, ginger, toasted sesame oil, pure maple syrup or brown sugar.
+- Dairy: Hard cheeses ONLY (Parmesan, Pecorino Romano, aged sharp cheddar) and salted butter. NO milk, heavy cream, sour cream, cream cheese, Velveeta, or ricotta.
+  * Culinary rule for Mac & Cheese or creamy pasta: NEVER use milk or cream. Instead, toss shredded aged sharp cheddar + finely grated Parmesan with 1 tbsp cornstarch, then emulsify off-heat with salted butter and reserved hot starchy pasta cooking water (plus a splash of low-FODMAP chicken broth or Dijon) for a velvety, restaurant-glossy cheese sauce that never splits.
+- Allowed flavor builders: garlic powder, onion powder, scallion greens (green tops only), dried herbs & spices, Dijon mustard, lemon/lime/orange, soy sauce, ginger, toasted sesame oil, pure maple syrup or brown sugar.
 - House staples always on hand: broccoli, spinach, carrots, lettuce, green beans. Also great: green bell peppers, potatoes, rice, GF/regular pasta, corn tortillas.
-
 - Approved proteins ONLY: chicken (breasts, thighs, whole), ground turkey, pork, steak, ground beef, shrimp, eggs (NO salmon/fish).
 - Every recipe MUST be planned for **4 servings** (`"servings": 4`) using **100% US Imperial measurements ONLY** (`lb`, `oz`, `cups`, `tbsp`, `tsp`, `pinch`, `inches`, `°F` — NEVER metric grams/ml/Celsius).
+- When `newPostsToApply` contains multiple `[NEW_RECIPE ...]` items, create a distinct `"custom_<slug>"` entry in `newCustomMeals` for EACH request, apply any `day=<0..6>` placement to that request's `week=<w1|w2|...>` in `updatedSlots` (keep `"day=vault"` recipes in `newCustomMeals` without overwriting a day slot), and provide a `"noteStatuses"` entry for every post timestamp.
 
 BUILT-IN MEAL IDS (slots array is ALWAYS 7 meal IDs for [Sun, Mon, Tue, Wed, Thu, Fri, Sat]):
 - w1_sun: Crispy Parmesan Roast Chicken & Butter-Broth Mashed Potatoes (oven)
@@ -67,7 +68,7 @@ BUILT-IN MEAL IDS (slots array is ALWAYS 7 meal IDs for [Sun, Mon, Tue, Wed, Thu
 If creating a brand-new recipe not in the built-in list, it MUST be a complete, self-contained 4-serving US Imperial recipe inside the app under `newCustomMeals` keyed by `"custom_<slug>"`:
 {
   "id": "custom_<slug>", "source": "Chef AI", "servings": 4, "prepTime": "15 mins", "cookTime": "20 mins",
-  "imgKey": "<closest key from: sun, mon, tue, wed, thu, fri, sat, w2_sun, w2_mon, w2_tue, w2_wed, w2_thu, w2_fri, w2_sat, v_tenders, v_teriyaki, v_steakbites, v_chowder, v_eggroll, v_pizzas, v_weddingsoup, v_lemon_thighs, v_mongolian_beef, v_shrimp_scampi, v_pulled_chicken, v_pork_chops, v_turkey_tacos, v_chicken_rice_soup, v_smash_burgers, v_eatout>",
+  "imgKey": "<closest key from: sun, mon, tue, wed, thu, fri, sat, w2_sun, w2_mon, w2_tue, w2_wed, w2_thu, w2_fri, w2_sat, v_tenders, v_teriyaki, v_steakbites, v_chowder, v_eggroll, v_pizzas, v_weddingsoup, v_lemon_thighs, v_mongolian_beef, v_shrimp_scampi, v_pulled_chicken, v_pork_chops, v_turkey_tacos, v_chicken_rice_soup, v_smash_burgers, v_mac_cheese, v_eatout>",
   "pace": "Quick <=25m | Oven | Slow Cooker", "category": "quick | oven | slow", "time": "15m prep · 20m cook",
   "title": "...", "blurb": "...",
   "sourceName": "Chef AI Original (Low-FODMAP)", "sourceUrl": "",
@@ -302,11 +303,14 @@ def main():
     with open(STATE_FILE, "r", encoding="utf-8") as f:
         watcher_state = json.load(f)
 
-    processed = set(watcher_state.get("processedTimestamps", []))
     cloud = http_json(SYNC_URL, method="GET")
     if not cloud.get("ok"):
         print("Sync endpoint did not return ok=true")
         return 0
+
+    cloud_state = cloud.get("state") or {}
+    cloud_applied = cloud_state.get("appliedNotes") or {}
+    processed = set(watcher_state.get("processedTimestamps", [])) | set(cloud_applied.keys())
 
     inbox = cloud.get("inbox") or []
     pending = [
@@ -329,7 +333,7 @@ def main():
         return 0
 
     print(f"Found {len(pending)} new family post(s) to process!")
-    current_state = cloud.get("state") or {
+    current_state = cloud_state or {
         "week": "w2",
         "slots": {
             "w1": ["w1_sun", "w1_mon", "w1_tue", "w1_wed", "w1_thu", "w1_fri", "w1_sat"],
@@ -343,8 +347,8 @@ def main():
 
     prompt_data = json.dumps({
         "currentState": current_state,
-        "existingCustomMeals": existing_overrides.get("customMeals", {}),
-        "existingCustomWeeks": existing_overrides.get("customWeeks", {}),
+        "existingCustomMeals": {**(existing_overrides.get("customMeals") or {}), **(current_state.get("userMeals") or {})},
+        "existingCustomWeeks": {**(existing_overrides.get("customWeeks") or {}), **(current_state.get("customWeeks") or {})},
         "familyRatingsAndNotes": reviews,
         "newPostsToApply": pending,
     }, indent=2)
@@ -359,20 +363,38 @@ def main():
         if not isinstance(sl, list) or len(sl) != 7:
             del updated_slots[wk_id]
 
-    merged_user_meals = {
+    custom_meals = {
+        **(existing_overrides.get("customMeals") or {}),
         **(current_state.get("userMeals") or {}),
         **(result.get("newCustomMeals") or {}),
     }
+    custom_weeks = {
+        **(existing_overrides.get("customWeeks") or {}),
+        **(current_state.get("customWeeks") or {}),
+        **(result.get("newCustomWeeks") or {}),
+    }
+    banner = result.get("chefBanner") or current_state.get("chefBanner") or existing_overrides.get("chefBanner", "")
+
+    applied_notes = {**(watcher_state.get("appliedNotes") or {}), **cloud_applied}
+    note_statuses = result.get("noteStatuses") or {}
+    for item in pending:
+        ts = item["ts"]
+        processed.add(ts)
+        applied_notes[ts] = note_statuses.get(ts, "✓ Auto-Applied by Cloud Chef AI")
+
     new_week = result.get("activeWeek") or current_state.get("week", "w2")
     new_state = {
         "week": new_week,
         "slots": updated_slots,
         "checked": current_state.get("checked", []),
         "customItems": current_state.get("customItems", {"w1": [], "w2": []}),
-        "userMeals": merged_user_meals,
+        "userMeals": custom_meals,
+        "customWeeks": custom_weeks,
+        "appliedNotes": applied_notes,
+        "chefBanner": banner,
     }
 
-    # Push updated state back to Google Sheet via Apps Script POST
+    # Push updated state back to Google Sheet via Apps Script POST (0-delay instant status & recipe sync!)
     post_req = urllib.request.Request(
         SYNC_URL,
         data=json.dumps({"state": new_state}).encode("utf-8"),
@@ -382,18 +404,7 @@ def main():
     with urllib.request.urlopen(post_req, timeout=30) as resp:
         print("Synced new state to Google Sheet:", resp.read().decode("utf-8"))
 
-    # Update cloud_watcher_state.json for GitHub Pages
-    custom_meals = {**existing_overrides.get("customMeals", {}), **(result.get("newCustomMeals") or {})}
-    custom_weeks = {**existing_overrides.get("customWeeks", {}), **(result.get("newCustomWeeks") or {})}
-    banner = result.get("chefBanner") or existing_overrides.get("chefBanner", "")
-
-    applied_notes = watcher_state.get("appliedNotes", {})
-    note_statuses = result.get("noteStatuses") or {}
-    for item in pending:
-        ts = item["ts"]
-        processed.add(ts)
-        applied_notes[ts] = note_statuses.get(ts, "✓ Auto-Applied by Cloud Chef AI")
-
+    # Update cloud_watcher_state.json for GitHub Pages backup
     watcher_state["processedTimestamps"] = sorted(processed)
     watcher_state["appliedNotes"] = applied_notes
     watcher_state["aiOverrides"] = {
