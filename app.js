@@ -3134,7 +3134,7 @@ function renderMeals() {
 
     card.innerHTML = `
       <div class="meal-card-media">
-        <img src="${IMAGE_SOURCES[m.imgKey] || IMAGE_SOURCES.w2_sun}" alt="${escapeHtml(m.title)}" loading="lazy" />
+        <img src="${IMAGE_SOURCES[m.imgKey] || IMAGE_SOURCES.w2_sun}" alt="${escapeHtml(m.title)}" />
         <span class="day-badge">${DAYS_OF_WEEK[dayIdx]}</span>
         ${badgeHtml}
         ${m.repurposeBadge ? `<span class="repurpose-badge">${escapeHtml(m.repurposeBadge)}</span>` : ''}
