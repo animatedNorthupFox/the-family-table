@@ -3243,7 +3243,7 @@ function openRecipe(mealId, dayIdx = null) {
             <div id="cook-step-${m.id}-${idx}" class="step-card ${doneSteps.has(idx) ? 'done' : ''}"
               onclick="toggleCookStep('${m.id}', ${idx})">
               <span class="step-num-circle">${idx + 1}</span>
-              <div class="step-text">${escapeHtml(st)}</div>
+              <div class="step-text">${escapeHtml(String(st).replace(/^(?:step\s*\d+\s*[:.)\-]\s*|\d+\s*[.)]\s*)/i, ''))}</div>
             </div>
           `).join('')}
         </div>
