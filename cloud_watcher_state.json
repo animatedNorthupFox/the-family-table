@@ -5,7 +5,8 @@
     "2026-12-17T01:11:01.761Z",
     "2026-12-17T01:13:41.611Z",
     "2026-12-17T01:26:24.859Z",
-    "2026-12-17T01:28:05.870Z"
+    "2026-12-17T01:28:05.870Z",
+    "2026-12-17T02:01:49.695Z"
   ],
   "appliedNotes": {
     "2026-12-13T16:25:39.847Z": "\u2713 Applied by Chef AI (Mon & Tue \u2192 Eating Out)",
@@ -13,7 +14,8 @@
     "2026-12-17T01:11:01.761Z": "\u2713 Auto-Added Mac & Cheese with Chicken to Swap Vault",
     "2026-12-17T01:13:41.611Z": "\u2713 Auto-Placed Mac & Cheese on Monday of Week 2",
     "2026-12-17T01:26:24.859Z": "\u2713 Auto-Placed Thick-Crust Pan Pizza on Week 2 Friday",
-    "2026-12-17T01:28:05.870Z": "\u2713 Auto-Placed Chicago Deep-Dish Skillet Pizza on Week 1 Saturday"
+    "2026-12-17T01:28:05.870Z": "\u2713 Auto-Placed Chicago Deep-Dish Skillet Pizza on Week 1 Saturday",
+    "2026-12-17T02:01:49.695Z": "\u2713 Auto-Applied by Chef AI (Added Chicken Ramen to Tuesday of Week 2)"
   },
   "aiOverrides": {
     "customMeals": {
@@ -363,10 +365,99 @@
         "emerson": "Pizza lover\u2019s dream! Crispy buttery deep-dish crust with mild aged cheeses and pepperoni \u2014 zero hidden onions, veggies, or spice.",
         "emersonShort": "Emerson Favorite",
         "emersonBackup": false
+      },
+      "custom_low_fodmap_chicken_ramen_bowls": {
+        "id": "custom_low_fodmap_chicken_ramen_bowls",
+        "source": "Chef AI",
+        "servings": 4,
+        "prepTime": "15 mins",
+        "cookTime": "15 mins",
+        "imgKey": "v_chicken_rice_soup",
+        "pace": "Quick \u226425m",
+        "category": "quick",
+        "time": "15m prep \u00b7 15m cook",
+        "title": "20-Minute Comfort Chicken & Scallion Ramen Bowls",
+        "blurb": "A comforting, non-spicy Japanese-inspired noodle soup featuring tender sliced chicken breast, gluten-free ramen noodles, scallion greens, ginger, and soy sauce in a rich low-FODMAP chicken broth.",
+        "sourceName": "Chef AI Original (Low-FODMAP)",
+        "sourceUrl": "",
+        "repurposeBadge": "Chef AI \u00b7 4 Servings",
+        "repurposeNote": "Created for Week 2 Tuesday Ramen Night",
+        "nutrition": {
+          "calories": 480,
+          "protein": "36g",
+          "carbs": "54g",
+          "fat": "12g",
+          "saturatedFat": "4g",
+          "fiber": "3g",
+          "sodium": "720mg"
+        },
+        "ingredients": [
+          "4 packs (3 oz each) ramen noodles (rice-based or gluten-free wheat-free ramen)",
+          "1.25 lb boneless, skinless chicken breasts",
+          "1 tbsp toasted sesame oil",
+          "1 tbsp fresh ginger, finely grated",
+          "1 bunch scallions, green tops only, sliced thin",
+          "4 cups low-FODMAP chicken broth",
+          "2 cups water",
+          "3 tbsp gluten-free tamari or soy sauce",
+          "1 tbsp maple syrup",
+          "2 cups baby spinach or shredded carrots",
+          "4 soft-boiled eggs, halved (optional)"
+        ],
+        "steps": [
+          "Bring a large pot of water to a boil, cook ramen noodles according to package instructions until tender, then drain and divide among 4 serving bowls.",
+          "Season chicken breasts with 1/2 tsp kosher salt and a pinch of black pepper.",
+          "Heat sesame oil in a large soup pot over medium-high heat. Add chicken breasts and sear for 5 to 6 minutes per side until golden and fully cooked (internal temp 165\u00b0F). Remove, let rest for 3 minutes, then slice thin.",
+          "In the same pot, add grated ginger and half of the sliced scallion greens, saut\u00e9ing for 30 seconds until fragrant (no onions/garlic).",
+          "Pour in the low-FODMAP chicken broth, water, soy sauce, and maple syrup. Bring to a gentle simmer for 5 minutes.",
+          "Add baby spinach or carrots into the hot broth until wilted.",
+          "Ladle the hot savory broth and tender veggies over the prepared ramen noodles in each bowl. Top with sliced chicken and soft-boiled egg halves. Serve warm!"
+        ],
+        "swaps": [
+          "Use 100% rice ramen noodles for certified gluten-free bowls.",
+          "Keep chicken and noodles plain in separate bowls for Emerson if preferred."
+        ],
+        "groceries": [
+          {
+            "aisle": "Meat & Seafood",
+            "name": "Chicken breast (1.25 lb)"
+          },
+          {
+            "aisle": "Pantry, Pasta & Grains",
+            "name": "Ramen noodles (rice or gluten-free, 4 packs)"
+          },
+          {
+            "aisle": "Produce",
+            "name": "Fresh ginger"
+          },
+          {
+            "aisle": "Produce",
+            "name": "Scallions (green tops only)"
+          },
+          {
+            "aisle": "Produce",
+            "name": "Baby spinach"
+          },
+          {
+            "aisle": "Pantry, Pasta & Grains",
+            "name": "Low-FODMAP chicken broth"
+          },
+          {
+            "aisle": "Pantry, Pasta & Grains",
+            "name": "Gluten-free soy sauce or tamari"
+          },
+          {
+            "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
+            "name": "Eggs (4)"
+          }
+        ],
+        "emerson": "Warm, comforting noodle soup made completely non-spicy and tailored to Emerson's love for simple ramen components.",
+        "emersonShort": "Emerson Favorite",
+        "emersonBackup": false
       }
     },
     "customWeeks": {},
-    "chefBanner": "Added Thick-Crust Pan Pizza to Week 2 Friday & Chicago-Style Deep-Dish Skillet Pizza to Week 1 Saturday (100% hard-cheese Low-FODMAP, 4 servings)!"
+    "chefBanner": "Added 20-Minute Comfort Chicken & Scallion Ramen Bowls to Tuesday of Week 2!"
   },
-  "lastWatcherRun": "2026-12-17T01:28:22.866520+00:00"
+  "lastWatcherRun": "2026-12-17T02:01:57.635489+00:00"
 }
