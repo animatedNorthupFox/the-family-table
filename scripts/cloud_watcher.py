@@ -29,6 +29,9 @@ STRICT LOW-FODMAP & DIETARY RULES (NEVER VIOLATE):
 - Allowed flavor builders: garlic powder, onion powder, scallion greens (green tops only), dried herbs & spices, lemon/lime/orange, soy sauce, ginger, toasted sesame oil, pure maple syrup or brown sugar.
 - House staples always on hand: broccoli, spinach, carrots, lettuce, green beans. Also great: green bell peppers, potatoes, rice, GF/regular pasta, corn tortillas.
 
+- Approved proteins ONLY: chicken (breasts, thighs, whole), ground turkey, pork, steak, ground beef, shrimp, eggs (NO salmon/fish).
+- Every recipe MUST be planned for **4 servings** (`"servings": 4`) using **100% US Imperial measurements ONLY** (`lb`, `oz`, `cups`, `tbsp`, `tsp`, `pinch`, `inches`, `°F` — NEVER metric grams/ml/Celsius).
+
 BUILT-IN MEAL IDS (slots array is ALWAYS 7 meal IDs for [Sun, Mon, Tue, Wed, Thu, Fri, Sat]):
 - w1_sun: Crispy Parmesan Roast Chicken & Butter-Broth Mashed Potatoes (oven)
 - w1_mon: Maple-Soy-Ginger Glazed Shrimp & Broccoli Bowls (quick)
@@ -44,23 +47,35 @@ BUILT-IN MEAL IDS (slots array is ALWAYS 7 meal IDs for [Sun, Mon, Tue, Wed, Thu
 - w2_thu: Pan-Seared Lemon-Butter Chicken Cutlets & Parmesan Spinach Pasta (quick)
 - w2_fri: Loaded Mild Chili & Aged-Cheddar Baked Potatoes (quick, uses w2_wed)
 - w2_sat: Sheet-Pan Lime-Cumin Steak Fajitas with Green Peppers (oven)
-- v_eatout: Eating Out — Kitchen Night Off (0 groceries! Use whenever family says eating out / night off / busy / traveling)
+- v_eatout: No Cooked Meal Tonight (0 groceries! Use whenever family says no cooked meal / eating out / night off / busy / traveling)
 - v_weddingsoup: Slow-Cooker Parmesan Meatball, Carrot & Spinach Wedding Soup (slow, soup)
 - v_chowder: Slow-Cooker Velvety Chicken, Potato & Cheddar Chowder (slow, soup/chowder)
+- v_chicken_rice_soup: Slow-Cooker Lemony Chicken, Carrot & Jasmine Rice Soup (slow, soup)
 - v_tenders: Crispy Oven Parmesan Chicken Tenders & Roasted Carrot Fries (oven)
+- v_lemon_thighs: Sheet-Pan Crispy Lemon-Herb Chicken Thighs & Golden Potatoes (oven)
 - v_teriyaki: 20-Minute Teriyaki Ground Turkey & Green Bean Rice Bowls (quick)
+- v_mongolian_beef: 20-Minute Crispy Mongolian-Style Flank Steak & Scallion Greens (quick)
+- v_shrimp_scampi: Lemon-Butter & Parmesan Shrimp Pasta — Low-FODMAP Scampi (quick)
+- v_pulled_chicken: Slow-Cooker Maple-Dijon Pulled Chicken & Crispy Potato Wedges (slow)
+- v_pork_chops: Cast-Iron Rosemary-Butter Pork Chops, Mashed Potatoes & Carrots (quick)
+- v_turkey_tacos: 20-Minute Crispy Ground Turkey & Aged-Cheddar Tacos (quick)
+- v_smash_burgers: Cast-Iron Cheddar Smash Burgers & Crispy Oven Fries (quick)
 - v_steakbites: Herb-Butter Sirloin Steak Bites, Crispy Diced Potatoes & Broccoli (quick)
 - v_eggroll: 15-Minute "Egg Roll in a Bowl" Crispy Pork Skillet (quick)
 - v_pizzas: Crispy Thin-Crust Corn Tortilla Bar Pizzas (quick/oven)
 
-If creating a brand-new recipe not in the built-in list, add it under `newCustomMeals` keyed by `"custom_<slug>"` with fields:
+If creating a brand-new recipe not in the built-in list, it MUST be a complete, self-contained 4-serving US Imperial recipe inside the app under `newCustomMeals` keyed by `"custom_<slug>"`:
 {
-  "id": "custom_<slug>", "source": "Chef AI",
-  "imgKey": "<closest key from: sun, mon, tue, wed, thu, fri, sat, w2_sun, w2_mon, w2_tue, w2_wed, w2_thu, w2_fri, w2_sat, v_tenders, v_teriyaki, v_steakbites, v_chowder, v_eggroll, v_pizzas, v_weddingsoup, v_eatout>",
+  "id": "custom_<slug>", "source": "Chef AI", "servings": 4, "prepTime": "15 mins", "cookTime": "20 mins",
+  "imgKey": "<closest key from: sun, mon, tue, wed, thu, fri, sat, w2_sun, w2_mon, w2_tue, w2_wed, w2_thu, w2_fri, w2_sat, v_tenders, v_teriyaki, v_steakbites, v_chowder, v_eggroll, v_pizzas, v_weddingsoup, v_lemon_thighs, v_mongolian_beef, v_shrimp_scampi, v_pulled_chicken, v_pork_chops, v_turkey_tacos, v_chicken_rice_soup, v_smash_burgers, v_eatout>",
   "pace": "Quick <=25m | Oven | Slow Cooker", "category": "quick | oven | slow", "time": "15m prep · 20m cook",
-  "title": "...", "blurb": "...", "nytTitle": "...", "nytSearch": "...",
-  "repurposeBadge": "Chef AI Custom", "repurposeNote": "...",
-  "swaps": ["..."], "ingredients": ["..."],
+  "title": "...", "blurb": "...",
+  "sourceName": "Chef AI Original (Low-FODMAP)", "sourceUrl": "",
+  "repurposeBadge": "Chef AI · 4 Servings", "repurposeNote": "...",
+  "nutrition": { "calories": 520, "protein": "38g", "carbs": "40g", "fat": "22g", "saturatedFat": "8g", "fiber": "4g", "sodium": "640mg" },
+  "ingredients": ["1.5 lb ...", "2 tbsp salted butter", "1 tsp kosher salt", "...(8-12 complete US Imperial ingredients with Low-FODMAP swaps already baked in)"],
+  "steps": ["Step 1 instructions in °F and US Imperial...", "Step 2...", "...(5-7 clear, straightforward cooking steps)"],
+  "swaps": ["..."],
   "groceries": [{"aisle": "Meat & Seafood | Produce | Dairy & Eggs (Hard Cheese & Butter) | Pantry, Pasta & Grains", "name": "..."}],
   "emerson": "...", "emersonShort": "Emerson Favorite | Easy Backup OK", "emersonBackup": false
 }

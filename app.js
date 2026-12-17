@@ -25,7 +25,15 @@ const IMAGE_SOURCES = window.__EMBEDDED_IMAGES__ || {
   v_eggroll: 'images/v_eggroll.jpg',
   v_pizzas: 'images/v_pizzas.jpg',
   v_eatout: 'images/v_eatout.jpg',
-  v_weddingsoup: 'images/v_weddingsoup.jpg'
+  v_weddingsoup: 'images/v_weddingsoup.jpg',
+  v_lemon_thighs: 'images/v_lemon_thighs.jpg',
+  v_mongolian_beef: 'images/v_mongolian_beef.jpg',
+  v_shrimp_scampi: 'images/v_shrimp_scampi.jpg',
+  v_pulled_chicken: 'images/v_pulled_chicken.jpg',
+  v_pork_chops: 'images/v_pork_chops.jpg',
+  v_turkey_tacos: 'images/v_turkey_tacos.jpg',
+  v_chicken_rice_soup: 'images/v_chicken_rice_soup.jpg',
+  v_smash_burgers: 'images/v_smash_burgers.jpg'
 };
 
 const DAYS_OF_WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -35,526 +43,2403 @@ const DEFAULT_DAY_PACE = ['oven', 'quick', 'quick', 'slow', 'quick', 'quick', 'o
 /* ---------- Master Recipe Catalog (20 Dishes w/ Per-Recipe Grocery Items) ---------- */
 
 const BASE_RECIPES = {
-  // === WEEK 1 ORIGINALS ===
-  w1_sun: {
-    id: 'w1_sun', source: 'Week 1', imgKey: 'sun', pace: 'Oven · Anchor', category: 'oven', time: '20m prep · 60m oven',
-    title: 'Crispy Parmesan Roast Chicken & Butter-Broth Mashed Potatoes',
-    blurb: 'Golden, lemon-and-rosemary roasted whole chicken with caramelized carrots and silky milk-free mashed potatoes.',
-    nytTitle: 'Crispy Parmesan Roast Chicken With Lemon — Melissa Clark',
-    nytSearch: 'Crispy Parmesan Roast Chicken With Lemon Melissa Clark',
-    repurposeBadge: 'Extra Chicken → Salads/Bowls',
-    repurposeNote: 'Roast a 4.5–5 lb bird (or add 2 extra breasts) to have 2–3 cups of cold shredded chicken ready for a quick second dinner.',
-    swaps: [
-      'Omit optional red-pepper flakes for zero heat.',
-      'Use 1–1½ tsp dried rosemary + ½ tsp garlic powder + ½ tsp onion powder in the salt rub.',
-      'Mashed potatoes (hard cheese & butter only): mash Yukon Golds with salted butter, warm low-FODMAP chicken broth, and grated Parmesan.'
+  "w1_sun": {
+    "id": "w1_sun",
+    "source": "Week 1",
+    "imgKey": "sun",
+    "servings": 4,
+    "prepTime": "20 mins",
+    "cookTime": "60 mins",
+    "pace": "Oven · Anchor",
+    "category": "oven",
+    "time": "20m prep · 60m oven",
+    "title": "Crispy Parmesan Roast Chicken & Butter-Broth Mashed Potatoes",
+    "blurb": "Golden lemon-and-rosemary Parmesan-crusted roast chicken with caramelized carrots and silky milk-free mashed Yukon Gold potatoes.",
+    "sourceName": "RecipeTin Eats & Melissa Clark Style (Adapted Low-FODMAP)",
+    "sourceUrl": "https://www.recipetineats.com/roast-chicken/",
+    "repurposeBadge": "Extra Chicken → Salads/Bowls",
+    "repurposeNote": "Sized with a 4.5 to 5 lb whole bird so you plate 4 hearty dinner servings tonight PLUS yield about 3 cups (12 oz) of chilled shredded roast chicken for Tuesday's Crunchy Asian Chicken Salad.",
+    "nutrition": {
+      "calories": 660,
+      "protein": "44g",
+      "carbs": "49g",
+      "fat": "32g",
+      "saturatedFat": "13g",
+      "fiber": "6g",
+      "sodium": "760mg"
+    },
+    "ingredients": [
+      "1 whole chicken (4.5 to 5 lb), giblets removed and patted very dry inside and out",
+      "1 medium lemon, finely zested (about 1.5 tsp zest) and halved",
+      "2.5 tsp Diamond Crystal kosher salt (or 1.75 tsp fine sea salt), divided",
+      "1 tsp freshly ground black pepper, divided",
+      "1.5 tsp dried crushed rosemary (plus 3 fresh rosemary sprigs for the cavity, optional)",
+      "1/2 tsp garlic powder",
+      "1/2 tsp onion powder",
+      "2.5 tbsp extra-virgin olive oil, divided",
+      "2/3 cup finely grated Parmesan cheese, divided (1/3 cup for chicken crust, 1/3 cup for potatoes)",
+      "1 lb medium carrots, peeled, halved crosswise, and thick tops halved lengthwise",
+      "2 lb Yukon Gold potatoes, peeled and cut into 1.5-inch chunks",
+      "4 tbsp (1/2 stick) salted butter, cut into pieces",
+      "2/3 cup warm low-FODMAP chicken broth (certified onion- and garlic-free), plus a splash more as needed"
     ],
-    ingredients: ['1 whole chicken (4.5–5 lb), patted dry', '1 lemon, zested and halved', '⅓ cup finely grated Parmesan (+ extra for potatoes)', '2 lb Yukon Gold potatoes + salted butter + chicken broth', '1 lb carrots, peeled and halved'],
-    groceries: [
-      { aisle: 'Meat & Seafood', name: 'Whole chicken (4.5–5 lb)' },
-      { aisle: 'Produce', name: 'Yukon Gold potatoes (2 lb)' },
-      { aisle: 'Produce', name: 'Lemon (1)' },
-      { aisle: 'Produce', name: 'Carrots (1 lb — check house staples)' },
-      { aisle: 'Dairy & Eggs (Hard Cheese & Butter)', name: 'Parmesan cheese wedge' },
-      { aisle: 'Dairy & Eggs (Hard Cheese & Butter)', name: 'Salted butter (1 stick)' },
-      { aisle: 'Pantry, Pasta & Grains', name: 'Low-FODMAP chicken broth (1 carton)' }
+    "steps": [
+      "Heat the oven to 425°F with a rack in the center. Line a large rimmed sheet pan or roasting pan with parchment or foil for easy cleanup.",
+      "In a small bowl, stir together the lemon zest, 2 tsp kosher salt, 3/4 tsp black pepper, dried rosemary, garlic powder, and onion powder. Pat the chicken completely dry with paper towels, then rub the seasoned lemon-herb salt evenly all over the skin and inside the cavity. Stuff 1 juiced or halved lemon piece and optional rosemary sprigs inside the cavity, tuck the wing tips under, and place breast-side up in the center of the pan. Drizzle the chicken skin with 1.5 tbsp olive oil.",
+      "Toss the cut carrots on the sheet pan around the chicken with the remaining 1 tbsp olive oil, 1/4 tsp kosher salt, and a pinch of black pepper, spreading them in an even layer.",
+      "Roast at 425°F for 30 minutes without opening the oven. Remove the pan briefly, turn the carrots with tongs, and evenly scatter 1/3 cup finely grated Parmesan over the chicken breast and legs. Return to the oven and roast for 25 to 30 minutes more, until the Parmesan skin is deep golden-crisp and an instant-read thermometer inserted into the thickest part of the thigh registers 165°F.",
+      "Meanwhile, place the Yukon Gold potatoes in a medium pot and cover with cold water by 1 inch. Add a generous pinch of salt, bring to a boil over high heat, then reduce to a gentle boil and cook for 14 to 16 minutes until fork-tender. Drain well and return the potatoes to the warm pot over low heat for 30 seconds to evaporate excess moisture.",
+      "Off the heat, mash the potatoes with the 4 tbsp salted butter, 2/3 cup warm low-FODMAP chicken broth, the remaining 1/3 cup finely grated Parmesan, 1/4 tsp kosher salt, and remaining 1/4 tsp black pepper until velvety and creamy (adding 1 to 2 tbsp extra warm broth if needed).",
+      "Transfer the roasted chicken to a cutting board and rest uncovered for 10 minutes so the crust stays crisp. Squeeze half of the reserved lemon into the warm pan drippings and stir. Carve 4 generous dinner portions of crispy-skinned chicken and serve alongside the butter-broth mashed potatoes and roasted carrots. Once cool, shred the remaining breast and thigh meat (about 3 cups / 12 oz) and refrigerate in an airtight container for Tuesday's salad."
     ],
-    emerson: 'Huge family favorite — roast chicken, mashed potatoes, and roasted carrots served completely separate.',
-    emersonShort: 'Emerson Favorite', emersonBackup: false
+    "swaps": [
+      "Zero milk or heavy cream: Yukon Gold potatoes whip up ultra-silky using salted butter, warm low-FODMAP chicken broth, and aged Parmesan.",
+      "Zero fresh garlic cloves or onions: pantry garlic powder, onion powder, lemon zest, and rosemary build savory roast-house aroma safely.",
+      "Zero red-pepper flakes for a 100% mild, kid-approved Parmesan crust."
+    ],
+    "groceries": [
+      {
+        "aisle": "Meat & Seafood",
+        "name": "Whole chicken (4.5–5 lb)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Yukon Gold potatoes (2 lb)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Lemon (1)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Carrots (1 lb — check house staples)"
+      },
+      {
+        "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
+        "name": "Parmesan cheese wedge"
+      },
+      {
+        "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
+        "name": "Salted butter (1 stick)"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Low-FODMAP chicken broth (1 carton)"
+      }
+    ],
+    "emerson": "Huge family favorite — crispy roast chicken, buttery mashed potatoes, and sweet roasted carrots plated in 100% separate sections.",
+    "emersonShort": "Emerson Favorite",
+    "emersonBackup": false
   },
-
-  w1_mon: {
-    id: 'w1_mon', source: 'Week 1', imgKey: 'mon', pace: 'Quick ≤25m', category: 'quick', time: '15m prep · 10m cook',
-    title: 'Maple-Soy-Ginger Glazed Shrimp & Broccoli Bowls',
-    blurb: 'Glossy sweet-savory jumbo shrimp and crisp bright green broccoli over fluffy steamed jasmine rice.',
-    nytTitle: 'Honey Garlic Shrimp — NYT Cooking',
-    nytSearch: 'Honey Garlic Shrimp',
-    repurposeBadge: 'Double Rice → Fried Rice',
-    repurposeNote: 'Cook a double batch of jasmine rice (~2 cups dry) if Fried Rice or Rice Bowls are later in the week.',
-    swaps: [
-      'Swap honey (high FODMAP) 1:1 for pure maple syrup or light brown sugar.',
-      'Replace fresh garlic cloves with ½ tsp garlic powder + ¼ tsp onion powder whisked into the soy-ginger glaze.',
-      'Skip crushed red pepper flakes and use scallion greens only.'
+  "w1_mon": {
+    "id": "w1_mon",
+    "source": "Week 1",
+    "imgKey": "mon",
+    "servings": 4,
+    "prepTime": "15 mins",
+    "cookTime": "10 mins",
+    "pace": "Quick ≤25m",
+    "category": "quick",
+    "time": "15m prep · 10m cook",
+    "title": "Maple-Soy-Ginger Glazed Shrimp & Broccoli Bowls",
+    "blurb": "Glossy sweet-savory jumbo shrimp and crisp-tender bright green broccoli served over fluffy steamed jasmine rice.",
+    "sourceName": "NYT Cooking — Lidey Heuck (Adapted Low-FODMAP)",
+    "sourceUrl": "https://cooking.nytimes.com/recipes/1026055-honey-garlic-shrimp",
+    "repurposeBadge": "Double Rice → Fried Rice",
+    "repurposeNote": "Cook a double batch of jasmine rice tonight (2.5 cups dry total) so you serve half warm with tonight's bowls and chill ~3.5 cups cooked rice in the fridge for Friday's 15-Minute Fried Rice.",
+    "nutrition": {
+      "calories": 465,
+      "protein": "35g",
+      "carbs": "61g",
+      "fat": "9g",
+      "saturatedFat": "2g",
+      "fiber": "4g",
+      "sodium": "710mg"
+    },
+    "ingredients": [
+      "1.25 cups dry jasmine rice, rinsed until water runs clear (or cook 2.5 cups dry with 3.75 cups water to stash 3.5 cups cooked rice for Friday)",
+      "1.25 lb large raw shrimp (21/25 count), peeled, deveined, and patted very dry",
+      "1 large head broccoli (about 1 lb), cut into bite-sized florets",
+      "3 tbsp low-sodium soy sauce (or gluten-free tamari)",
+      "2.5 tbsp pure maple syrup",
+      "1 tbsp unseasoned rice vinegar",
+      "2 tbsp cold water",
+      "1.5 tsp cornstarch",
+      "2 tsp freshly grated ginger (or 3/4 tsp ground ginger)",
+      "1/2 tsp garlic powder",
+      "1/4 tsp onion powder",
+      "1.5 tbsp avocado or canola oil",
+      "1 tsp toasted sesame oil",
+      "4 scallions, green tops only, thinly sliced (white bulbs discarded)",
+      "1 tsp toasted sesame seeds (optional)"
     ],
-    ingredients: ['1 lb large raw shrimp, peeled & deveined', '1 large head broccoli, cut into florets', 'Jasmine rice', 'Soy sauce, maple syrup, fresh or ground ginger, scallion greens'],
-    groceries: [
-      { aisle: 'Meat & Seafood', name: 'Large raw shrimp, peeled & deveined (1 lb)' },
-      { aisle: 'Produce', name: 'Broccoli (1 large head — check staples)' },
-      { aisle: 'Produce', name: 'Scallions (1 bunch, green tops only)' },
-      { aisle: 'Produce', name: 'Fresh ginger root (small knob, or use ground)' },
-      { aisle: 'Pantry, Pasta & Grains', name: 'Jasmine or long-grain white rice' }
+    "steps": [
+      "Cook the rice first: combine 1.25 cups rinsed jasmine rice with 1.75 cups water and 1/4 tsp kosher salt in a medium saucepan (or 2.5 cups rice + 3.5 cups water + 1/2 tsp salt if doubling for Friday). Bring to a boil, cover tightly, reduce heat to low, and simmer for 15 minutes. Remove from heat and let steam covered for 5 minutes, then fluff with a fork. (If doubled, spread 3.5 cups cooked rice on a tray to cool quickly, then refrigerate for Friday.)",
+      "While the rice simmers, whisk the glaze in a small bowl: combine the soy sauce, pure maple syrup, rice vinegar, 2 tbsp cold water, cornstarch, grated ginger, garlic powder, and onion powder until smooth.",
+      "Steam the broccoli: place the broccoli florets in a microwave-safe bowl with 3 tbsp water, cover with a plate, and microwave on High for 3 to 4 minutes until bright green and crisp-tender (or steam in a covered skillet with 1/4 cup water for 3 minutes, then drain and wipe the skillet dry). Season lightly with a pinch of salt.",
+      "Heat 1.5 tbsp avocado or canola oil in a large 12-inch nonstick or stainless skillet over medium-high heat until shimmering. Arrange the patted-dry shrimp in a single layer, season lightly with a pinch of salt and black pepper, and sear undisturbed for 1.5 minutes until golden-pink on the bottom.",
+      "Flip the shrimp, give the maple-soy-ginger bowl a quick re-whisk so the cornstarch is suspended, and pour the sauce into the skillet. Cook, tossing constantly, for 60 to 90 seconds until the shrimp are opaque and curled and the glaze bubbles into a glossy amber coating.",
+      "Remove from the heat and drizzle with 1 tsp toasted sesame oil. Spoon warm jasmine rice into 4 bowls, top with the glazed shrimp and steamed broccoli, and garnish with sliced scallion green tops and sesame seeds."
     ],
-    emerson: 'Easy Backup Night: If Emerson skips shrimp, serve chicken nuggets or a hot dog alongside plain white rice & broccoli.',
-    emersonShort: 'Easy Backup OK', emersonBackup: true
+    "swaps": [
+      "Pure maple syrup replaces high-FODMAP honey 1:1 for a glossy caramel glaze with zero fructose overload.",
+      "Pantry garlic powder, onion powder, and fresh ginger deliver bold takeout flavor without fresh garlic cloves.",
+      "Uses scallion green tops only and zero crushed red-pepper flakes so every bite stays gentle and completely mild."
+    ],
+    "groceries": [
+      {
+        "aisle": "Meat & Seafood",
+        "name": "Large raw shrimp, peeled & deveined (1.25 lb)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Broccoli (1 large head — check staples)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Scallions (1 bunch, green tops only)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Fresh ginger root (small knob, or use ground)"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Jasmine rice (2.5 cups dry — double batch for Mon & Fri)"
+      }
+    ],
+    "emerson": "Easy Backup Night: If Emerson skips shrimp, serve warm chicken nuggets or a hot dog alongside plain jasmine rice and steamed broccoli.",
+    "emersonShort": "Easy Backup OK",
+    "emersonBackup": true
   },
-
-  w1_tue: {
-    id: 'w1_tue', source: 'Week 1', imgKey: 'tue', pace: 'Quick · No-Cook', category: 'quick', time: '15m prep · No cook',
-    title: 'California Chicken Cafe-Style Crunchy Asian Chicken Salad',
-    blurb: 'Chilled shredded roast chicken tossed with crisp romaine, carrots, toasted almonds, crispy rice noodles, and amber ginger-sesame dressing.',
-    nytTitle: 'Ginger-Sesame Chicken Salad — NYT Cooking',
-    nytSearch: 'Ginger Sesame Chicken Salad',
-    repurposeBadge: 'Uses Roast Chicken',
-    dependsOn: { mealId: 'w1_sun', fallbackAisle: 'Meat & Seafood', fallbackName: 'Cooked shredded/rotisserie chicken breast (2–3 cups)' },
-    repurposeNote: 'Uses Sunday’s chilled roast chicken (or cooked chicken breast if Sunday was swapped) — zero cooking required.',
-    swaps: [
-      'Dressing: whisk neutral oil, toasted sesame oil, rice vinegar, soy sauce, ginger, pinch of garlic powder, and 1 tsp maple syrup or brown sugar.',
-      'Use scallion greens only; skip raw red onions and snow peas.'
+  "w1_tue": {
+    "id": "w1_tue",
+    "source": "Week 1",
+    "imgKey": "tue",
+    "servings": 4,
+    "prepTime": "15 mins",
+    "cookTime": "0 mins",
+    "pace": "Quick · No-Cook",
+    "category": "quick",
+    "time": "15m prep · No cook",
+    "title": "California Chicken Cafe-Style Crunchy Asian Chicken Salad",
+    "blurb": "Chilled shredded roast chicken tossed with crisp romaine and iceberg, shredded carrots, toasted almonds, crispy rice noodles, and amber ginger-sesame-maple dressing.",
+    "sourceName": "FoodieCrush — California Chicken Cafe Style (Adapted Low-FODMAP)",
+    "sourceUrl": "https://www.foodiecrush.com/craving-chinese-chicken-salad-with-sesame-dressing/",
+    "repurposeBadge": "Uses Roast Chicken",
+    "dependsOn": {
+      "mealId": "w1_sun",
+      "fallbackAisle": "Meat & Seafood",
+      "fallbackName": "Cooked shredded/rotisserie chicken breast (12 oz / ~3 cups)"
+    },
+    "repurposeNote": "Uses 3 cups (about 12 oz) of Sunday's chilled shredded roast chicken — zero stove or oven time required on Tuesday night.",
+    "nutrition": {
+      "calories": 530,
+      "protein": "33g",
+      "carbs": "32g",
+      "fat": "30g",
+      "saturatedFat": "4g",
+      "fiber": "6g",
+      "sodium": "540mg"
+    },
+    "ingredients": [
+      "3 cups (about 12 oz) chilled shredded roast chicken (reserved from Sunday's roast chicken, or plain cooked chicken breast)",
+      "1 large head romaine lettuce, finely chopped into bite-sized ribbons (about 5 cups)",
+      "1/2 medium head iceberg lettuce, finely shredded for signature restaurant crunch (about 3 cups)",
+      "1 cup peeled, finely shredded or julienned carrots (about 2 medium carrots)",
+      "5 scallions, green tops only, thinly sliced on a bias (white bulbs discarded)",
+      "1/2 cup sliced almonds, lightly toasted",
+      "1.5 cups crispy rice noodles (crunchy chow mein noodles or gluten-free puffed rice vermicelli)",
+      "1/4 cup avocado oil or canola oil",
+      "1 tbsp toasted sesame oil",
+      "3 tbsp unseasoned rice vinegar",
+      "1.5 tbsp pure maple syrup",
+      "1 tbsp low-sodium soy sauce (or gluten-free tamari)",
+      "1.5 tsp freshly grated ginger (or 1/2 tsp ground ginger)",
+      "1/2 tsp garlic powder",
+      "1 tbsp toasted sesame seeds",
+      "1/4 tsp Diamond Crystal kosher salt and 1/4 tsp freshly ground black pepper"
     ],
-    ingredients: ['2–3 cups chilled shredded roast chicken', '1–2 heads romaine or iceberg lettuce, chopped', '1 cup shredded carrots + sliced scallion greens', 'Toasted sliced almonds + crispy rice noodles or wonton strips'],
-    groceries: [
-      { aisle: 'Produce', name: 'Romaine or iceberg lettuce (2 heads — check staples)' },
-      { aisle: 'Produce', name: 'Carrots (for shredding — check staples)' },
-      { aisle: 'Produce', name: 'Scallions (green tops)' },
-      { aisle: 'Pantry, Pasta & Grains', name: 'Crispy rice noodles or wonton strips + sliced almonds' }
+    "steps": [
+      "Make the ginger-sesame-maple dressing: add the avocado oil, toasted sesame oil, rice vinegar, pure maple syrup, soy sauce, grated ginger, garlic powder, sesame seeds, kosher salt, and black pepper to a mason jar with a tight lid (or a small bowl). Shake vigorously for 15 seconds (or whisk well) until emulsified and glossy.",
+      "If your sliced almonds aren't pre-toasted, warm them in a dry small skillet over medium heat for 2 to 3 minutes, tossing frequently until lightly golden and fragrant, then transfer immediately to a plate to cool.",
+      "In an extra-large salad bowl, combine the chopped romaine, shredded iceberg lettuce, chilled shredded chicken, shredded carrots, and sliced scallion green tops.",
+      "Give the dressing one quick re-shake, pour about three-quarters of it over the salad, and toss thoroughly with tongs until every leaf and strand of chicken is evenly coated. Taste and drizzle in the remaining dressing as desired.",
+      "Add the toasted sliced almonds and crispy rice noodles right at the end, toss once lightly so the noodles keep maximum crunch, and divide among 4 chilled wide bowls."
     ],
-    emerson: 'Easy Backup Night: Deconstructed chicken + carrots + rice/chips, or an aged-cheddar quesadilla / chicken nuggets.',
-    emersonShort: 'Easy Backup OK', emersonBackup: true
+    "swaps": [
+      "Homemade dressing swaps honey and raw grated garlic for pure maple syrup, freshly grated ginger, toasted sesame oil, and a pinch of garlic powder.",
+      "Uses scallion green tops only and skips snow peas and raw red onions while doubling down on crisp romaine-iceberg crunch.",
+      "Crispy rice vermicelli noodles keep the iconic LA salad crunch completely gluten-free friendly."
+    ],
+    "groceries": [
+      {
+        "aisle": "Produce",
+        "name": "Romaine & iceberg lettuce (2 heads — check staples)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Carrots (for shredding — check staples)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Scallions (green tops)"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Crispy rice noodles + sliced almonds"
+      }
+    ],
+    "emerson": "Easy Backup Night: Serve Emerson a deconstructed plate of shredded chicken, carrot sticks, and crunchy noodles/chips, or an aged-cheddar quesadilla.",
+    "emersonShort": "Easy Backup OK",
+    "emersonBackup": true
   },
-
-  w1_wed: {
-    id: 'w1_wed', source: 'Week 1', imgKey: 'wed', pace: 'Slow Cooker · Anchor', category: 'slow', time: '15m AM · 7–8h Low',
-    title: 'Slow-Cooker Citrus-Herb Pork Carnitas Tacos',
-    blurb: 'Melt-in-your-mouth citrus-braised pork shoulder crisped under the broiler and served with warm corn tortillas and sautéed green peppers.',
-    nytTitle: 'Slow-Cooker Mojo Pork / Carnitas — NYT Cooking',
-    nytSearch: 'Slow Cooker Carnitas Mojo Pork',
-    repurposeBadge: 'Extra Pork → Fried Rice',
-    repurposeNote: 'Cook a 3.5–4 lb pork shoulder and reserve ~2 cups of shredded pork for quick fried rice or quesadillas.',
-    swaps: [
-      'Skip fresh onion & garlic cloves — rub pork with cumin, dried oregano, garlic powder, onion powder, mild smoked paprika, salt, orange juice & lime juice.',
-      'Toppings (hard cheese only): shredded aged sharp cheddar, lettuce, sautéed green bell peppers, scallion greens.'
+  "w1_wed": {
+    "id": "w1_wed",
+    "source": "Week 1",
+    "imgKey": "wed",
+    "servings": 4,
+    "prepTime": "15 mins",
+    "cookTime": "7–8 hrs",
+    "pace": "Slow Cooker · Anchor",
+    "category": "slow",
+    "time": "15m AM · 7–8h Low",
+    "title": "Slow-Cooker Citrus-Herb Pork Carnitas Tacos",
+    "blurb": "Melt-in-your-mouth orange-and-lime braised pork shoulder crisped under the broiler and served on warm corn tortillas with sautéed green peppers and aged sharp cheddar.",
+    "sourceName": "RecipeTin Eats — Nagi Maehashi (Adapted Low-FODMAP)",
+    "sourceUrl": "https://www.recipetineats.com/pork-carnitas-mexican-slow-cooker-pulled-pork/",
+    "repurposeBadge": "Extra Pork → Fried Rice",
+    "repurposeNote": "Uses a 3.5 to 4 lb boneless pork shoulder so you serve 4 generous taco plates tonight PLUS pack away 2 cups (about 10 oz) of tender shredded pork for Friday's 15-Minute Crispy Pork Fried Rice.",
+    "nutrition": {
+      "calories": 615,
+      "protein": "47g",
+      "carbs": "42g",
+      "fat": "29g",
+      "saturatedFat": "12g",
+      "fiber": "6g",
+      "sodium": "690mg"
+    },
+    "ingredients": [
+      "3.5 to 4 lb boneless pork shoulder (pork butt), excess thick fat cap trimmed and cut into 4 large chunks",
+      "1 tbsp ground cumin",
+      "1 tbsp dried oregano (Mexican oregano if available)",
+      "1.5 tsp mild sweet or smoked paprika (zero cayenne)",
+      "1 tsp garlic powder",
+      "1 tsp onion powder",
+      "2 tsp Diamond Crystal kosher salt (or 1.5 tsp fine sea salt)",
+      "1/2 tsp freshly ground black pepper",
+      "2 medium navel oranges, halved (yielding about 3/4 cup fresh juice)",
+      "2 medium limes: 1 juiced into the slow cooker, 1 cut into wedges for serving",
+      "2 medium green bell peppers, cored and thinly sliced into strips",
+      "1 tbsp olive oil",
+      "12 corn tortillas (6-inch), warmed",
+      "1 cup (4 oz) shredded aged sharp cheddar cheese",
+      "2 cups finely shredded romaine or iceberg lettuce",
+      "3 scallions, green tops only, thinly sliced (white bulbs discarded)"
     ],
-    ingredients: ['3.5–4 lb boneless pork shoulder (pork butt)', '2 oranges + 2 limes (juiced)', '2 green bell peppers, thinly sliced', 'Corn tortillas, aged sharp cheddar, shredded lettuce'],
-    groceries: [
-      { aisle: 'Meat & Seafood', name: 'Boneless pork shoulder / butt (3.5–4 lb)' },
-      { aisle: 'Produce', name: 'Oranges (2) & Limes (2)' },
-      { aisle: 'Produce', name: 'Green bell peppers (2)' },
-      { aisle: 'Dairy & Eggs (Hard Cheese & Butter)', name: 'Aged sharp cheddar (8 oz)' },
-      { aisle: 'Pantry, Pasta & Grains', name: 'Corn tortillas (1 pack)' }
+    "steps": [
+      "In a small bowl, mix the cumin, dried oregano, mild smoked paprika, garlic powder, onion powder, kosher salt, and black pepper. Rub the spice blend thoroughly over all sides of the 4 pork shoulder chunks and place them snugly in a 5- to 6-quart slow cooker.",
+      "Squeeze the juice of both oranges and 1 lime around the pork (not directly on top so the spice rub stays put), then tuck 2 of the squeezed orange halves in alongside the meat. Cover and cook on Low for 7 to 8 hours (or on High for 4.5 to 5 hours) until the pork is fall-apart fork-tender.",
+      "Transfer the tender pork chunks to a large rimmed sheet pan, discard the spent orange halves, and shred the meat into bite-sized pieces with two forks. Skim excess fat from the slow-cooker citrus juices, then ladle about 3/4 cup of the savory juices over the shredded pork and toss gently to moisten.",
+      "Before broiling tonight's taco meat, scoop out 2 cups (about 10 oz) of the moistened shredded pork with 2 tbsp of braising juice into an airtight container and refrigerate for Friday's fried rice.",
+      "Position an oven rack 6 inches below the broiler and turn the broiler to High. Spread the remaining pork in an even layer on the sheet pan and broil for 4 to 6 minutes until the edges turn golden-brown and crispy, tossing once halfway and drizzling with another 2 to 3 tbsp of slow-cooker juices right after pulling from the oven.",
+      "While the pork crisps, heat 1 tbsp olive oil in a large skillet over medium-high heat. Add the sliced green bell peppers with a pinch of salt and sauté for 5 to 6 minutes until tender-crisp and lightly charred at the edges. Warm the corn tortillas in a dry skillet for 30 seconds per side (or wrap in damp paper towels and microwave for 45 seconds).",
+      "Serve the crispy carnitas family-style with warm corn tortillas, sautéed green peppers, shredded aged sharp cheddar, shredded lettuce, scallion green tops, and fresh lime wedges."
     ],
-    emerson: 'Taco night hit! Emerson builds his own plate with separate warm corn tortillas, crispy pork, shredded cheddar, and lettuce.',
-    emersonShort: 'Emerson Favorite', emersonBackup: false
+    "swaps": [
+      "Zero onions, garlic cloves, or jalapeños in the braise: fresh orange juice, lime, cumin, oregano, and garlic/onion powder build authentic citrus-herb carnitas flavor.",
+      "Hard cheese only: aged sharp cheddar replaces queso fresco and sour cream while staying 100% dairy-rule compliant.",
+      "Zero salsa or tomato: bright citrus pan juices and charred green bell peppers keep the tacos juicy without acid or heat."
+    ],
+    "groceries": [
+      {
+        "aisle": "Meat & Seafood",
+        "name": "Boneless pork shoulder / butt (3.5–4 lb)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Oranges (2) & Limes (2)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Green bell peppers (2)"
+      },
+      {
+        "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
+        "name": "Aged sharp cheddar (8 oz)"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Corn tortillas (1 pack)"
+      }
+    ],
+    "emerson": "Taco night hit! Emerson builds his own plate with separate warm corn tortillas, crispy mild pork, shredded aged cheddar, and crisp lettuce.",
+    "emersonShort": "Emerson Favorite",
+    "emersonBackup": false
   },
-
-  w1_thu: {
-    id: 'w1_thu', source: 'Week 1', imgKey: 'thu', pace: '≤45m', category: 'quick', time: '15m prep · 20m cook',
-    title: 'Spaghetti Cacio e Pepe with Seared Steak & Lemon Spinach',
-    blurb: 'Silky Pecorino-and-butter pasta paired with thinly sliced medium-rare steak and bright wilted spinach.',
-    nytTitle: 'Spaghetti Cacio e Pepe — Mark Bittman / Melissa Clark',
-    nytSearch: 'Spaghetti Cacio e Pepe',
-    repurposeBadge: 'Hard Cheese Only',
-    repurposeNote: 'Naturally Low FODMAP and dairy-compliant (butter + aged Pecorino/Parmesan only).',
-    swaps: [
-      'Works great with gluten-free or regular spaghetti — reserve an extra ½ cup starchy pasta water so the cheese emulsifies smoothly.',
-      'Sear flank or top sirloin steak in butter/oil with salt, pepper, and a pinch of garlic powder; wilt spinach with lemon juice.'
+  "w1_thu": {
+    "id": "w1_thu",
+    "source": "Week 1",
+    "imgKey": "thu",
+    "servings": 4,
+    "prepTime": "15 mins",
+    "cookTime": "20 mins",
+    "pace": "≤45m",
+    "category": "quick",
+    "time": "15m prep · 20m cook",
+    "title": "Spaghetti Cacio e Pepe with Seared Steak & Lemon Spinach",
+    "blurb": "Silky Pecorino-and-butter spaghetti paired with thinly sliced medium-rare pan-seared steak and bright lemon-wilted baby spinach.",
+    "sourceName": "NYT Cooking — Mark Bittman (Adapted Low-FODMAP)",
+    "sourceUrl": "https://cooking.nytimes.com/recipes/1017304-cacio-e-pepe",
+    "repurposeBadge": "Hard Cheese Only",
+    "repurposeNote": "Naturally Low-FODMAP and 100% compliant with the family's hard-aged-cheese-and-butter dairy rule — zero cream, garlic cloves, or shallots needed.",
+    "nutrition": {
+      "calories": 745,
+      "protein": "49g",
+      "carbs": "65g",
+      "fat": "32g",
+      "saturatedFat": "16g",
+      "fiber": "4g",
+      "sodium": "780mg"
+    },
+    "ingredients": [
+      "12 oz gluten-free or regular spaghetti",
+      "1.25 lb flank steak or top sirloin steak, patted dry",
+      "1.25 tsp Diamond Crystal kosher salt, plus 1 tbsp for the pasta water",
+      "1 tsp freshly cracked black pepper, divided (1/4 tsp for steak, 3/4 tsp for adult pasta finish)",
+      "1/2 tsp garlic powder (for steak seasoning)",
+      "1 tbsp extra-virgin olive oil",
+      "4 tbsp (1/2 stick) unsalted butter, cut into cubes and divided",
+      "1/2 cup (about 1.75 oz) very finely grated Pecorino Romano cheese (grated on a Microplane or fine star side of box grater)",
+      "1/2 cup (about 1.75 oz) very finely grated Parmesan cheese, plus extra for passing",
+      "1 bag (5 oz) fresh baby spinach",
+      "1 medium lemon, halved (for wilting spinach and finishing steak)"
     ],
-    ingredients: ['1 lb gluten-free (or regular) spaghetti', '1–1.25 lb flank or top sirloin steak', '1 cup finely grated Pecorino Romano and/or Parmesan + unsalted butter', '1 bag fresh spinach + 1 lemon'],
-    groceries: [
-      { aisle: 'Meat & Seafood', name: 'Flank or top sirloin steak (1–1.25 lb)' },
-      { aisle: 'Produce', name: 'Fresh spinach (1 bag — check staples)' },
-      { aisle: 'Produce', name: 'Lemon (1)' },
-      { aisle: 'Dairy & Eggs (Hard Cheese & Butter)', name: 'Pecorino Romano & Parmesan (~1 cup grated)' },
-      { aisle: 'Dairy & Eggs (Hard Cheese & Butter)', name: 'Unsalted butter' },
-      { aisle: 'Pantry, Pasta & Grains', name: 'Gluten-free or regular spaghetti (1 lb)' }
+    "steps": [
+      "Take the steak out of the fridge 15 minutes early, pat dry, and season evenly on both sides with 1.25 tsp kosher salt, 1/4 tsp black pepper, and 1/2 tsp garlic powder. Meanwhile, bring 3 quarts of water (using slightly less water concentrates the pasta starch!) with 1 tbsp salt to a boil in a large pot.",
+      "Heat 1 tbsp olive oil and 1 tbsp unsalted butter in a heavy 12-inch skillet (cast-iron or stainless) over medium-high heat until foaming subsides. Sear the steak for 4 to 5 minutes per side for medium-rare (130°F to 135°F internal temperature), adjusting by 1 minute for thickness. Transfer the steak to a cutting board to rest for 8 minutes.",
+      "Drop the spaghetti into the boiling water and cook, stirring frequently for the first 2 minutes, until 1 minute shy of al dente according to package directions. Before draining, scoop out and reserve 1.25 cups of the hot starchy pasta cooking water, then drain the pasta.",
+      "While the steak rests and pasta finishes, add the baby spinach and 1 tbsp water to the warm steak skillet over medium heat. Toss with tongs for 60 to 90 seconds just until wilted, squeeze the juice of half the lemon over top, and transfer the lemon spinach to a warm serving bowl. Wipe out the skillet.",
+      "Return the empty skillet (or pasta pot) over low heat and melt the remaining 3 tbsp unsalted butter with 1/2 cup of the hot starchy pasta water. Add the drained spaghetti and toss vigorously over low heat for 1 minute. Turn OFF the heat completely, wait 20 seconds so the pan isn't scorching, then sprinkle in the finely grated Pecorino Romano and Parmesan while tossing non-stop with tongs, adding 2 to 4 tbsp more pasta water as needed until a glossy, creamy cheese sauce coats every strand.",
+      "Emerson tip: plate Emerson's creamy cheese-and-butter pasta portion right now before adding heavy black pepper! Stir the remaining 3/4 tsp freshly cracked black pepper into the rest of the pasta in the pan. Thinly slice the rested steak against the grain, pour any board juices over the slices, and serve alongside the cacio e pepe and lemon spinach with lemon wedges."
     ],
-    emerson: 'Current family favorite! Pull Emerson’s pasta before adding heavy black pepper, and serve sliced steak on the side.',
-    emersonShort: 'Emerson Favorite', emersonBackup: false
+    "swaps": [
+      "Blending finely grated Pecorino Romano with Parmesan plus starchy pasta water and butter creates a foolproof, lump-free creaminess with zero heavy cream.",
+      "Works seamlessly with gluten-free corn/rice spaghetti (its extra starch actually makes the cheese emulsion even silkier!).",
+      "Steak is seasoned with kosher salt, black pepper, and garlic powder — zero fresh garlic cloves to burn in the skillet."
+    ],
+    "groceries": [
+      {
+        "aisle": "Meat & Seafood",
+        "name": "Flank or top sirloin steak (1.25 lb)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Fresh spinach (1 bag — check staples)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Lemon (1)"
+      },
+      {
+        "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
+        "name": "Pecorino Romano & Parmesan (~1 cup grated)"
+      },
+      {
+        "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
+        "name": "Unsalted butter"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Gluten-free or regular spaghetti (12–16 oz)"
+      }
+    ],
+    "emerson": "Current family favorite! Pull Emerson's creamy butter-and-cheese pasta portion before stirring in the cracked black pepper, and serve sliced steak on the side.",
+    "emersonShort": "Emerson Favorite",
+    "emersonBackup": false
   },
-
-  w1_fri: {
-    id: 'w1_fri', source: 'Week 1', imgKey: 'fri', pace: 'Quick ≤25m', category: 'quick', time: '10m prep · 15m cook',
-    title: '15-Minute Crispy Pork, Egg & Green Bean Fried Rice',
-    blurb: 'Takeout-style skillet fried rice using crispy shredded pork, fluffy scrambled eggs, carrots, and chopped green beans.',
-    nytTitle: 'Basic Fried Rice — Sam Sifton / NYT Cooking',
-    nytSearch: 'Basic Fried Rice',
-    repurposeBadge: 'Zero Peas · Takeout Hit',
-    dependsOn: { mealId: 'w1_wed', fallbackAisle: 'Meat & Seafood', fallbackName: 'Diced pork chops or ground pork (1 lb, for fried rice)' },
-    repurposeNote: 'Fastest dinner of the week — uses cold cooked rice and leftover shredded pork (or 1 lb quick-browned ground pork).',
-    swaps: [
-      'Zero peas, zero onions, zero fresh garlic cloves!',
-      'Swap peas for finely chopped green beans + diced carrots and plenty of scallion greens.',
-      'Season with soy sauce, toasted sesame oil, and a pinch of ground ginger & garlic powder.'
+  "w1_fri": {
+    "id": "w1_fri",
+    "source": "Week 1",
+    "imgKey": "fri",
+    "servings": 4,
+    "prepTime": "10 mins",
+    "cookTime": "15 mins",
+    "pace": "Quick ≤25m",
+    "category": "quick",
+    "time": "10m prep · 15m cook",
+    "title": "15-Minute Crispy Pork, Egg & Green Bean Fried Rice",
+    "blurb": "High-heat takeout-style skillet fried rice loaded with crispy caramelized pork, fluffy scrambled eggs, diced carrots, and pea-sized green beans.",
+    "sourceName": "RecipeTin Eats — Nagi Maehashi (Adapted Low-FODMAP)",
+    "sourceUrl": "https://www.recipetineats.com/egg-fried-rice/",
+    "repurposeBadge": "Zero Peas · Takeout Hit",
+    "dependsOn": {
+      "mealId": "w1_wed",
+      "fallbackAisle": "Meat & Seafood",
+      "fallbackName": "Ground pork or diced pork loin (1 lb, for fried rice)"
+    },
+    "repurposeNote": "Fastest dinner of the week — transforms Monday's chilled double-batch jasmine rice and 2 cups of Wednesday's leftover carnitas pork into hot takeout-style fried rice in 15 minutes.",
+    "nutrition": {
+      "calories": 530,
+      "protein": "30g",
+      "carbs": "50g",
+      "fat": "23g",
+      "saturatedFat": "6g",
+      "fiber": "3g",
+      "sodium": "680mg"
+    },
+    "ingredients": [
+      "3.5 cups cold cooked jasmine rice (chilled from Monday's double batch, clumps gently broken up with fingers)",
+      "2 cups (about 10 oz) leftover shredded carnitas pork from Wednesday (or 1 lb raw ground pork / finely diced pork loin if cooking fresh)",
+      "8 oz (1/2 lb) fresh green beans, trimmed and finely chopped into 1/4-inch pea-sized pieces",
+      "2 medium carrots, peeled and finely diced into 1/4-inch cubes (about 3/4 cup)",
+      "4 large eggs, beaten with a pinch of kosher salt",
+      "2 tbsp avocado or canola oil, divided",
+      "2.5 tbsp low-sodium soy sauce (or gluten-free tamari)",
+      "2 tsp toasted sesame oil",
+      "1.5 tsp freshly grated ginger (or 1/2 tsp ground ginger)",
+      "1/2 tsp garlic powder",
+      "1/2 tsp pure maple syrup or light brown sugar (balances the soy umami)",
+      "4 scallions, green tops only, thinly sliced (white bulbs discarded)"
     ],
-    ingredients: ['3–4 cups cold cooked jasmine rice', '2 cups shredded cooked pork (or 1 lb ground pork)', '3 eggs + ½ lb green beans (chopped) + 2 carrots (diced)', 'Scallion greens, soy sauce, toasted sesame oil'],
-    groceries: [
-      { aisle: 'Dairy & Eggs (Hard Cheese & Butter)', name: 'Eggs (½ dozen)' },
-      { aisle: 'Produce', name: 'Green beans (½ lb — check staples)' },
-      { aisle: 'Produce', name: 'Scallions (green tops)' },
-      { aisle: 'Pantry, Pasta & Grains', name: 'Jasmine rice (if not doubled earlier)' }
+    "steps": [
+      "Whisk the fried rice sauce in a small cup: combine the soy sauce, toasted sesame oil, grated ginger, garlic powder, and 1/2 tsp pure maple syrup (or brown sugar). Have all chopped veggies, beaten eggs, pork, and cold rice right next to the stove — once cooking starts, it takes under 12 minutes!",
+      "Heat 1 tbsp avocado or canola oil in a large 12-inch skillet or wok over medium-high heat. Add the leftover shredded carnitas pork in an even layer and cook undisturbed for 2 to 3 minutes until crispy and caramelized underneath, then toss for 1 minute and transfer to a clean plate. (Fallback if using 1 lb raw ground/diced pork: brown with 1/2 tsp salt for 6 to 7 minutes until cooked through and crisp, then transfer to the plate.)",
+      "Add 1/2 tbsp oil to the hot skillet along with the finely chopped green beans and diced carrots. Stir-fry over medium-high heat for 3 to 4 minutes until crisp-tender and bright in color. (If Emerson prefers plain pork-and-egg fried rice without veggies, scoop the cooked veggies onto half of the pork plate for a moment and fold them back in at the end!)",
+      "Push the vegetables to one side of the skillet (or clear the pan), add the remaining 1/2 tbsp oil to the open space, and pour in the 4 beaten eggs. Let set for 15 seconds, then gently scramble into soft, fluffy ribbons without overcooking.",
+      "Add the cold jasmine rice and crispy pork back to the skillet over high heat. Pour the soy-sesame-ginger sauce evenly over the rice and stir-fry constantly for 2 to 3 minutes, pressing out any remaining rice clumps with a flat spatula until every grain is hot, glossy, and lightly toasted.",
+      "Remove from heat, fold in the sliced scallion green tops (plus the cooked green beans and carrots if you pulled a veggie-free scoop for Emerson first), and serve immediately."
     ],
-    emerson: 'Loves Chinese food! Scoop out plain crispy pork + rice + egg before tossing in green beans, or swap for Friday pizza / hot dog.',
-    emersonShort: 'Chinese Food / Backup', emersonBackup: true
+    "swaps": [
+      "Zero peas! Finely chopped 1/4-inch green beans and diced carrots give the exact colorful crunch of restaurant fried rice without high-FODMAP peas.",
+      "Zero diced onions, scallion whites, or fresh garlic cloves — scallion green tops, ginger, garlic powder, and toasted sesame oil deliver authentic wok aroma.",
+      "Cold day-old jasmine rice fries up distinct and toasted instead of steaming sticky."
+    ],
+    "groceries": [
+      {
+        "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
+        "name": "Eggs (½ dozen)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Green beans (½ lb — check staples)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Carrots (2 medium — check staples)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Scallions (green tops)"
+      }
+    ],
+    "emerson": "Loves Chinese food! Pull out a bowl of plain crispy pork, fluffy egg, and soy-glazed rice before folding in the green beans, or use a Friday pizza / hot dog backup.",
+    "emersonShort": "Chinese Food / Backup",
+    "emersonBackup": true
   },
-
-  w1_sat: {
-    id: 'w1_sat', source: 'Week 1', imgKey: 'sat', pace: 'Oven · Sheet-Pan', category: 'oven', time: '20m prep · 28m oven',
-    title: 'Sheet-Pan Herb-Parmesan Turkey Meatballs, Potatoes & Broccoli',
-    blurb: 'Golden, savory meatballs roasted on one pan alongside crispy halved baby potatoes and charred broccoli florets.',
-    nytTitle: 'Sheet-Pan Meatballs With Crispy Potatoes — NYT Cooking',
-    nytSearch: 'Sheet Pan Meatballs Crispy Potatoes',
-    repurposeBadge: '1x Tomato Paste',
-    repurposeNote: 'Uses 1–2 tbsp tomato paste inside the meatball mix for rich umami without any tomato sauce or acidity.',
-    swaps: [
-      'Mix 1.5 lb ground turkey (or beef) with 1 egg, ½ cup Parmesan, ⅓ cup GF/regular breadcrumbs, 1–2 tbsp tomato paste, dried Italian herbs, garlic & onion powder.',
-      'Roast halved baby potatoes at 425°F for 12 min first, then add meatballs & broccoli for 16–18 min.'
+  "w1_sat": {
+    "id": "w1_sat",
+    "source": "Week 1",
+    "imgKey": "sat",
+    "servings": 4,
+    "prepTime": "20 mins",
+    "cookTime": "28 mins",
+    "pace": "Oven · Sheet-Pan",
+    "category": "oven",
+    "time": "20m prep · 28m oven",
+    "title": "Sheet-Pan Herb-Parmesan Turkey Meatballs, Crispy Potatoes & Broccoli",
+    "blurb": "Juicy savory Parmesan-herb turkey meatballs roasted on one sheet pan alongside golden halved baby potatoes and charred broccoli florets.",
+    "sourceName": "NYT Cooking — Sheet-Pan Baked Meatballs (Adapted Low-FODMAP)",
+    "sourceUrl": "https://cooking.nytimes.com/recipes/1026057-baked-chicken-meatballs",
+    "repurposeBadge": "1x Tomato Paste",
+    "repurposeNote": "Uses 1.5 tbsp tomato paste folded directly into the meatball mixture (our 1x/week minimal tomato allowance) for rich savory depth and moisture with zero tomato sauce or milk.",
+    "nutrition": {
+      "calories": 600,
+      "protein": "45g",
+      "carbs": "44g",
+      "fat": "27g",
+      "saturatedFat": "8g",
+      "fiber": "6g",
+      "sodium": "690mg"
+    },
+    "ingredients": [
+      "1.5 lb baby Yukon Gold or baby red potatoes, halved (or quartered if larger than 1.5 inches)",
+      "3 tbsp extra-virgin olive oil, divided (1 tbsp for potatoes, 1 tbsp in meatballs, 1 tbsp for broccoli)",
+      "1.75 tsp Diamond Crystal kosher salt, divided (1/2 tsp for potatoes, 1 tsp in meatballs, 1/4 tsp for broccoli)",
+      "3/4 tsp freshly ground black pepper, divided",
+      "1.5 lb ground turkey (93% lean / 7% fat — dark-meat blend stays juiciest)",
+      "1 large egg",
+      "1/2 cup (about 1.75 oz) finely grated Parmesan cheese, plus extra for serving",
+      "1/3 cup gluten-free or regular panko breadcrumbs",
+      "1.5 tbsp tomato paste (from a resealable tube)",
+      "2 tbsp low-FODMAP chicken broth or water (hydrates breadcrumbs with zero milk!)",
+      "1.5 tsp dried Italian herb seasoning (oregano, basil, thyme, rosemary — verify zero onion/garlic bits if blended, or use 3/4 tsp dried oregano + 3/4 tsp dried basil)",
+      "2 tbsp finely chopped fresh flat-leaf parsley (or 1 tsp dried parsley)",
+      "3/4 tsp garlic powder",
+      "1/2 tsp onion powder",
+      "1 large head broccoli (about 12 oz florets), cut into bite-sized florets"
     ],
-    ingredients: ['1.5 lb ground turkey (or 85/15 ground beef)', '1.5 lb baby potatoes, halved + 1 head broccoli', '1 egg + ½ cup grated Parmesan + ⅓ cup breadcrumbs', '1–2 tbsp tomato paste + dried Italian herbs'],
-    groceries: [
-      { aisle: 'Meat & Seafood', name: 'Ground turkey or 85/15 ground beef (1.5 lb)' },
-      { aisle: 'Produce', name: 'Baby potatoes (1.5 lb)' },
-      { aisle: 'Produce', name: 'Broccoli (1 head — check staples)' },
-      { aisle: 'Dairy & Eggs (Hard Cheese & Butter)', name: 'Parmesan cheese & 1 egg' },
-      { aisle: 'Pantry, Pasta & Grains', name: 'Tomato paste — small tube (1–2 tbsp)' },
-      { aisle: 'Pantry, Pasta & Grains', name: 'Breadcrumbs, GF or regular (⅓ cup)' }
+    "steps": [
+      "Heat the oven to 425°F with a rack in the lower-middle position. Toss the halved baby potatoes directly on an extra-large rimmed sheet pan (18 by 13 inches) with 1 tbsp olive oil, 1/2 tsp kosher salt, and 1/4 tsp black pepper. Arrange cut-side down on one third of the pan and roast for 12 minutes to give the potatoes a head start.",
+      "While the potatoes roast, hydrate the panade in a large mixing bowl: whisk together the egg, 1.5 tbsp tomato paste, 2 tbsp low-FODMAP chicken broth (or water), 1 tbsp olive oil, panko breadcrumbs, grated Parmesan, dried Italian herbs, parsley, garlic powder, onion powder, 1 tsp kosher salt, and 1/2 tsp black pepper. Let sit for 2 minutes so the breadcrumbs soften.",
+      "Add the 1.5 lb ground turkey to the bowl and mix gently with clean hands or a fork just until evenly combined (avoid overworking so the meatballs stay tender). Lightly dampen your hands with water and roll into 16 to 18 golf-ball-sized meatballs (about 1.5 inches wide).",
+      "In a medium bowl, toss the broccoli florets with the remaining 1 tbsp olive oil and 1/4 tsp kosher salt.",
+      "Remove the sheet pan from the oven after the potatoes' 12-minute head start (leave the potatoes cut-side down so their bottoms keep crisping!). Arrange the turkey meatballs in the center of the pan with a little space between each, and spread the oiled broccoli florets on the remaining side.",
+      "Roast at 425°F for 16 to 18 minutes more, until the meatballs are golden underneath and register 165°F in the center, the baby potatoes have crisp golden cut faces, and the broccoli edges are lightly charred. Finish with an extra snowfall of grated Parmesan if desired and serve."
     ],
-    emerson: 'Comfort classic with 100% separate components: savory meatballs, crispy roasted potatoes, and broccoli.',
-    emersonShort: 'Emerson Favorite', emersonBackup: false
+    "swaps": [
+      "Zero milk or ricotta in the meatballs: hydrating panko with 2 tbsp broth, 1.5 tbsp umami-rich tomato paste, olive oil, and Parmesan keeps lean turkey ultra-juicy.",
+      "Zero grated raw onion or fresh garlic cloves — pantry garlic powder, onion powder, and Italian herbs season the meatballs evenly.",
+      "Giving halved baby potatoes a 12-minute head start at 425°F means everything finishes hot and crispy on a single sheet pan."
+    ],
+    "groceries": [
+      {
+        "aisle": "Meat & Seafood",
+        "name": "Ground turkey, 93/7 lean (1.5 lb)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Baby potatoes (1.5 lb)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Broccoli (1 large head — check staples)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Fresh flat-leaf parsley (optional)"
+      },
+      {
+        "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
+        "name": "Parmesan cheese & 1 egg"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Tomato paste — small tube (1.5 tbsp)"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Panko breadcrumbs, GF or regular (⅓ cup)"
+      }
+    ],
+    "emerson": "Saturday comfort classic with 100% separate components on the plate: tender Parmesan meatballs, crispy roasted potatoes, and broccoli.",
+    "emersonShort": "Emerson Favorite",
+    "emersonBackup": false
   },
-
-  // === WEEK 2 ORIGINALS ===
-  w2_sun: {
-    id: 'w2_sun', source: 'Week 2', imgKey: 'w2_sun', pace: 'Oven · Anchor', category: 'oven', time: '15m prep · 30m oven',
-    title: 'Sheet-Pan Herb-Butter Pork Tenderloin, Smashed Potatoes & Green Beans',
-    blurb: 'Juicy roasted pork tenderloin rubbed with rosemary butter alongside crispy Parmesan smashed baby potatoes and charred green beans.',
-    nytTitle: 'Sheet-Pan Pork Tenderloin With Potatoes & Green Beans — NYT Cooking',
-    nytSearch: 'Sheet Pan Pork Tenderloin Potatoes Green Beans',
-    repurposeBadge: 'Extra Pork → Tue Bowls',
-    repurposeNote: 'Roast 2 pork tenderloins (~2.5 lb total) side by side; chill the second tenderloin unsliced for quick weeknight rice bowls.',
-    swaps: [
-      'Rub pork with softened butter, dried rosemary/thyme, ½ tsp garlic powder, ½ tsp onion powder, kosher salt & pepper.',
-      'Par-boil baby potatoes 10 min, smash on the sheet pan with melted butter and Parmesan, then roast with green beans.'
+  "w2_sun": {
+    "id": "w2_sun",
+    "source": "Week 2",
+    "imgKey": "w2_sun",
+    "servings": 4,
+    "prepTime": "15 min",
+    "cookTime": "30 min",
+    "pace": "Oven · Anchor",
+    "category": "oven",
+    "time": "15m prep · 30m oven",
+    "title": "Sheet-Pan Herb-Butter Pork Tenderloin, Smashed Potatoes & Green Beans",
+    "blurb": "Juicy rosemary-butter roasted pork tenderloin baked on one sheet pan alongside crispy Parmesan smashed baby potatoes and blistered green beans.",
+    "sourceName": "The Family Table Original (NYT Cooking Style)",
+    "sourceUrl": "",
+    "repurposeBadge": "Extra Pork → Tue Bowls",
+    "repurposeNote": "Roasts 2 pork tenderloins (2.5 lb total) side by side with zero extra effort: slice 1 tenderloin (1.25 lb) for 4 servings tonight and chill the 2nd whole tenderloin for Tuesday's 15-Minute Glazed Pork Rice Bowls.",
+    "nutrition": {
+      "calories": 535,
+      "protein": "39g",
+      "carbs": "36g",
+      "fat": "27g",
+      "saturatedFat": "12g",
+      "fiber": "5g",
+      "sodium": "620mg"
+    },
+    "ingredients": [
+      "2 boneless pork tenderloins (about 1.25 lb each, 2.5 lb total), silver skin trimmed and patted dry",
+      "1.5 lb baby Yukon Gold potatoes (about 1.5-inch diameter), scrubbed",
+      "12 oz (3/4 lb) fresh green beans, stem ends trimmed",
+      "4 tbsp salted butter, divided (2 tbsp softened for pork rub, 2 tbsp melted for potatoes)",
+      "2 tbsp extra-virgin olive oil, divided",
+      "1/2 cup (1.5 oz) finely grated Parmesan cheese",
+      "1.5 tsp dried crushed rosemary (or 1 tbsp finely chopped fresh rosemary)",
+      "1 tsp dried thyme leaves",
+      "1 tsp garlic powder, divided (3/4 tsp for pork, 1/4 tsp for potatoes)",
+      "3/4 tsp onion powder (for pork rub — zero fresh garlic or onion)",
+      "2 tsp kosher salt, divided, plus 1 tbsp kosher salt for potato boiling water",
+      "1/2 tsp freshly ground black pepper, divided"
     ],
-    ingredients: ['2 pork tenderloins (~2.5 lb total)', '1.5 lb baby potatoes + salted butter + grated Parmesan', '¾ lb green beans, trimmed', 'Dried rosemary, thyme, garlic powder, onion powder'],
-    groceries: [
-      { aisle: 'Meat & Seafood', name: '2 Pork tenderloins (~2.5 lb total)' },
-      { aisle: 'Produce', name: 'Baby potatoes (1.5 lb)' },
-      { aisle: 'Produce', name: 'Green beans (¾ lb — check staples)' },
-      { aisle: 'Dairy & Eggs (Hard Cheese & Butter)', name: 'Salted butter & Parmesan wedge' }
+    "steps": [
+      "1. Preheat & par-boil potatoes: Position a rack in the upper-middle of the oven and preheat to 425°F. Place the 1.5 lb baby potatoes in a medium pot, cover with cold water by 1 inch, add 1 tbsp kosher salt, and bring to a boil over high heat. Simmer briskly for 10 to 12 minutes until easily pierced with a fork, then drain well and let steam-dry for 3 minutes.",
+      "2. Mix the Low-FODMAP herb-butter rub: While the potatoes boil, mash together 2 tbsp softened salted butter, 1.5 tsp dried rosemary, 1 tsp dried thyme, 3/4 tsp garlic powder, 3/4 tsp onion powder, 1.25 tsp kosher salt, and 1/4 tsp black pepper in a small bowl until a fragrant paste forms.",
+      "3. Smash & season potatoes: Arrange the drained potatoes on one side of a large 18x13-inch rimmed sheet pan. Use the flat bottom of a drinking glass or measuring cup to gently smash each potato to 1/2-inch thickness. Drizzle with 2 tbsp melted salted butter and 1 tbsp olive oil, then sprinkle with 1/4 tsp garlic powder, 1/2 tsp kosher salt, and 1/2 cup grated Parmesan.",
+      "4. Add pork tenderloins & start roasting: Tuck the thin tail end of each pork tenderloin underneath so it cooks evenly, place both tenderloins down the center of the sheet pan, and rub all over with the herb butter. Roast at 425°F for 12 minutes so the potatoes start crisping and the pork develops color.",
+      "5. Add green beans & finish roasting: Remove the pan briefly, pile the 12 oz trimmed green beans onto the open corner/side of the pan, and toss right on the tray with the remaining 1 tbsp olive oil, 1/4 tsp kosher salt, and 1/4 tsp black pepper. Return to the 425°F oven for 13 to 15 minutes until the green beans are blistered, the smashed potatoes are deep golden-crisp, and an instant-read thermometer in the thickest part of the pork registers 145°F.",
+      "6. Rest, reserve & serve: Transfer both pork tenderloins to a cutting board and tent loosely with foil for 5 to 8 minutes so the juices redistribute. Cool and refrigerate 1 whole unsliced tenderloin in an airtight container for Tuesday's rice bowls; slice the other tenderloin into 1/2-inch medallions, spoon any buttery pan juices over top, and serve alongside the crispy Parmesan potatoes and green beans."
     ],
-    emerson: 'Big comfort win — tender sliced pork, crispy buttery potatoes, and green beans, all completely separate.',
-    emersonShort: 'Emerson Favorite', emersonBackup: false
+    "swaps": [
+      "Zero fresh garlic cloves or shallots: garlic powder and onion powder whipped into softened rosemary-thyme butter create rich savory crust with zero FODMAP triggers.",
+      "Dairy-compliant crunch: uses salted butter and aged grated Parmesan only on the smashed potatoes.",
+      "Cook-Once-Eat-Twice anchor: nutrition reflects 1 of 4 dinner servings tonight (using 1 of the 2 tenderloins); the second 1.25 lb tenderloin chills for Tuesday."
+    ],
+    "groceries": [
+      {
+        "aisle": "Meat & Seafood",
+        "name": "2 Pork tenderloins (about 2.5 lb total)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Baby Yukon Gold potatoes (1.5 lb)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Fresh green beans (12 oz / 3/4 lb — check staples)"
+      },
+      {
+        "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
+        "name": "Salted butter (1 stick)"
+      },
+      {
+        "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
+        "name": "Parmesan cheese wedge (for grating)"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Dried rosemary, dried thyme, garlic powder & onion powder (check spice rack)"
+      }
+    ],
+    "emerson": "Big comfort win — tender sliced pork medallions, crispy buttery Parmesan potatoes, and green beans plated completely separate.",
+    "emersonShort": "Emerson Favorite",
+    "emersonBackup": false
   },
-
-  w2_mon: {
-    id: 'w2_mon', source: 'Week 2', imgKey: 'w2_mon', pace: 'Quick ≤25m', category: 'quick', time: '10m prep · 15m cook',
-    title: '20-Minute Sesame-Ginger Ground Beef & Broccoli Bowls',
-    blurb: 'Savory caramelized ground beef in a mild soy-ginger-sesame glaze served over fluffy rice with bright steamed broccoli.',
-    nytTitle: 'Ginger-Soy Ground Beef & Broccoli — NYT Cooking',
-    nytSearch: 'Ground Beef Broccoli Stir Fry',
-    repurposeBadge: 'Double Rice → Bowls',
-    repurposeNote: 'Cook a double batch of steamed jasmine rice (~2 cups dry) and refrigerate half for an effortless second rice-bowl night.',
-    swaps: [
-      'Brown 1.25 lb ground beef with grated/ground ginger, ½ tsp garlic powder, ¼ tsp onion powder, soy sauce, toasted sesame oil, and 1 tbsp brown sugar or maple syrup.',
-      'Zero red-pepper flakes, zero sriracha, zero fresh garlic/onion; finish with sliced scallion greens.'
+  "w2_mon": {
+    "id": "w2_mon",
+    "source": "Week 2",
+    "imgKey": "w2_mon",
+    "servings": 4,
+    "prepTime": "10 min",
+    "cookTime": "15 min",
+    "pace": "Quick ≤25m",
+    "category": "quick",
+    "time": "10m prep · 15m cook",
+    "title": "20-Minute Sesame-Ginger Ground Beef & Broccoli Bowls",
+    "blurb": "Savory caramelized ground beef tossed in a glossy zero-heat soy, ginger, and toasted sesame glaze over fluffy jasmine rice with bright steamed broccoli.",
+    "sourceName": "RecipeTin Eats — Quick Asian Ground Beef Bowls (Adapted Low-FODMAP)",
+    "sourceUrl": "https://www.recipetineats.com/asian-beef-bowls/",
+    "repurposeBadge": "Double Rice → Tue Bowls",
+    "repurposeNote": "Cook 2 cups dry jasmine rice tonight (~6 cups cooked): serve half (3 cups) with tonight's beef bowls and refrigerate 3 cups for Tuesday's 15-Minute Glazed Pork Rice Bowls.",
+    "nutrition": {
+      "calories": 630,
+      "protein": "41g",
+      "carbs": "51g",
+      "fat": "28g",
+      "saturatedFat": "8g",
+      "fiber": "4g",
+      "sodium": "680mg"
+    },
+    "ingredients": [
+      "1.5 lb lean ground beef (90/10 or 85/15)",
+      "2 cups dry jasmine rice, rinsed until water runs clear (yields ~6 cups cooked: 3 cups for tonight + 3 cups reserved for Tuesday)",
+      "3 cups water and 1/2 tsp kosher salt (for cooking the double batch of rice)",
+      "1 large head broccoli (about 1 lb), cut into bite-size 1-inch florets (about 5 cups)",
+      "1/3 cup reduced-sodium soy sauce (or gluten-free tamari)",
+      "2 tbsp light brown sugar, packed (or 2 tbsp pure maple syrup — zero honey)",
+      "1/4 cup water (for glaze)",
+      "2 tsp cornstarch",
+      "1 tbsp freshly grated peeled ginger (or 1 tsp ground ginger)",
+      "3/4 tsp garlic powder",
+      "1/2 tsp onion powder",
+      "1 tbsp neutral cooking oil (avocado, canola, or vegetable oil)",
+      "1 tbsp toasted sesame oil",
+      "1/2 cup thinly sliced scallion green tops only (white bulbs discarded)",
+      "1 tbsp toasted sesame seeds"
     ],
-    ingredients: ['1.25 lb lean ground beef (85/15 or 90/10)', '1 large head broccoli, cut into florets', '2 cups dry jasmine rice (double batch)', 'Soy sauce, toasted sesame oil, ginger, brown sugar, scallion greens'],
-    groceries: [
-      { aisle: 'Meat & Seafood', name: 'Lean ground beef (1.25 lb)' },
-      { aisle: 'Produce', name: 'Broccoli (1 large head — check staples)' },
-      { aisle: 'Produce', name: 'Scallions (1 bunch, green tops) & ginger' },
-      { aisle: 'Pantry, Pasta & Grains', name: 'Jasmine or long-grain white rice (~2 cups dry)' }
+    "steps": [
+      "1. Start the double-batch jasmine rice: Combine 2 cups rinsed jasmine rice, 3 cups water, and 1/2 tsp kosher salt in a medium saucepan with a tight lid. Bring to a boil over high heat, immediately reduce heat to low, cover, and simmer for 12 to 14 minutes until water is absorbed. Remove from heat and let stand covered for 5 minutes, then fluff with a fork (set aside half — about 3 cups — to cool and refrigerate for Tuesday).",
+      "2. Whisk the Low-FODMAP sesame-ginger sauce: In a small bowl, whisk together 1/3 cup reduced-sodium soy sauce, 1/4 cup water, 2 tbsp packed light brown sugar, 2 tsp cornstarch, 1 tbsp grated fresh ginger, 3/4 tsp garlic powder, and 1/2 tsp onion powder until the cornstarch completely dissolves.",
+      "3. Steam the broccoli crisp-tender: Place the 5 cups broccoli florets in a microwave-safe bowl with 3 tbsp water, cover loosely with a plate, and microwave on High for 2.5 to 3.5 minutes (or steam in a covered skillet over medium-high with 1/4 cup water for 3 minutes) until bright emerald green and fork-tender; drain well.",
+      "4. Caramelize the ground beef: Heat 1 tbsp neutral oil in a large 12-inch skillet over high heat until shimmering. Add the 1.5 lb lean ground beef in an even layer and let sear undisturbed for 2.5 minutes to build deep browned crust, then break into bite-size crumbles with a wooden spoon and cook 3 to 4 minutes more until no pink remains (spoon off excess fat if using 85/15).",
+      "5. Glaze & finish with sesame: Give the soy-ginger sauce a quick re-whisk, pour it over the hot beef, and simmer briskly for 60 to 90 seconds, stirring constantly, until the glaze turns glossy and coats every crumble. Remove from heat and stir in 1 tbsp toasted sesame oil and half of the sliced scallion green tops.",
+      "6. Build the bowls: Divide 3 cups hot jasmine rice among 4 bowls (plating components side-by-side for Emerson), top with the glossy sesame-ginger beef and steamed broccoli florets, and garnish with the remaining scallion green tops and 1 tbsp toasted sesame seeds."
     ],
-    emerson: 'Loves Chinese food! Plate the glazed beef, plain white rice, and broccoli side-by-side (separate components).',
-    emersonShort: 'Emerson Favorite', emersonBackup: false
+    "swaps": [
+      "Zero fresh garlic, zero onion, zero scallion whites: grated fresh ginger + garlic powder + onion powder + scallion green tops deliver takeout aroma completely FODMAP-safe.",
+      "Zero honey & zero heat: sweetened with light brown sugar (or pure maple syrup) with no red-pepper flakes or sriracha.",
+      "Double-rice prep: nutrition reflects 1 serving tonight (3/4 cup cooked rice + 6 oz raw beef + broccoli); extra 3 cups rice chills for Tuesday."
+    ],
+    "groceries": [
+      {
+        "aisle": "Meat & Seafood",
+        "name": "Lean ground beef, 90/10 or 85/15 (1.5 lb)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Broccoli (1 large head, ~1 lb — check staples)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Scallions (1 bunch — green tops only)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Fresh ginger root (1 small knob)"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Jasmine white rice (2 cups dry — double batch)"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Reduced-sodium soy sauce (or GF tamari), toasted sesame oil & sesame seeds"
+      }
+    ],
+    "emerson": "Loves Chinese food! Plate the mild sweet-savory beef, plain white rice, and steamed broccoli completely separate side-by-side.",
+    "emersonShort": "Emerson Favorite",
+    "emersonBackup": false
   },
-
-  w2_tue: {
-    id: 'w2_tue', source: 'Week 2', imgKey: 'w2_tue', pace: 'Quick · Repurpose', category: 'quick', time: '10m prep · 5m skillet',
-    title: '15-Minute Glazed Pork, Carrot & Scallion Rice Bowls',
-    blurb: 'Thinly sliced roast pork tenderloin warmed in a quick soy-maple-ginger glaze over rice with crunchy carrots and crisp lettuce.',
-    nytTitle: 'Soy-Glazed Pork Rice Bowls — NYT Cooking',
-    nytSearch: 'Glazed Pork Rice Bowls Ginger',
-    repurposeBadge: 'Uses Sun Pork + Rice',
-    dependsOn: { mealId: 'w2_sun', fallbackAisle: 'Meat & Seafood', fallbackName: '1 Pork tenderloin or thin pork chops (1.25 lb)' },
-    repurposeNote: 'Uses Sunday’s second pork tenderloin and Monday’s chilled rice — on the table in 15 minutes flat.',
-    swaps: [
-      'Simmer 2 tbsp soy sauce, 1 tbsp pure maple syrup, 1 tsp rice vinegar, ½ tsp sesame oil, and ginger for 1 min, then toss in sliced pork to warm through.',
-      'Top bowls with shredded carrots, crisp lettuce ribbons, and scallion greens.'
+  "w2_tue": {
+    "id": "w2_tue",
+    "source": "Week 2",
+    "imgKey": "w2_tue",
+    "servings": 4,
+    "prepTime": "10 min",
+    "cookTime": "5 min",
+    "pace": "Quick · Repurpose",
+    "category": "quick",
+    "time": "10m prep · 5m skillet",
+    "title": "15-Minute Glazed Pork, Carrot & Scallion Rice Bowls",
+    "blurb": "Thinly sliced chilled roast pork tenderloin gently warmed in an amber soy-maple-ginger glaze over jasmine rice with julienned carrots and crisp romaine.",
+    "sourceName": "The Family Table Original (NYT Cooking Style)",
+    "sourceUrl": "",
+    "repurposeBadge": "Uses Sun Pork + Mon Rice",
+    "repurposeNote": "Zero raw-meat cooking tonight — slices Sunday's chilled 1.25 lb roast pork tenderloin and warms Monday's reserved 3 cups jasmine rice for a 15-minute dinner.",
+    "dependsOn": {
+      "mealId": "w2_sun",
+      "fallbackAisle": "Meat & Seafood",
+      "fallbackName": "1 Pork tenderloin (1.25 lb — sear & slice)"
+    },
+    "nutrition": {
+      "calories": 505,
+      "protein": "36g",
+      "carbs": "49g",
+      "fat": "17g",
+      "saturatedFat": "3.5g",
+      "fiber": "3g",
+      "sodium": "710mg"
+    },
+    "ingredients": [
+      "1 chilled cooked roast pork tenderloin from Sunday (about 1.25 lb raw weight; or 1 fresh 1.25 lb pork tenderloin seared & sliced if cooking standalone)",
+      "3 cups chilled cooked jasmine rice from Monday (or 1 cup dry jasmine rice freshly steamed with 1.5 cups water)",
+      "2 medium carrots (about 6 oz), peeled and julienned into thin matchsticks or coarsely shredded (about 1.5 cups)",
+      "1 heart romaine lettuce, thinly sliced into crisp ribbons (about 3 cups)",
+      "1/2 cup thinly sliced scallion green tops only (white bulbs discarded)",
+      "3 tbsp reduced-sodium soy sauce (or gluten-free tamari)",
+      "1.5 tbsp pure maple syrup (zero honey)",
+      "3 tbsp water",
+      "2 tsp unseasoned rice vinegar",
+      "1.5 tsp cornstarch",
+      "2 tsp freshly grated peeled ginger (or 3/4 tsp ground ginger)",
+      "1/2 tsp garlic powder",
+      "1/4 tsp onion powder",
+      "2 tsp neutral oil + 2 tsp toasted sesame oil",
+      "1 tbsp toasted sesame seeds"
     ],
-    ingredients: ['Chilled roast pork tenderloin', 'Steamed jasmine rice', 'Shredded carrots + shredded lettuce + scallion greens', 'Soy sauce, maple syrup, rice vinegar, sesame oil'],
-    groceries: [
-      { aisle: 'Produce', name: 'Carrots & lettuce (check house staples)' },
-      { aisle: 'Produce', name: 'Scallions (green tops)' }
+    "steps": [
+      "1. Slice the chilled roast pork: On a clean cutting board, slice Sunday's cold roast pork tenderloin crosswise into thin 1/4-inch medallions (chilled pork slices paper-thin without shredding). Set aside a few plain slices to warm separately if Emerson prefers unglazed pork.",
+      "2. Prep the fresh crunch toppings: Peel and julienne (or shred on a box grater) the 2 carrots, slice the romaine heart into crisp 1/4-inch ribbons, and slice 1/2 cup scallion green tops (discarding all white bulbs).",
+      "3. Warm the jasmine rice: Place the 3 cups chilled cooked jasmine rice in a microwave-safe bowl, sprinkle with 2 tbsp water, cover loosely, and microwave on High for 2 to 2.5 minutes until steaming and fluffy (fluff with a fork).",
+      "4. Simmer the glossy maple-ginger glaze: Whisk together 3 tbsp reduced-sodium soy sauce, 1.5 tbsp pure maple syrup, 3 tbsp water, 2 tsp rice vinegar, 1.5 tsp cornstarch, 2 tsp grated ginger, 1/2 tsp garlic powder, and 1/4 tsp onion powder in a small bowl. Heat 2 tsp neutral oil in a large 12-inch nonstick skillet over medium heat, pour in the glaze mixture, and simmer for 60 to 90 seconds, stirring, until bubbling, amber, and syrupy.",
+      "5. Toss pork gently to warm through: Reduce skillet heat to low, add the sliced roast pork tenderloin, and toss gently in the glaze for just 60 to 90 seconds until warmed to 130°F–140°F and lacquered without overcooking the tender meat. Remove from heat and drizzle with 2 tsp toasted sesame oil.",
+      "6. Assemble & serve: Divide the steaming jasmine rice among 4 bowls, arrange the glossy glazed pork, julienned carrots, and crisp romaine ribbons in colorful sections on top, and finish with scallion green tops and 1 tbsp toasted sesame seeds."
     ],
-    emerson: 'Easy Backup Night: Plain sliced pork + rice + carrots, or swap for chicken nuggets / hot dog.',
-    emersonShort: 'Easy Backup OK', emersonBackup: true
+    "swaps": [
+      "Pure maple syrup replaces honey 1:1 for glossy caramelization that stays strictly Low-FODMAP.",
+      "Quick low-heat warm-up keeps leftover pork tenderloin rosy and juicy — never rubbery — with zero onions, fresh garlic, or chili heat.",
+      "Standalone fallback: if Sunday Pork was skipped, sear 1.25 lb thinly sliced raw pork tenderloin in 1 tbsp oil over medium-high for 3 to 4 minutes before adding the glaze."
+    ],
+    "groceries": [
+      {
+        "aisle": "Produce",
+        "name": "Carrots (2 medium, for julienning — check staples)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Romaine lettuce hearts (1 pack — check staples)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Scallions (green tops only)"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Pure maple syrup & unseasoned rice vinegar (check pantry)"
+      }
+    ],
+    "emerson": "Easy Backup Night: Serve plain warmed sliced pork + white rice + carrot sticks separately, or swap in chicken nuggets / hot dog.",
+    "emersonShort": "Easy Backup OK",
+    "emersonBackup": true
   },
-
-  w2_wed: {
-    id: 'w2_wed', source: 'Week 2', imgKey: 'w2_wed', pace: 'Slow Cooker · Anchor', category: 'slow', time: '15m AM · 6–7h Low',
-    title: 'Slow-Cooker Mild Beef & Green Pepper Chili',
-    blurb: 'Deeply savory, cozy zero-heat chili simmered with green bell pepper, warm cumin, sweet paprika, and aged sharp cheddar.',
-    nytTitle: 'Slow-Cooker Beef Chili — NYT Cooking (Mild Low-FODMAP)',
-    nytSearch: 'Slow Cooker Chili',
-    repurposeBadge: '1x Tomato Paste · Extra Chili',
-    repurposeNote: 'Make a 2 lb batch and reserve ~3 cups of chili for Loaded Baked Potatoes or tortilla nachos.',
-    swaps: [
-      'Uses 2 tbsp tomato paste + low-FODMAP beef broth instead of canned tomatoes — rich and hearty with minimal tomato.',
-      'Zero onions, garlic cloves, celery, or cayenne! Season with 2 tbsp sweet paprika, 1 tbsp cumin, 1 tsp oregano, 1 tsp garlic powder, 1 tsp onion powder, and ½ tsp cocoa powder.',
-      'Top with aged sharp cheddar, scallion greens, and crushed corn tortilla chips.'
+  "w2_wed": {
+    "id": "w2_wed",
+    "source": "Week 2",
+    "imgKey": "w2_wed",
+    "servings": 4,
+    "prepTime": "15 min",
+    "cookTime": "6–7 hrs Low",
+    "pace": "Slow Cooker · Anchor",
+    "category": "slow",
+    "time": "15m AM · 6–7h Low",
+    "title": "Slow-Cooker Mild Beef & Green Pepper Chili",
+    "blurb": "Deeply savory, velvety zero-heat beef chili slow-simmered with green bell peppers, sweet paprika, warm cumin, a hint of cocoa, and aged sharp cheddar.",
+    "sourceName": "NYT Cooking — Slow-Cooker Chili by Sarah DiGregorio (Adapted Mild Low-FODMAP)",
+    "sourceUrl": "https://cooking.nytimes.com/recipes/1019903-slow-cooker-chili",
+    "repurposeBadge": "1x Tomato Paste · Feeds Fri",
+    "repurposeNote": "Cooks a generous 2.25 lb beef batch: ladle 4 hearty bowls tonight and refrigerate ~2.75–3 cups of chili for Friday's Loaded Baked Potatoes.",
+    "nutrition": {
+      "calories": 570,
+      "protein": "41g",
+      "carbs": "26g",
+      "fat": "32g",
+      "saturatedFat": "13g",
+      "fiber": "4g",
+      "sodium": "685mg"
+    },
+    "ingredients": [
+      "2.25 lb lean ground beef (90/10 or 85/15 — yields 4 bowls tonight + ~2.75 to 3 cups reserved for Friday)",
+      "1 tbsp extra-virgin olive oil",
+      "2 medium green bell peppers, seeded and diced into 1/2-inch pieces (about 2 cups)",
+      "2 medium carrots, peeled and finely diced into 1/4-inch pieces (adds natural sweetness in place of onion)",
+      "2 tbsp double-concentrated tomato paste (Week 2's single minimal-tomato use — zero canned tomatoes)",
+      "2.5 cups low-FODMAP beef broth (verify label is onion- and garlic-free)",
+      "2 tbsp sweet paprika (NOT hot paprika)",
+      "1.5 tsp mild Spanish smoked paprika (sweet pimentón dulce — zero heat)",
+      "1 tbsp ground cumin",
+      "1.5 tsp dried oregano",
+      "1.25 tsp garlic powder",
+      "1 tsp onion powder",
+      "1/2 tsp unsweetened cocoa powder (builds deep, slow-simmered chili richness with zero spice)",
+      "2 tsp pure maple syrup (or light brown sugar)",
+      "1.75 tsp kosher salt, plus more to taste",
+      "1.5 tbsp masa harina (or 1 tbsp cornstarch) whisked with 2 tbsp cold water (for thickening at the end)",
+      "4 oz (1 cup) shredded aged sharp cheddar cheese, for topping",
+      "1/2 cup thinly sliced scallion green tops only (white bulbs discarded), for topping",
+      "3 oz (about 3 cups) lightly salted corn tortilla chips, for serving"
     ],
-    ingredients: ['2 lb ground beef', '2 tbsp tomato paste + 2 cups low-FODMAP beef broth', '2 green bell peppers, diced + 2 carrots, finely diced', 'Aged sharp cheddar + corn tortilla chips + scallion greens'],
-    groceries: [
-      { aisle: 'Meat & Seafood', name: 'Ground beef for chili (2 lb)' },
-      { aisle: 'Produce', name: 'Green bell peppers (2)' },
-      { aisle: 'Dairy & Eggs (Hard Cheese & Butter)', name: 'Aged sharp cheddar (8–12 oz)' },
-      { aisle: 'Pantry, Pasta & Grains', name: 'Tomato paste — small tube (2 tbsp)' },
-      { aisle: 'Pantry, Pasta & Grains', name: 'Low-FODMAP beef broth (1 carton)' },
-      { aisle: 'Pantry, Pasta & Grains', name: 'Corn tortilla chips (1 bag)' }
+    "steps": [
+      "1. Brown the beef & bloom the spices (10 min): Heat 1 tbsp olive oil in a large 12-inch skillet or Dutch oven over medium-high heat. Add the 2.25 lb ground beef and 1.75 tsp kosher salt; cook for 6 to 7 minutes, breaking into meaty crumbles until well browned (spoon off excess rendered fat if needed).",
+      "2. Toast tomato paste & mild aromatics: Add the 2 tbsp tomato paste, 2 tbsp sweet paprika, 1.5 tsp mild smoked paprika, 1 tbsp ground cumin, 1.5 tsp dried oregano, 1.25 tsp garlic powder, 1 tsp onion powder, and 1/2 tsp unsweetened cocoa powder directly to the hot beef. Stir constantly for 60 seconds until deep mahogany and fragrant.",
+      "3. Deglaze & load the slow cooker: Pour 1 cup of the low-FODMAP beef broth into the skillet, scraping up all browned fond from the bottom, and transfer everything into a 5- to 6-quart slow cooker. Stir in the remaining 1.5 cups beef broth, 2 tsp pure maple syrup, diced green bell peppers, and finely diced carrots.",
+      "4. Slow-cook until rich & tender: Cover and cook on LOW for 6 to 7 hours (or on HIGH for 3 to 3.5 hours) until the green peppers and finely diced carrots are meltingly tender and the beef has infused the broth.",
+      "5. Thicken to velvety chili consistency: Fifteen minutes before serving, whisk 1.5 tbsp masa harina (or 1 tbsp cornstarch) with 2 tbsp cold water in a small cup until smooth. Stir the slurry into the bubbling chili, cover, and cook on HIGH for 10 to 15 minutes (stirring once) until thickened into a rich, spoon-coating chili. Taste and adjust salt if needed.",
+      "6. Reserve Friday's portion & serve: Ladle 2.75 to 3 cups of the chili into a glass container to cool and refrigerate for Friday's Loaded Baked Potatoes. Divide the remaining hot chili among 4 bowls and top with shredded aged sharp cheddar, sliced scallion green tops, and crunchy corn tortilla chips (no sour cream needed)."
     ],
-    emerson: 'Emerson specifically loves non-spicy chili! Serve with shredded cheddar and corn tortilla chips on the side.',
-    emersonShort: 'Emerson Favorite', emersonBackup: false
+    "swaps": [
+      "100% zero heat: uses sweet paprika, mild smoked paprika, cumin, oregano, and 1/2 tsp unsweetened cocoa powder — zero cayenne, zero hot chili powder, zero jalapeños.",
+      "Minimal tomato (1x/week rule): 2 tbsp toasted tomato paste + low-FODMAP beef broth + masa harina slurry creates rich red-brown chili body with zero canned tomatoes or acidity.",
+      "Zero onion, garlic cloves, celery, or beans: finely diced carrots + green bell peppers + garlic/onion powder keep every spoonful gentle and Low-FODMAP."
+    ],
+    "groceries": [
+      {
+        "aisle": "Meat & Seafood",
+        "name": "Lean ground beef, 90/10 or 85/15 (2.25 lb — feeds Wed + Fri)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Green bell peppers (2 medium)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Carrots (2 medium — check staples)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Scallions (1 bunch — green tops only)"
+      },
+      {
+        "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
+        "name": "Aged sharp cheddar block, 8 oz (shred half tonight, save half for Fri)"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Tomato paste — small tube (2 tbsp)"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Low-FODMAP beef broth, onion/garlic-free (1 carton, 32 oz)"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Masa harina or cornstarch + sweet paprika, mild smoked paprika, cumin & cocoa powder"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Corn tortilla chips (1 bag)"
+      }
+    ],
+    "emerson": "Emerson specifically loves mild, non-spicy chili! Serve warm in a bowl with shredded aged cheddar and crunchy corn tortilla chips on the side.",
+    "emersonShort": "Emerson Favorite",
+    "emersonBackup": false
   },
-
-  w2_thu: {
-    id: 'w2_thu', source: 'Week 2', imgKey: 'w2_thu', pace: '≤45m', category: 'quick', time: '15m prep · 20m cook',
-    title: 'Pan-Seared Lemon-Butter Chicken Cutlets & Parmesan Spinach Pasta',
-    blurb: 'Golden, crisp-edged chicken cutlets in a bright lemon-butter pan sauce alongside buttered Parmesan penne with wilted spinach.',
-    nytTitle: 'Skillet Chicken With Lemon-Butter Pan Sauce — NYT Cooking',
-    nytSearch: 'Skillet Chicken Lemon Butter Sauce',
-    repurposeBadge: 'GF Pasta Friendly',
-    repurposeNote: 'Classic weeknight comfort using only butter and grated Parmesan — zero heavy cream, garlic cloves, or shallots.',
-    swaps: [
-      'Dredge thin chicken cutlets in GF/regular flour + salt, pepper & ½ tsp garlic powder; sear in oil & butter, deglaze with lemon + chicken broth + butter.',
-      'Toss gluten-free or regular penne with butter, grated Parmesan, and fresh spinach (pull Emerson’s plain pasta first).'
+  "w2_thu": {
+    "id": "w2_thu",
+    "source": "Week 2",
+    "imgKey": "w2_thu",
+    "servings": 4,
+    "prepTime": "15 min",
+    "cookTime": "20 min",
+    "pace": "≤45m",
+    "category": "quick",
+    "time": "15m prep · 20m cook",
+    "title": "Pan-Seared Lemon-Butter Chicken Cutlets & Parmesan Spinach Pasta",
+    "blurb": "Golden flour-dusted chicken cutlets glazed in a silky lemon-butter pan sauce alongside Parmesan-butter penne tossed with tender baby spinach.",
+    "sourceName": "NYT Cooking — Chicken Piccata / Lemon-Butter Cutlets by Ali Slagle (Adapted)",
+    "sourceUrl": "https://cooking.nytimes.com/recipes/1019883-chicken-piccata",
+    "repurposeBadge": "GF Friendly · Hard Cheese Only",
+    "repurposeNote": "Works seamlessly with gluten-free 1-to-1 flour and gluten-free penne (or regular), using only butter and aged Parmesan — zero heavy cream, shallots, or fresh garlic.",
+    "nutrition": {
+      "calories": 765,
+      "protein": "56g",
+      "carbs": "72g",
+      "fat": "28g",
+      "saturatedFat": "13.5g",
+      "fiber": "4g",
+      "sodium": "640mg"
+    },
+    "ingredients": [
+      "1.5 lb thin-sliced boneless, skinless chicken breast cutlets (6 to 8 cutlets, about 1/4-inch thick)",
+      "12 oz gluten-free brown-rice/corn penne pasta (or regular penne pasta)",
+      "1/3 cup gluten-free 1-to-1 all-purpose flour (or regular all-purpose flour), for dredging",
+      "5 oz (1 bag, about 5 packed cups) fresh baby spinach",
+      "2 large lemons (1 zested to yield 1 tsp zest and juiced to yield 3 tbsp juice; 1 cut into wedges for serving)",
+      "3/4 cup low-FODMAP chicken broth (onion- and garlic-free)",
+      "5 tbsp unsalted butter, cut into cubes and divided (1 tbsp for searing, 2 tbsp cold for lemon pan sauce, 2 tbsp for pasta)",
+      "2 tbsp extra-virgin olive oil",
+      "3/4 cup (about 2.25 oz) finely grated Parmesan cheese, plus extra for passing",
+      "3/4 tsp garlic powder",
+      "1/2 tsp onion powder",
+      "1.5 tsp kosher salt, divided, plus 1 tbsp kosher salt for pasta water",
+      "1/2 tsp freshly ground black pepper, divided",
+      "2 tbsp finely chopped fresh flat-leaf parsley (optional garnish)"
     ],
-    ingredients: ['1.5 lb thin-sliced chicken breast cutlets', '1 lb gluten-free or regular penne pasta', '1 bag fresh spinach + 2 lemons', 'Unsalted butter + Parmesan + low-FODMAP chicken broth'],
-    groceries: [
-      { aisle: 'Meat & Seafood', name: 'Thin-sliced chicken breast cutlets (1.5 lb)' },
-      { aisle: 'Produce', name: 'Lemons (2)' },
-      { aisle: 'Produce', name: 'Fresh spinach (1 bag — check staples)' },
-      { aisle: 'Dairy & Eggs (Hard Cheese & Butter)', name: 'Unsalted butter & Parmesan' },
-      { aisle: 'Pantry, Pasta & Grains', name: 'Gluten-free or regular penne pasta (1 lb)' },
-      { aisle: 'Pantry, Pasta & Grains', name: 'Low-FODMAP chicken broth (1 carton)' }
+    "steps": [
+      "1. Boil pasta & reserve starchy water: Bring a large pot of water to a rolling boil with 1 tbsp kosher salt. Cook the 12 oz gluten-free or regular penne until al dente according to package directions (about 9 to 11 minutes). Scoop out and reserve 3/4 cup starchy pasta cooking water before draining.",
+      "2. Season & dredge chicken cutlets: While the water heats, pat the 1.5 lb thin chicken cutlets completely dry with paper towels and season both sides with 1 tsp kosher salt and 1/4 tsp black pepper. On a shallow plate, stir together 1/3 cup GF or regular flour, 3/4 tsp garlic powder, and 1/2 tsp onion powder. Dredge each cutlet lightly in the seasoned flour, shaking off excess.",
+      "3. Pan-sear cutlets golden: Heat 2 tbsp olive oil and 1 tbsp unsalted butter in a large 12-inch skillet over medium-high heat until foaming subsides. Sear half of the cutlets in an uncrowded single layer for 2.5 to 3 minutes per side until crisp-edged, golden brown, and cooked through to 165°F; transfer to a warm plate and repeat with remaining cutlets.",
+      "4. Build the glossy lemon-butter pan sauce: Reduce skillet heat to medium and pour in 3/4 cup low-FODMAP chicken broth, 3 tbsp fresh lemon juice, and 1 tsp lemon zest, scraping up the golden browned bits with a wooden spoon. Simmer briskly for 2 to 3 minutes until reduced by nearly half, then remove from heat and swirl in 2 tbsp cold cubed unsalted butter until emulsified into a velvety, glossy sauce. Nestle the chicken cutlets back in to coat.",
+      "5. Toss Parmesan pasta (pull Emerson's plain portion first!): Return the drained hot penne to the warm pasta pot off the heat. Toss vigorously with 2 tbsp unsalted butter, 3/4 cup finely grated Parmesan, 1/2 tsp kosher salt, and 1/3 cup reserved pasta water until silky and creamy (scoop out Emerson's plain buttered Parmesan pasta now before adding greens!).",
+      "6. Wilt spinach & plate: Fold the 5 oz fresh baby spinach and remaining 1/4 tsp black pepper into the remaining hot pasta with another splash of reserved pasta water, tossing over low heat for 60 seconds until the spinach just wilts. Plate the chicken cutlets spooned with lemon-butter pan sauce alongside the Parmesan spinach pasta and lemon wedges."
     ],
-    emerson: 'Big win — crispy pan-seared chicken cutlets and plain buttered Parmesan pasta served completely separate.',
-    emersonShort: 'Emerson Favorite', emersonBackup: false
+    "swaps": [
+      "Zero shallots, zero fresh garlic, zero caper brine overload: seasoned flour with garlic & onion powder thickens the lemon-broth pan sauce naturally.",
+      "Hard cheese & butter only: starchy pasta water + butter + finely grated aged Parmesan creates a creamy pasta coating with zero heavy cream or milk.",
+      "Emerson-ready workflow: Step 5 explicitly pulls a bowl of plain buttered Parmesan penne before folding in the baby spinach."
+    ],
+    "groceries": [
+      {
+        "aisle": "Meat & Seafood",
+        "name": "Thin-sliced chicken breast cutlets (1.5 lb)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Lemons (2 large)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Fresh baby spinach (5 oz bag — check staples)"
+      },
+      {
+        "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
+        "name": "Unsalted butter (1 stick)"
+      },
+      {
+        "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
+        "name": "Parmesan cheese wedge (for grating)"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Gluten-free or regular penne pasta (12 oz box)"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Low-FODMAP chicken broth, onion/garlic-free (1 carton)"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Gluten-free 1-to-1 flour or regular all-purpose flour (check pantry)"
+      }
+    ],
+    "emerson": "Huge family hit — crispy golden chicken cutlets and plain buttered Parmesan penne (pulled before spinach) served completely separate.",
+    "emersonShort": "Emerson Favorite",
+    "emersonBackup": false
   },
-
-  w2_fri: {
-    id: 'w2_fri', source: 'Week 2', imgKey: 'w2_fri', pace: 'Quick ≤25m', category: 'quick', time: '10m prep · 10m cook',
-    title: 'Loaded Mild Chili & Aged-Cheddar Baked Potatoes',
-    blurb: 'Fluffy, crispy-skinned russet potatoes split open and piled with warm mild beef chili, melted sharp cheddar, and crisp lettuce.',
-    nytTitle: 'Loaded Baked Potatoes — NYT Cooking',
-    nytSearch: 'Loaded Baked Potatoes',
-    repurposeBadge: 'Uses Wed Chili',
-    dependsOn: { mealId: 'w2_wed', fallbackAisle: 'Meat & Seafood', fallbackName: '1 lb ground beef (for quick skillet taco-seasoned beef topping)' },
-    repurposeNote: 'Microwave russets 8 min, rub with oil & salt, and crisp 5 min in the oven while warming leftover chili.',
-    swaps: [
-      'Skip sour cream — melt salted butter and aged sharp cheddar directly over the hot potato & chili and finish with scallion greens.'
+  "w2_fri": {
+    "id": "w2_fri",
+    "source": "Week 2",
+    "imgKey": "w2_fri",
+    "servings": 4,
+    "prepTime": "10 min",
+    "cookTime": "15 min",
+    "pace": "Quick ≤25m",
+    "category": "quick",
+    "time": "10m prep · 15m cook",
+    "title": "Loaded Mild Chili & Aged-Cheddar Baked Potatoes",
+    "blurb": "Shatteringly crisp-skinned, cloud-fluffy russet potatoes split with salted butter and piled with warm mild beef chili, melted aged sharp cheddar, and a bright side salad.",
+    "sourceName": "The Family Table Original (NYT Cooking Style)",
+    "sourceUrl": "",
+    "repurposeBadge": "Uses Wed Mild Chili",
+    "repurposeNote": "Hybrid microwave + 425°F oven method delivers a true steakhouse-crisp baked potato skin in 20 minutes flat while Wednesday's reserved chili warms on the stove.",
+    "dependsOn": {
+      "mealId": "w2_wed",
+      "fallbackAisle": "Meat & Seafood",
+      "fallbackName": "1 lb ground beef + 1 tbsp tomato paste & cumin (quick skillet chili)"
+    },
+    "nutrition": {
+      "calories": 670,
+      "protein": "35g",
+      "carbs": "58g",
+      "fat": "34g",
+      "saturatedFat": "16g",
+      "fiber": "6g",
+      "sodium": "640mg"
+    },
+    "ingredients": [
+      "4 large russet baking potatoes (about 9 to 10 oz each), scrubbed clean and dried",
+      "2.75 to 3 cups reserved Slow-Cooker Mild Beef & Green Pepper Chili from Wednesday",
+      "2 tbsp salted butter, cut into 4 pats",
+      "5 oz (about 1.25 cups) freshly shredded aged sharp cheddar cheese",
+      "1/2 cup thinly sliced scallion green tops only (white bulbs discarded)",
+      "2 tbsp extra-virgin olive oil, divided (1 tbsp for potato skins, 1 tbsp for salad dressing)",
+      "1 tsp kosher salt, divided (3/4 tsp for potato skins, 1/4 tsp for salad)",
+      "1 heart romaine lettuce, chopped (about 4 cups, for crisp side salad)",
+      "1 medium carrot, peeled and coarsely shredded (about 1/2 cup, for side salad)",
+      "2 tsp fresh lemon juice and a pinch of black pepper (for side salad)"
     ],
-    ingredients: ['3–4 large russet baking potatoes', 'Leftover Slow-Cooker Mild Chili', 'Shredded aged sharp cheddar + butter', 'Shredded lettuce + scallion greens'],
-    groceries: [
-      { aisle: 'Produce', name: 'Russet baking potatoes (3–4 large)' },
-      { aisle: 'Dairy & Eggs (Hard Cheese & Butter)', name: 'Aged sharp cheddar (extra for melting)' }
+    "steps": [
+      "1. Preheat & par-cook russets in microwave: Preheat the oven to 425°F. Pierce each scrubbed, dry russet potato 6 to 8 times all over with a fork. Arrange on a microwave-safe plate and microwave on High for 8 to 10 minutes (flipping halfway through) until the centers yield slightly when gently squeezed with an oven mitt.",
+      "2. Crisp skins at 425°F: Transfer the hot potatoes to a rimmed sheet pan, rub skins all over with 1 tbsp olive oil and 3/4 tsp kosher salt, and set directly on the middle oven rack (or on the sheet pan). Bake at 425°F for 10 to 12 minutes until the skins are dry, crackly-crisp, and a paring knife slides effortlessly into the center (205°F internal).",
+      "3. Warm Wednesday's mild chili: While the potatoes crisp in the oven, spoon the 2.75 to 3 cups reserved Mild Beef Chili into a small saucepan over medium-low heat (adding 2 tbsp water or beef broth if very thick). Simmer gently, stirring occasionally, for 5 to 6 minutes until piping hot (165°F).",
+      "4. Toss the crisp lemon-carrot side salad: In a medium salad bowl, whisk together 1 tbsp olive oil, 2 tsp fresh lemon juice, 1/4 tsp kosher salt, and a pinch of black pepper. Add the 4 cups chopped romaine and 1/2 cup shredded carrot; toss just before serving.",
+      "5. Split, fluff & load the potatoes: Slice each crispy potato lengthwise down the top, pinch the ends inward with a clean kitchen towel to pop open the fluffy interior, and mash 1/2 tbsp salted butter into the steamy flesh of each potato with a fork.",
+      "6. Melt aged cheddar & serve: Ladle generous scoops of warm mild beef chili over each buttered potato, blanket with 1.25 cups shredded aged sharp cheddar (pop under the 425°F oven heat for 60 seconds if extra-melty cheese is desired), scatter with sliced scallion green tops, and serve alongside the crisp romaine salad."
     ],
-    emerson: 'Flexible Night: Plain butter-and-cheddar baked potato with chili on the side, OR Friday pizza / hot dog.',
-    emersonShort: 'Flexible / Backup OK', emersonBackup: true
+    "swaps": [
+      "Zero sour cream or soft cheese: salted butter mashed straight into the steaming potato + melted aged sharp cheddar makes every bite rich and dairy-compliant.",
+      "20-minute hybrid bake: microwaving first cuts 40 minutes off oven time while 10–12 minutes bare at 425°F crisps the salted skins.",
+      "Standalone fallback: if Wednesday Chili was skipped, brown 1 lb ground beef in 10 minutes with 1 tbsp tomato paste, 2 tsp sweet paprika, 1.5 tsp cumin, 1/2 tsp garlic powder, salt, and 3/4 cup low-FODMAP beef broth."
+    ],
+    "groceries": [
+      {
+        "aisle": "Produce",
+        "name": "Russet baking potatoes (4 large, ~9–10 oz each)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Romaine lettuce heart & 1 carrot (for side salad — check staples)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Scallions (green tops only — check from Wed)"
+      },
+      {
+        "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
+        "name": "Aged sharp cheddar (5 oz — use second half of Wed block or grab extra)"
+      },
+      {
+        "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
+        "name": "Salted butter (check staples)"
+      }
+    ],
+    "emerson": "Flexible Friday Night: Serve a plain butter-and-melted-cheddar baked potato with warm mild chili in a side cup, OR Friday backup pizza / hot dog.",
+    "emersonShort": "Flexible / Backup OK",
+    "emersonBackup": true
   },
-
-  w2_sat: {
-    id: 'w2_sat', source: 'Week 2', imgKey: 'w2_sat', pace: 'Oven · Sheet-Pan', category: 'oven', time: '15m prep · 15m oven',
-    title: 'Sheet-Pan Lime-Cumin Steak Fajitas with Green Peppers',
-    blurb: 'High-heat roasted flank steak and charred green bell pepper strips with warm corn tortillas, aged cheddar, and fresh lime.',
-    nytTitle: 'Sheet-Pan Steak Fajitas — NYT Cooking',
-    nytSearch: 'Sheet Pan Steak Fajitas',
-    repurposeBadge: 'Zero Onion · Zero Heat',
-    repurposeNote: 'One pan at 450°F (or broil) gives restaurant-style sear in 12 minutes with almost no cleanup.',
-    swaps: [
-      'Skip all sliced onions and jalapeños! Toss steak and green bell pepper strips with olive oil, lime juice, cumin, oregano, mild smoked paprika, garlic & onion powder.',
-      'Serve with warm corn tortillas, aged sharp cheddar, shredded lettuce, and lime wedges.'
+  "w2_sat": {
+    "id": "w2_sat",
+    "source": "Week 2",
+    "imgKey": "w2_sat",
+    "servings": 4,
+    "prepTime": "15 min",
+    "cookTime": "14 min",
+    "pace": "Oven · Sheet-Pan",
+    "category": "oven",
+    "time": "15m prep · 14m oven",
+    "title": "Sheet-Pan Lime-Cumin Steak Fajitas with Green Peppers",
+    "blurb": "High-heat roasted and broiled flank steak strips and sweet charred green bell peppers tossed in a zesty lime-cumin-oregano marinade with warm corn tortillas and aged sharp cheddar.",
+    "sourceName": "NYT Cooking — Steak Fajitas by Martha Rose Shulman (Adapted Sheet-Pan Low-FODMAP)",
+    "sourceUrl": "https://cooking.nytimes.com/recipes/1018078-steak-fajitas",
+    "repurposeBadge": "Zero Onion · Zero Heat",
+    "repurposeNote": "Preheating the bare sheet pan at 450°F before adding the marinated steak and green peppers gives cast-iron sizzle and char in 14 minutes with one-pan cleanup.",
+    "nutrition": {
+      "calories": 630,
+      "protein": "48g",
+      "carbs": "40g",
+      "fat": "31g",
+      "saturatedFat": "12g",
+      "fiber": "7g",
+      "sodium": "600mg"
+    },
+    "ingredients": [
+      "1.5 lb flank steak or trimmed skirt steak, sliced across the grain into thin 1/4-inch strips",
+      "3 medium green bell peppers, cored, seeded, and sliced into 1/4-inch strips (ZERO onions, ZERO jalapeños)",
+      "3 tbsp extra-virgin olive oil",
+      "2 juicy limes (1 zested to yield 1 tsp zest and juiced to yield 2.5 tbsp fresh lime juice; 1 cut into 8 wedges for serving)",
+      "2 tsp ground cumin",
+      "1.5 tsp dried oregano (preferably Mexican oregano)",
+      "1.5 tsp sweet paprika",
+      "1/2 tsp mild Spanish smoked paprika (sweet, non-spicy)",
+      "1 tsp garlic powder",
+      "3/4 tsp onion powder",
+      "1.25 tsp kosher salt",
+      "1/4 tsp freshly ground black pepper",
+      "12 small (6-inch) corn tortillas",
+      "4 oz (1 cup) freshly shredded aged sharp cheddar cheese",
+      "2 cups shredded romaine or iceberg lettuce",
+      "1/3 cup thinly sliced scallion green tops only (white bulbs discarded)"
     ],
-    ingredients: ['1.5 lb flank or skirt steak, thinly sliced', '3 green bell peppers, sliced into strips', 'Corn tortillas (1 pack) + 2 limes', 'Aged sharp cheddar + shredded lettuce'],
-    groceries: [
-      { aisle: 'Meat & Seafood', name: 'Flank or skirt steak (1.5 lb)' },
-      { aisle: 'Produce', name: 'Green bell peppers (3)' },
-      { aisle: 'Produce', name: 'Limes (2)' },
-      { aisle: 'Dairy & Eggs (Hard Cheese & Butter)', name: 'Aged sharp cheddar' },
-      { aisle: 'Pantry, Pasta & Grains', name: 'Corn tortillas (1 pack)' }
+    "steps": [
+      "1. Preheat oven & bare sheet pan to 450°F: Place a rack in the upper third of the oven (about 6 inches below the broiler element), set a large heavy 18x13-inch rimmed sheet pan inside, and preheat to 450°F so the metal gets searing-hot.",
+      "2. Whisk the zero-heat lime-cumin marinade: In a large mixing bowl, whisk together 3 tbsp olive oil, 2.5 tbsp fresh lime juice, 1 tsp lime zest, 2 tsp ground cumin, 1.5 tsp dried oregano, 1.5 tsp sweet paprika, 1/2 tsp mild smoked paprika, 1 tsp garlic powder, 3/4 tsp onion powder, 1.25 tsp kosher salt, and 1/4 tsp black pepper.",
+      "3. Slice & toss steak and green peppers: Slice the 1.5 lb flank or skirt steak strictly AGAINST the grain into 1/4-inch strips (about 2 to 3 inches long). Add the steak strips and sliced green bell peppers to the marinade bowl, toss thoroughly to coat every strip, and let marinate at room temperature for 5 to 10 minutes while the oven finishes preheating.",
+      "4. Sizzle-roast & broil for charred edges: Carefully pull out the preheated 450°F sheet pan and spread the steak and green pepper strips into an even single layer (they should sizzle on contact; keep peppers toward the outer edges and steak slightly grouped so it stays juicy). Roast at 450°F for 9 to 10 minutes, then switch the oven to BROIL on High for 2 to 3 minutes until the pepper edges blister and the steak strips brown nicely (medium/medium-rare, ~135°F).",
+      "5. Warm the corn tortillas: While the pan broils, toast the 12 corn tortillas in a dry skillet over medium-high heat for 20 to 30 seconds per side until pliable and lightly blistered (or wrap stacks of 6 in damp paper towels and microwave for 45 to 60 seconds), then wrap in a clean kitchen towel to keep steamy-warm.",
+      "6. Serve family-style: Squeeze 2 lime wedges over the sizzling sheet pan and scatter with sliced scallion green tops. Serve family-style with warm corn tortillas, shredded aged sharp cheddar, crisp shredded lettuce, and remaining lime wedges."
     ],
-    emerson: 'Loves tacos/fajitas! Builds his own plate with plain seared steak strips, cheddar, and warm corn tortillas.',
-    emersonShort: 'Emerson Favorite', emersonBackup: false
+    "swaps": [
+      "100% onion-free & zero-jalapeño fajitas: 3 sweet green bell peppers + garlic powder + onion powder + scallion green tops give classic sizzling fajita flavor without FODMAP triggers.",
+      "Zero chili heat, zero tomato salsa, zero sour cream: sweet & mild smoked paprika + fresh lime + aged sharp cheddar keep toppings bright, mild, and dairy-compliant.",
+      "Preheated sheet-pan trick: dropping the marinated strips onto a 450°F pan prevents steaming and locks in tender steak juices."
+    ],
+    "groceries": [
+      {
+        "aisle": "Meat & Seafood",
+        "name": "Flank steak or skirt steak (1.5 lb)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Green bell peppers (3 medium)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Limes (2)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Romaine or iceberg lettuce (check staples)"
+      },
+      {
+        "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
+        "name": "Aged sharp cheddar (4 oz / 1 cup shredded)"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Corn tortillas, 6-inch (1 pack of 12+)"
+      }
+    ],
+    "emerson": "Taco & fajita night hit! Emerson builds his own plate with plain seared steak strips, shredded aged cheddar, lettuce, and warm corn tortillas.",
+    "emersonShort": "Emerson Favorite",
+    "emersonBackup": false
   },
-
-  // === 6 SWAP VAULT DINNERS (FRESH OPTIONS TO SWAP INTO ANY NIGHT!) ===
-  v_tenders: {
-    id: 'v_tenders', source: 'Swap Vault', imgKey: 'v_tenders', pace: 'Oven · Sheet-Pan', category: 'oven', time: '15m prep · 20m oven',
-    title: 'Crispy Oven Parmesan Chicken Tenders & Roasted Carrot Fries',
-    blurb: 'Crunchy golden Parmesan-herb breaded chicken tenders baked alongside sweet caramelized carrot fries with lemon wedges.',
-    nytTitle: 'Crispy Oven Chicken Tenders — NYT Cooking',
-    nytSearch: 'Crispy Oven Chicken Tenders Parmesan',
-    repurposeBadge: 'Swap Vault · Kid & Adult Hit',
-    repurposeNote: 'Zero frying — drizzle breaded tenders with melted butter on a 425°F sheet pan for deep golden crunch in 20 minutes.',
-    swaps: [
-      'Coat chicken tenders in beaten egg, then press into GF or regular panko mixed with ½ cup finely grated Parmesan, dried Italian herbs, ½ tsp garlic powder, and ½ tsp onion powder.',
-      'Roast batons of peeled carrots on the other half of the sheet pan with olive oil and salt.'
+  "v_tenders": {
+    "id": "v_tenders",
+    "source": "Swap Vault",
+    "imgKey": "v_tenders",
+    "servings": 4,
+    "prepTime": "15 min",
+    "cookTime": "20 min",
+    "pace": "Oven · Sheet-Pan",
+    "category": "oven",
+    "time": "15m prep · 20m oven",
+    "title": "Crispy Oven Parmesan Chicken Tenders & Roasted Carrot Fries",
+    "blurb": "Crunchy golden Parmesan-herb panko chicken tenders drizzled with melted butter and baked on one sheet pan alongside caramelized carrot fries and fresh lemon wedges.",
+    "sourceName": "RecipeTin Eats — Oven-Fried Parmesan Chicken Tenders (Low-FODMAP Adapted)",
+    "sourceUrl": "https://www.recipetineats.com/oven-fried-parmesan-baked-chicken-tenders/",
+    "repurposeBadge": "Swap Vault · Kid & Adult Hit",
+    "repurposeNote": "Pre-toasting or butter-drizzling the Parmesan panko crust at 425°F delivers deep fried-chicken crunch in 20 minutes with zero skillet splatter; extra tenders reheat crisp in 5 minutes at 400°F.",
+    "nutrition": {
+      "calories": 515,
+      "protein": "46g",
+      "carbs": "32g",
+      "fat": "22g",
+      "saturatedFat": "9g",
+      "fiber": "5g",
+      "sodium": "810mg"
+    },
+    "ingredients": [
+      "1.5 lb chicken breast tenders (about 10 to 12 tenders), patted dry",
+      "1.5 lb medium carrots, peeled and cut into 3-inch by 1/2-inch fries",
+      "2 large eggs",
+      "1 1/4 cups gluten-free or regular panko breadcrumbs",
+      "2/3 cup finely grated Parmesan cheese",
+      "1 1/2 tsp dried Italian seasoning",
+      "3/4 tsp garlic powder",
+      "1/2 tsp onion powder",
+      "3 tbsp salted butter, melted",
+      "1 1/2 tbsp extra-virgin olive oil",
+      "1 1/4 tsp kosher salt, divided, plus 1/4 tsp freshly ground black pepper",
+      "1 medium lemon, cut into 4 wedges"
     ],
-    ingredients: ['1.5 lb chicken breast tenders', '1 cup GF or regular panko breadcrumbs + ½ cup grated Parmesan', '1 egg + 3 tbsp melted butter', '1.5 lb carrots, cut into fries + 1 lemon'],
-    groceries: [
-      { aisle: 'Meat & Seafood', name: 'Chicken breast tenders (1.5 lb)' },
-      { aisle: 'Produce', name: 'Carrots (1.5 lb, for carrot fries)' },
-      { aisle: 'Produce', name: 'Lemon (1)' },
-      { aisle: 'Dairy & Eggs (Hard Cheese & Butter)', name: 'Parmesan cheese, butter & 1 egg' },
-      { aisle: 'Pantry, Pasta & Grains', name: 'Panko breadcrumbs, GF or regular' }
+    "steps": [
+      "Position an oven rack in the upper-middle third and preheat the oven to 425°F. Line an 18-by-13-inch rimmed sheet pan with parchment paper.",
+      "On one half of the prepared sheet pan, toss the carrot fries with 1 1/2 tbsp olive oil, 1/2 tsp kosher salt, and a pinch of black pepper, then spread them in an even single layer.",
+      "In a shallow medium bowl, whisk the 2 eggs with 1 tbsp water and 1/4 tsp kosher salt until smooth. In a second wide shallow dish, toss together the panko breadcrumbs, grated Parmesan, Italian seasoning, garlic powder, onion powder, remaining 1/2 tsp kosher salt, and remaining black pepper.",
+      "Working with one tender at a time, dip the chicken into the beaten egg, let excess drip off, and press firmly into the Parmesan-panko mixture on both sides so a thick, even crust adheres. Arrange the breaded tenders in a single layer on the empty half of the sheet pan.",
+      "Slowly drizzle the 3 tbsp melted salted butter evenly over the tops of the breaded chicken tenders so every crumb is lightly moistened for golden browning.",
+      "Bake at 425°F for 18 to 20 minutes (flipping the carrot fries halfway through; no need to flip the tenders) until the chicken reaches 165°F internally with a crisp golden-brown crust and the carrot fries are tender with caramelized edges. Serve hot with lemon wedges."
     ],
-    emerson: 'Ultimate win — homemade crispy chicken tenders and sweet roasted carrot fries, zero backup needed!',
-    emersonShort: 'Emerson Favorite', emersonBackup: false
+    "swaps": [
+      "Zero fresh garlic or onion: 3/4 tsp garlic powder and 1/2 tsp onion powder mixed into the Parmesan-panko coating give classic savory flavor without FODMAP triggers.",
+      "Dairy-compliant crunch: uses finely grated aged Parmesan and melted salted butter instead of buttermilk marinades.",
+      "Works 1:1 with gluten-free panko or regular panko breadcrumbs with zero spice and zero tomato."
+    ],
+    "groceries": [
+      {
+        "aisle": "Meat & Seafood",
+        "name": "Chicken breast tenders (1.5 lb)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Carrots (1.5 lb, for carrot fries)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Lemon (1)"
+      },
+      {
+        "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
+        "name": "Parmesan cheese wedge, salted butter & 2 eggs"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Panko breadcrumbs, gluten-free or regular (1 1/4 cups)"
+      }
+    ],
+    "emerson": "Ultimate family win — homemade crunchy Parmesan chicken tenders and sweet roasted carrot fries plated side-by-side with zero backup needed.",
+    "emersonShort": "Emerson Favorite",
+    "emersonBackup": false
   },
-
-  v_teriyaki: {
-    id: 'v_teriyaki', source: 'Swap Vault', imgKey: 'v_teriyaki', pace: 'Quick ≤25m', category: 'quick', time: '10m prep · 12m cook',
-    title: '20-Minute Teriyaki Ground Turkey & Green Bean Rice Bowls',
-    blurb: 'Savory ground turkey and crisp-tender green beans coated in a glossy homemade maple-soy-ginger teriyaki glaze over jasmine rice.',
-    nytTitle: 'Teriyaki Turkey Rice Bowls — NYT Cooking Style',
-    nytSearch: 'Ground Turkey Green Beans Stir Fry',
-    repurposeBadge: 'Swap Vault · Great Mon/Fri Swap',
-    repurposeNote: 'Perfect swap whenever you want a break from shrimp or beef — cooks in one skillet in 12 minutes.',
-    swaps: [
-      'Homemade Low-FODMAP Teriyaki (store-bought bottles often hide garlic/onion/honey): whisk ¼ cup soy sauce, 2½ tbsp pure maple syrup or brown sugar, 1 tbsp rice vinegar, 1 tsp grated/ground ginger, ½ tsp garlic powder, and 1½ tsp cornstarch + ¼ cup water.',
-      'Finish with toasted sesame oil and sliced scallion greens.'
+  "v_teriyaki": {
+    "id": "v_teriyaki",
+    "source": "Swap Vault",
+    "imgKey": "v_teriyaki",
+    "servings": 4,
+    "prepTime": "10 min",
+    "cookTime": "12 min",
+    "pace": "Quick ≤25m",
+    "category": "quick",
+    "time": "10m prep · 12m cook",
+    "title": "20-Minute Teriyaki Ground Turkey & Green Bean Rice Bowls",
+    "blurb": "Caramelized ground turkey and crisp-tender green beans tossed in a glossy homemade maple-soy-ginger teriyaki glaze over fluffy steamed jasmine rice.",
+    "sourceName": "RecipeTin Eats — Quick Asian Ground Meat Rice Bowls (Low-FODMAP Teriyaki Adapted)",
+    "sourceUrl": "https://www.recipetineats.com/asian-beef-bowls/",
+    "repurposeBadge": "Swap Vault · 20-Min Skillet",
+    "repurposeNote": "Whisking your own maple-soy-ginger glaze takes 60 seconds and avoids the hidden garlic, onion, and honey found in bottled teriyaki sauces.",
+    "nutrition": {
+      "calories": 560,
+      "protein": "39g",
+      "carbs": "68g",
+      "fat": "14g",
+      "saturatedFat": "3.5g",
+      "fiber": "3g",
+      "sodium": "840mg"
+    },
+    "ingredients": [
+      "1.5 lb 93/7 lean ground turkey",
+      "12 oz fresh green beans, trimmed and cut into 1 1/2-inch pieces",
+      "1 1/2 cups dry jasmine rice, rinsed",
+      "1 tbsp neutral cooking oil (avocado or canola oil)",
+      "1/3 cup low-sodium soy sauce (or gluten-free tamari)",
+      "3 tbsp pure maple syrup",
+      "1 tbsp unseasoned rice vinegar",
+      "1 tbsp freshly grated ginger (from a 1-inch peeled knob)",
+      "3/4 tsp garlic powder",
+      "2 tsp cornstarch whisked with 1/3 cup cold water",
+      "1 1/2 tsp toasted sesame oil",
+      "1/2 cup thinly sliced scallion green tops only, plus 2 tsp toasted sesame seeds"
     ],
-    ingredients: ['1.25 lb ground turkey (93/7)', '¾ lb green beans, trimmed and halved', 'Steamed jasmine rice', 'Soy sauce, maple syrup, rice vinegar, cornstarch, ginger, scallion greens'],
-    groceries: [
-      { aisle: 'Meat & Seafood', name: 'Ground turkey (1.25 lb)' },
-      { aisle: 'Produce', name: 'Green beans (¾ lb — check staples)' },
-      { aisle: 'Produce', name: 'Scallions (green tops) & ginger' },
-      { aisle: 'Pantry, Pasta & Grains', name: 'Jasmine rice' }
+    "steps": [
+      "In a medium saucepan, combine the rinsed jasmine rice, 2 1/4 cups water, and 1/2 tsp kosher salt. Bring to a boil over high heat, cover tightly, reduce heat to low, and simmer for 14 minutes; remove from heat and let steam covered for 5 minutes before fluffing.",
+      "Meanwhile, in a small bowl or liquid measuring cup, whisk together the soy sauce, pure maple syrup, rice vinegar, grated fresh ginger, garlic powder, and the cornstarch-water slurry until completely smooth.",
+      "Heat a 12-inch skillet over medium-high heat with 1/4 cup water and the cut green beans. Cover and steam-sauté for 3 to 4 minutes until bright green and crisp-tender, then transfer the green beans to a plate and wipe the skillet dry.",
+      "Return the 12-inch skillet to medium-high heat and warm 1 tbsp neutral cooking oil until shimmering. Add the ground turkey in an even layer, let it sear undisturbed for 2 minutes to build golden brown bits, then break into bite-sized crumbles and cook for 4 to 5 minutes until no pink remains.",
+      "Give the teriyaki sauce bowl a quick re-whisk, pour it over the browned turkey, and return the green beans to the skillet (reserving a plain handful of green beans on the side if Emerson prefers them unglazed). Simmer, tossing constantly, for 1 to 2 minutes until the glaze bubbles into a thick, glossy coating.",
+      "Remove from heat and drizzle with 1 1/2 tsp toasted sesame oil. Divide fluffy jasmine rice among 4 bowls, spoon the glazed teriyaki turkey and green beans on top, and garnish with sliced scallion green tops and toasted sesame seeds."
     ],
-    emerson: 'Chinese-takeout style sweet-savory glaze! Serve turkey, plain white rice, and green beans in separate sections.',
-    emersonShort: 'Emerson Friendly', emersonBackup: false
+    "swaps": [
+      "Honey-free & FODMAP-safe teriyaki: pure maple syrup replaces high-FODMAP honey, and 3/4 tsp garlic powder + fresh ginger replace fresh garlic cloves.",
+      "Scallion green tops only (discard white bulbs) and zero chili flakes or sriracha keep the glaze 100% mild and gut-friendly.",
+      "Use gluten-free tamari in place of soy sauce whenever a gluten-free bowl is needed."
+    ],
+    "groceries": [
+      {
+        "aisle": "Meat & Seafood",
+        "name": "93/7 Lean ground turkey (1.5 lb)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Fresh green beans (12 oz — check house staples)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Scallions (1 bunch, green tops only) & fresh ginger"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Jasmine rice (1 1/2 cups dry) & toasted sesame seeds"
+      }
+    ],
+    "emerson": "Sweet-savory takeout-style glaze! Plate the teriyaki turkey, plain fluffy white rice, and crisp green beans in three separate sections on Emerson’s plate.",
+    "emersonShort": "Emerson Friendly",
+    "emersonBackup": false
   },
-
-  v_steakbites: {
-    id: 'v_steakbites', source: 'Swap Vault', imgKey: 'v_steakbites', pace: 'Quick ≤25m', category: 'quick', time: '15m prep · 15m skillet',
-    title: 'Herb-Butter Sirloin Steak Bites, Crispy Diced Potatoes & Broccoli',
-    blurb: 'Juicy seared bite-sized sirloin tips tossed in rosemary-garlic-powder butter alongside golden skillet potatoes and steamed broccoli.',
-    nytTitle: 'Seared Steak Bites With Crispy Potatoes — NYT Cooking Style',
-    nytSearch: 'Steak Bites Crispy Potatoes',
-    repurposeBadge: 'Swap Vault · Steakhouse Night',
-    repurposeNote: 'Par-microwave diced Yukon Golds for 4 minutes first so they crisp up golden in the skillet in just 7 minutes.',
-    swaps: [
-      'Toss seared steak bites off-heat with 2 tbsp salted butter, dried rosemary/parsley, and ½ tsp garlic powder (zero fresh garlic cloves to burn or trigger FODMAPs).'
+  "v_steakbites": {
+    "id": "v_steakbites",
+    "source": "Swap Vault",
+    "imgKey": "v_steakbites",
+    "servings": 4,
+    "prepTime": "15 min",
+    "cookTime": "15 min",
+    "pace": "Quick ≤25m",
+    "category": "quick",
+    "time": "15m prep · 15m skillet",
+    "title": "Herb-Butter Sirloin Steak Bites, Crispy Diced Potatoes & Broccoli",
+    "blurb": "Crusty seared top sirloin cubes tossed off-heat in fragrant rosemary-parsley butter alongside golden skillet-crisped Yukon Gold potatoes and tender steamed broccoli.",
+    "sourceName": "The Kitchn — Garlic Butter Steak Bites with Crispy Potatoes (Low-FODMAP Adapted)",
+    "sourceUrl": "https://www.thekitchn.com/garlic-butter-steak-bites-with-potatoes-recipe-23709034",
+    "repurposeBadge": "Swap Vault · Steakhouse Night",
+    "repurposeNote": "Par-microwaving diced Yukon Golds for 4 minutes gives you fluffy centers and shatteringly crisp golden skillet edges in half the usual time.",
+    "nutrition": {
+      "calories": 555,
+      "protein": "42g",
+      "carbs": "34g",
+      "fat": "27g",
+      "saturatedFat": "10g",
+      "fiber": "5g",
+      "sodium": "820mg"
+    },
+    "ingredients": [
+      "1.5 lb top sirloin steak, trimmed and cut into 1-inch cubes",
+      "1.5 lb Yukon Gold potatoes, unpeeled and cut into 3/4-inch dice",
+      "12 oz fresh broccoli crowns, cut into bite-sized florets (about 4 cups)",
+      "2 tbsp neutral high-heat oil (avocado or canola oil), divided",
+      "3 tbsp salted butter, divided",
+      "1 tsp dried crushed rosemary (or 2 tsp finely minced fresh rosemary)",
+      "2 tbsp finely chopped fresh flat-leaf parsley (or 1 1/2 tsp dried parsley)",
+      "3/4 tsp garlic powder, divided",
+      "1/2 tsp onion powder",
+      "1 1/2 tsp kosher salt, divided",
+      "1/2 tsp freshly ground black pepper, divided"
     ],
-    ingredients: ['1.5 lb top sirloin steak, cut into 1-inch cubes', '1.5 lb Yukon Gold potatoes, cubed', '1 large head broccoli, steamed', 'Salted butter, dried rosemary/parsley, garlic powder'],
-    groceries: [
-      { aisle: 'Meat & Seafood', name: 'Top sirloin steak (1.5 lb)' },
-      { aisle: 'Produce', name: 'Yukon Gold potatoes (1.5 lb)' },
-      { aisle: 'Produce', name: 'Broccoli (1 head — check staples)' },
-      { aisle: 'Dairy & Eggs (Hard Cheese & Butter)', name: 'Salted butter' }
+    "steps": [
+      "Place the diced Yukon Gold potatoes in a microwave-safe bowl with 2 tbsp water, cover loosely, and microwave on High for 4 minutes until barely fork-tender; drain well and pat dry with paper towels.",
+      "Pat the sirloin steak cubes thoroughly dry with paper towels, then toss in a bowl with 3/4 tsp kosher salt, 1/4 tsp black pepper, 1/4 tsp garlic powder, and 1/2 tsp onion powder.",
+      "Heat 1 tbsp neutral oil and 1 tbsp salted butter in a heavy 12-inch cast-iron or stainless-steel skillet over medium-high heat. Add the par-cooked potatoes in a single layer, season with 1/2 tsp kosher salt and 1/4 tsp black pepper, and cook for 6 to 7 minutes, tossing every 2 minutes, until deep golden brown and crispy on all sides. Transfer potatoes to a warm serving platter.",
+      "While the potatoes crisp, place the broccoli florets in a microwave-safe bowl with 3 tbsp water, cover, and steam in the microwave for 3 minutes (or steam in a saucepan steamer basket for 4 minutes) until bright green and tender-crisp; drain and season with the remaining 1/4 tsp kosher salt.",
+      "Wipe out the skillet, return it to high heat with the remaining 1 tbsp neutral oil until just smoking, and arrange the seasoned steak bites in an uncrowded single layer (work in 2 quick batches if needed). Sear undisturbed for 2 minutes to form a deep brown crust, then toss and sear 1 to 2 minutes more for medium-rare to medium (130°F to 140°F).",
+      "Turn off the heat, return all steak bites to the warm skillet, and immediately add the remaining 2 tbsp salted butter, rosemary, parsley, and remaining 1/2 tsp garlic powder, tossing for 30 seconds until the foamy herb butter coats every bite. Serve immediately alongside the crispy potatoes and broccoli."
     ],
-    emerson: 'Huge hit — steak bites, crispy potatoes, and broccoli served completely separate.',
-    emersonShort: 'Emerson Favorite', emersonBackup: false
+    "swaps": [
+      "Zero fresh garlic cloves: tossing the hot steak bites off-heat with salted butter, rosemary, parsley, and 1/2 tsp garlic powder delivers steakhouse flavor with zero burnt garlic bitterness and zero FODMAPs.",
+      "100% dairy-compliant using pure salted butter only — no cream sauces needed.",
+      "Naturally gluten-free, tomato-free, onion-free, and completely mild."
+    ],
+    "groceries": [
+      {
+        "aisle": "Meat & Seafood",
+        "name": "Top sirloin steak (1.5 lb)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Yukon Gold potatoes (1.5 lb)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Fresh broccoli crowns (12 oz — check house staples) & fresh parsley"
+      },
+      {
+        "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
+        "name": "Salted butter (1 stick)"
+      }
+    ],
+    "emerson": "Steakhouse favorite with three 100% separate components on the plate: tender buttery sirloin bites, crispy golden diced potatoes, and steamed broccoli.",
+    "emersonShort": "Emerson Favorite",
+    "emersonBackup": false
   },
-
-  v_chowder: {
-    id: 'v_chowder', source: 'Swap Vault', imgKey: 'v_chowder', pace: 'Slow Cooker', category: 'slow', time: '15m AM · 6h Low',
-    title: 'Slow-Cooker Velvety Chicken, Potato & Cheddar Chowder',
-    blurb: 'Cozy, golden dairy-compliant chowder thickened naturally with mashed Yukon Gold potatoes, butter, shredded chicken, and aged cheddar.',
-    nytTitle: 'Chicken & Potato Chowder — NYT Cooking Adapted',
-    nytSearch: 'Chicken Potato Soup Chowder',
-    repurposeBadge: 'Swap Vault · Zero Cream/Celery',
-    repurposeNote: 'Mashing ⅓ of the tender Yukon Gold potatoes right in the pot creates a rich, creamy chowder texture with zero milk or heavy cream!',
-    swaps: [
-      'Skip onions, celery, and heavy cream completely — simmer chicken thighs, diced Yukon Golds, diced carrots, low-FODMAP chicken broth, dried thyme, bay leaf, ½ tsp onion powder, and ½ tsp garlic powder.',
-      'Stir in 2 tbsp salted butter and top bowls with shredded aged sharp cheddar and scallion greens.'
+  "v_chowder": {
+    "id": "v_chowder",
+    "source": "Swap Vault",
+    "imgKey": "v_chowder",
+    "servings": 4,
+    "prepTime": "15 min",
+    "cookTime": "6 hr Low (or 3 hr High)",
+    "pace": "Slow Cooker",
+    "category": "slow",
+    "time": "15m AM · 6h Low",
+    "title": "Slow-Cooker Velvety Chicken, Potato & Cheddar Chowder",
+    "blurb": "Rich, golden milk-free chowder naturally thickened by mashing buttery Yukon Gold potatoes right in the slow cooker with tender shredded chicken, carrots, and melted aged sharp cheddar.",
+    "sourceName": "The Rustic Foodie — Slow-Cooker Chicken Potato Soup (Low-FODMAP Cheddar Adapted)",
+    "sourceUrl": "https://www.therusticfoodie.com/slow-cooker-chicken-potato-soup/",
+    "repurposeBadge": "Swap Vault · Zero Cream/Celery",
+    "repurposeNote": "Mashing one-third of the cooked Yukon Golds with salted butter builds a velvety, spoon-coating chowder body without a single drop of milk, heavy cream, or flour.",
+    "nutrition": {
+      "calories": 545,
+      "protein": "43g",
+      "carbs": "42g",
+      "fat": "23g",
+      "saturatedFat": "12g",
+      "fiber": "5g",
+      "sodium": "890mg"
+    },
+    "ingredients": [
+      "1.5 lb boneless, skinless chicken thighs, trimmed",
+      "2 lb Yukon Gold potatoes, peeled and cut into 3/4-inch cubes",
+      "3 medium carrots (about 8 oz), peeled and cut into 1/2-inch dice",
+      "4 cups low-FODMAP chicken broth",
+      "1 tsp dried thyme leaves",
+      "3/4 tsp garlic powder",
+      "3/4 tsp onion powder",
+      "1 dried bay leaf",
+      "1 1/4 tsp kosher salt, plus 1/2 tsp freshly ground black pepper",
+      "3 tbsp salted butter, cut into pieces",
+      "1 1/2 cups (6 oz) freshly shredded aged sharp cheddar cheese, divided, plus 1/2 cup thinly sliced scallion green tops only"
     ],
-    ingredients: ['1.5 lb boneless skinless chicken thighs (or breasts)', '2 lb Yukon Gold potatoes, diced + 3 carrots, diced', '4 cups low-FODMAP chicken broth + 2 tbsp butter', 'Aged sharp cheddar + scallion greens'],
-    groceries: [
-      { aisle: 'Meat & Seafood', name: 'Boneless skinless chicken thighs (1.5 lb)' },
-      { aisle: 'Produce', name: 'Yukon Gold potatoes (2 lb)' },
-      { aisle: 'Produce', name: 'Carrots & scallion greens' },
-      { aisle: 'Dairy & Eggs (Hard Cheese & Butter)', name: 'Aged sharp cheddar & butter' },
-      { aisle: 'Pantry, Pasta & Grains', name: 'Low-FODMAP chicken broth (1–2 cartons)' }
+    "steps": [
+      "Arrange the cubed Yukon Gold potatoes and diced carrots in the bottom of a 5- to 6-quart slow cooker, then nestle the boneless, skinless chicken thighs on top.",
+      "Sprinkle the dried thyme, garlic powder, onion powder, 1 1/4 tsp kosher salt, and 1/2 tsp black pepper evenly over the chicken and vegetables, tuck in the bay leaf, and pour in the 4 cups low-FODMAP chicken broth.",
+      "Cover and cook on Low for 6 hours (or on High for 3 hours) until the potatoes are very tender when pierced with a fork and the chicken thighs reach at least 175°F and shred effortlessly.",
+      "Discard the bay leaf and transfer the cooked chicken thighs to a cutting board; shred into bite-sized pieces using two forks.",
+      "Add the 3 tbsp salted butter directly to the hot slow cooker and use a potato masher to mash roughly one-third of the tender potato cubes right in the broth until the soup turns thick, golden, and velvety while leaving plenty of soft potato chunks intact.",
+      "Return the shredded chicken to the pot and stir in 1 cup of the shredded aged sharp cheddar over Low/Warm heat for 2 minutes until smoothly melted. Ladle into 4 warm bowls and top with the remaining 1/2 cup aged cheddar and sliced scallion green tops."
     ],
-    emerson: 'Emerson loves non-spicy soups! Cozy, mild chicken-and-potato soup topped with melted cheddar.',
-    emersonShort: 'Emerson Favorite', emersonBackup: false
+    "swaps": [
+      "100% milk-free & cream-free chowder: naturally starchy Yukon Gold potatoes mashed with salted butter and aged sharp cheddar create rich chowder creaminess using only compliant hard cheese and butter.",
+      "Zero celery, zero onions, zero fresh garlic cloves — make sure your chicken broth carton is certified low-FODMAP (no onion or celery extracts).",
+      "Zero spice and zero tomato for a soothing, family-friendly slow-cooker night."
+    ],
+    "groceries": [
+      {
+        "aisle": "Meat & Seafood",
+        "name": "Boneless, skinless chicken thighs (1.5 lb)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Yukon Gold potatoes (2 lb)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Carrots (3 medium) & scallions (green tops only)"
+      },
+      {
+        "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
+        "name": "Aged sharp cheddar block (6 oz) & salted butter"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Low-FODMAP chicken broth (1 carton, 32 oz)"
+      }
+    ],
+    "emerson": "Emerson loves cozy, non-spicy soups! Serve a warm bowl of mild chicken-and-potato chowder topped with extra shredded sharp cheddar (skip the scallion greens on his bowl).",
+    "emersonShort": "Emerson Favorite",
+    "emersonBackup": false
   },
-
-  v_eggroll: {
-    id: 'v_eggroll', source: 'Swap Vault', imgKey: 'v_eggroll', pace: 'Quick ≤25m', category: 'quick', time: '10m prep · 10m cook',
-    title: '15-Minute "Egg Roll in a Bowl" Crispy Pork Skillet',
-    blurb: 'One-skillet browned ground pork tossed with shredded carrots, crisp green cabbage & romaine ribbons, sesame oil, ginger, and soy sauce.',
-    nytTitle: 'Cracklin’ Pork & Cabbage Stir-Fry — NYT Cooking Style',
-    nytSearch: 'Ground Pork Cabbage Stir Fry Ginger',
-    repurposeBadge: 'Swap Vault · 15-Min Skillet',
-    repurposeNote: 'Serve straight in bowls or over steamed white rice — pre-shredded cole slaw mix makes prep under 5 minutes.',
-    swaps: [
-      'Zero garlic cloves, zero onions, zero sriracha! Season pork with fresh/ground ginger, ½ tsp garlic powder, ½ tsp onion powder, soy sauce, rice vinegar, and toasted sesame oil.',
-      'Keepgreen cabbage to Low-FODMAP portion (~¾–1 cup per bowl) mixed with shredded carrots and crisp romaine.'
+  "v_eggroll": {
+    "id": "v_eggroll",
+    "source": "Swap Vault",
+    "imgKey": "v_eggroll",
+    "servings": 4,
+    "prepTime": "10 min",
+    "cookTime": "10 min",
+    "pace": "Quick ≤25m",
+    "category": "quick",
+    "time": "10m prep · 10m cook",
+    "title": "15-Minute \"Egg Roll in a Bowl\" Crispy Pork Skillet",
+    "blurb": "Savory browned ground pork tossed in one skillet with shredded carrots, tender-crisp green cabbage, fresh ginger, toasted sesame oil, and crunchy romaine ribbons over steamed jasmine rice.",
+    "sourceName": "Budget Bytes — Egg Roll in a Bowl (Low-FODMAP Adapted)",
+    "sourceUrl": "https://www.budgetbytes.com/egg-roll-in-a-bowl/",
+    "repurposeBadge": "Swap Vault · 15-Min Skillet",
+    "repurposeNote": "Blending a strict Low-FODMAP portion of green cabbage (3/4 cup per serving) with crisp chopped romaine gives full takeout crunch while staying completely gentle on digestion.",
+    "nutrition": {
+      "calories": 585,
+      "protein": "35g",
+      "carbs": "54g",
+      "fat": "24g",
+      "saturatedFat": "7.5g",
+      "fiber": "3.5g",
+      "sodium": "790mg"
+    },
+    "ingredients": [
+      "1.5 lb ground pork",
+      "1 1/2 cups dry jasmine rice, rinsed",
+      "1 tbsp neutral cooking oil (avocado or canola oil)",
+      "3 cups thinly shredded green cabbage (about 8 oz — Low-FODMAP 3/4 cup per serving)",
+      "1 1/2 cups coarsely shredded carrots (about 6 oz)",
+      "2 cups crisp chopped romaine lettuce ribbons",
+      "1 tbsp freshly grated ginger (from a 1-inch peeled knob)",
+      "3/4 tsp garlic powder, plus 1/2 tsp onion powder",
+      "1/4 cup low-sodium soy sauce (or gluten-free tamari)",
+      "1 tbsp unseasoned rice vinegar, plus 1 tsp pure maple syrup",
+      "2 tsp toasted sesame oil",
+      "1/2 cup thinly sliced scallion green tops only, plus 1/4 tsp kosher salt and 1/4 tsp black pepper"
     ],
-    ingredients: ['1.25 lb ground pork (or ground turkey/beef)', '1 bag shredded green cabbage/carrot slaw mix (or shredded carrots + romaine)', 'Soy sauce, toasted sesame oil, rice vinegar, ginger, scallion greens'],
-    groceries: [
-      { aisle: 'Meat & Seafood', name: 'Ground pork (1.25 lb)' },
-      { aisle: 'Produce', name: 'Bagged green cabbage & carrot slaw mix' },
-      { aisle: 'Produce', name: 'Scallions (green tops) & ginger' }
+    "steps": [
+      "In a medium saucepan, bring the rinsed jasmine rice, 2 1/4 cups water, and 1/4 tsp kosher salt to a boil over high heat. Cover tightly, reduce heat to low, and simmer for 14 minutes; let stand covered off-heat for 5 minutes, then fluff with a fork.",
+      "Meanwhile, heat 1 tbsp neutral cooking oil in a 12-inch skillet or flat-bottomed wok over medium-high heat. Add the ground pork in a flat layer and sear undisturbed for 3 minutes until crispy brown edges form, then break up and cook 3 to 4 minutes more until cooked through (spoon off excess rendered fat if desired, leaving about 1 tbsp in the pan).",
+      "Sprinkle the grated fresh ginger, 3/4 tsp garlic powder, 1/2 tsp onion powder, and 1/4 tsp black pepper over the pork and stir-fry for 30 seconds until fragrant. (If Emerson wants plain seasoned crispy pork on the side, scoop out his portion now.)",
+      "Add the 3 cups shredded green cabbage and 1 1/2 cups shredded carrots to the skillet along with the soy sauce, rice vinegar, and 1 tsp pure maple syrup.",
+      "Toss continuously over medium-high heat for 2 to 3 minutes just until the cabbage and carrots turn glossy and crisp-tender without going limp.",
+      "Remove the skillet from the heat and fold in the 2 tsp toasted sesame oil, 2 cups crisp romaine ribbons, and half of the scallion green tops. Serve immediately over bowls of fluffy jasmine rice topped with the remaining scallion greens."
     ],
-    emerson: 'Serve over white rice or keep as an easy backup night (nuggets / hot dog) if Emerson prefers components unmixed.',
-    emersonShort: 'Easy Backup OK', emersonBackup: true
+    "swaps": [
+      "Low-FODMAP cabbage calibration: caps green cabbage at 3 cups total (3/4 cup per serving, well within Monash Low-FODMAP guidelines) and boosts volume with FODMAP-free shredded carrots and crisp romaine.",
+      "Zero onions, zero garlic cloves, zero sriracha, and zero honey — seasoned with fresh ginger, garlic/onion powder, soy sauce, toasted sesame oil, and a touch of pure maple syrup.",
+      "Swap soy sauce for gluten-free tamari if cooking 100% gluten-free."
+    ],
+    "groceries": [
+      {
+        "aisle": "Meat & Seafood",
+        "name": "Ground pork (1.5 lb)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Green cabbage (small head or slaw bag), carrots & romaine lettuce"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Scallions (1 bunch, green tops only) & fresh ginger"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Jasmine rice (1 1/2 cups dry)"
+      }
+    ],
+    "emerson": "Scoop out a portion of savory ginger-soy crispy pork before adding the cabbage slaw to serve alongside plain white rice and carrot sticks, or treat as an easy backup night (chicken nuggets or hot dog).",
+    "emersonShort": "Easy Backup OK",
+    "emersonBackup": true
   },
-
-  v_pizzas: {
-    id: 'v_pizzas', source: 'Swap Vault', imgKey: 'v_pizzas', pace: 'Oven · Quick', category: 'quick', time: '10m prep · 10m oven',
-    title: 'Crispy Thin-Crust Corn Tortilla Bar Pizzas (Cheese & Spinach)',
-    blurb: 'Ultra-crispy personal bar-style pizzas layered with aged cheddar, Parmesan, and a light herb-infused tomato paste brush.',
-    nytTitle: 'Crispy Tortilla Pan Pizza — Kenji López-Alt / NYT Cooking',
-    nytSearch: 'Tortilla Pizza Kenji',
-    repurposeBadge: 'Swap Vault · 1x Tomato Paste',
-    repurposeNote: 'Stack two corn tortillas with a pinch of cheddar glued between them — bakes up shatteringly crisp like thin-crust bar pizza in 10 minutes!',
-    swaps: [
-      'Instead of jarred marinara (loaded with onion/garlic/acidity), whisk 1½ tbsp tomato paste with 1½ tbsp olive oil, 1 tbsp water, ½ tsp dried oregano, and ¼ tsp garlic powder — brushes thinly across 4 personal pizzas.',
-      'Top with shredded aged cheddar + grated Parmesan (no fresh mozzarella needed!), plus wilted spinach or leftover chicken on the adults’ pizzas.'
+  "v_pizzas": {
+    "id": "v_pizzas",
+    "source": "Swap Vault",
+    "imgKey": "v_pizzas",
+    "servings": 4,
+    "prepTime": "10 min",
+    "cookTime": "12 min",
+    "pace": "Oven · Quick",
+    "category": "quick",
+    "time": "10m prep · 12m oven",
+    "title": "Crispy Thin-Crust Corn Tortilla Bar Pizzas (Cheese & Spinach)",
+    "blurb": "Shatteringly crisp double-stacked corn tortilla personal bar pizzas brushed with herb-infused tomato paste and bubbling with aged sharp cheddar and Parmesan alongside a bright lemon romaine salad.",
+    "sourceName": "Serious Eats — Extra-Crispy Bar-Style Tortilla Pizza by J. Kenji López-Alt (Low-FODMAP Adapted)",
+    "sourceUrl": "https://www.seriouseats.com/extra-crispy-bar-style-tortilla-pizza-recipe",
+    "repurposeBadge": "Swap Vault · 1x Tomato Paste",
+    "repurposeNote": "Gluing two corn tortillas together with shredded aged cheddar creates a sturdy, crackly tavern-style thin crust in 12 minutes — using only 2 tbsp tomato paste across all 4 pizzas.",
+    "nutrition": {
+      "calories": 485,
+      "protein": "24g",
+      "carbs": "31g",
+      "fat": "30g",
+      "saturatedFat": "13g",
+      "fiber": "5g",
+      "sodium": "690mg"
+    },
+    "ingredients": [
+      "8 (6-inch) corn tortillas",
+      "2 tbsp double-concentrated tomato paste",
+      "2 1/2 tbsp extra-virgin olive oil, divided",
+      "1 tbsp warm water",
+      "3/4 tsp dried oregano, plus 1/2 tsp dried basil",
+      "1/2 tsp garlic powder, plus 1/4 tsp onion powder",
+      "2 cups (8 oz) freshly shredded aged sharp cheddar cheese, divided",
+      "1/2 cup (1.5 oz) finely grated Parmesan cheese",
+      "2 cups packed fresh baby spinach (for adult pizzas)",
+      "4 cups crisp chopped romaine lettuce (for side salad)",
+      "2 tsp fresh lemon juice, plus 1/2 tsp kosher salt and 1/4 tsp freshly ground black pepper"
     ],
-    ingredients: ['8 corn tortillas (doubled up for 4 personal bar pizzas)', '1½ tbsp tomato paste + olive oil + dried oregano', '1.5 cups shredded aged cheddar/Monterey Jack + ½ cup Parmesan', 'Fresh spinach (for adults) + side green salad'],
-    groceries: [
-      { aisle: 'Pantry, Pasta & Grains', name: 'Corn tortillas (1 pack)' },
-      { aisle: 'Pantry, Pasta & Grains', name: 'Tomato paste — small tube (1½ tbsp)' },
-      { aisle: 'Dairy & Eggs (Hard Cheese & Butter)', name: 'Aged cheddar & grated Parmesan' },
-      { aisle: 'Produce', name: 'Spinach & lettuce for side salad (check staples)' }
+    "steps": [
+      "Position oven racks in the upper and lower thirds and preheat the oven to 425°F. Brush two 18-by-13-inch rimmed sheet pans lightly with 1/2 tbsp of the olive oil and lay 4 corn tortillas flat (2 per pan).",
+      "Sprinkle 1/2 cup of the shredded aged sharp cheddar evenly across those 4 bottom tortillas, then press the remaining 4 corn tortillas firmly on top to create 4 double-layer personal bar pizza crusts.",
+      "In a small bowl, whisk together the 2 tbsp tomato paste, 1 tbsp olive oil, 1 tbsp warm water, dried oregano, dried basil, garlic powder, onion powder, and 1/4 tsp kosher salt until smooth. Brush this concentrated herb sauce in a thin, even layer all the way to the edges of all 4 tortilla crusts.",
+      "In a dry skillet over medium heat (or in a microwave-safe bowl for 45 seconds), wilt the 2 cups baby spinach just until collapsed, press out any excess moisture with a paper towel, and scatter the spinach over 2 or 3 adult pizzas, leaving Emerson’s pizza(s) plain.",
+      "Top all 4 pizzas evenly right to the edges with the remaining 1 1/2 cups shredded aged sharp cheddar and the 1/2 cup grated Parmesan so the cheese caramelizes along the tortilla rims. Bake at 425°F for 10 to 12 minutes, swapping pan positions halfway, until the edges are deep golden and crackling crisp and the cheese is bubbling.",
+      "While the pizzas bake, toss the chopped romaine lettuce in a salad bowl with the remaining 1 tbsp olive oil, 2 tsp fresh lemon juice, remaining 1/4 tsp kosher salt, and 1/4 tsp black pepper. Let pizzas cool 2 minutes on a cutting board, slice into tavern-style squares or wedges, and serve with the crisp romaine salad."
     ],
-    emerson: 'Friday pizza night win! Emerson gets his own crispy plain cheese personal bar pizzas.',
-    emersonShort: 'Emerson Favorite', emersonBackup: false
+    "swaps": [
+      "Minimal-tomato marinara replacement: uses just 2 tbsp tomato paste total (1/2 tbsp per serving) whisked with olive oil and Italian herbs — skipping high-acid, garlic-heavy jarred pizza sauce.",
+      "100% hard-cheese compliant: aged sharp cheddar + finely grated Parmesan melt into a savory, lacy bar-pizza crust with zero mozzarella or soft dairy.",
+      "Naturally gluten-free with 100% corn tortillas and zero heat."
+    ],
+    "groceries": [
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "6-inch Corn tortillas (1 pack, at least 8 tortillas)"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Tomato paste — small tube (2 tbsp)"
+      },
+      {
+        "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
+        "name": "Aged sharp cheddar block (8 oz) & Parmesan wedge"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Baby spinach, romaine lettuce & 1 lemon (check house staples)"
+      }
+    ],
+    "emerson": "Pizza night win! Emerson gets his own crispy personal plain-cheese tortilla bar pizza cut into easy squares with zero greens mixed in.",
+    "emersonShort": "Emerson Favorite",
+    "emersonBackup": false
   },
-
-  v_weddingsoup: {
-    id: 'v_weddingsoup', source: 'Swap Vault', imgKey: 'v_weddingsoup', pace: 'Slow Cooker · Soup', category: 'slow', time: '15m AM · 6h Low',
-    title: 'Slow-Cooker Parmesan Meatball, Carrot & Spinach Wedding Soup',
-    blurb: 'Tender herb-Parmesan mini meatballs simmered in golden low-FODMAP chicken broth with diced carrots, baby spinach, and tiny pasta pearls.',
-    nytTitle: 'Italian Wedding Soup — NYT Cooking (Low-FODMAP Slow Cooker)',
-    nytSearch: 'Italian Wedding Soup',
-    repurposeBadge: 'Swap Vault · Cozy Mild Soup',
-    repurposeNote: 'Roll quick bite-sized meatballs (or drop with a small scoop) straight into the slow cooker broth; stir in baby spinach and cooked acini di pepe/ditalini right at the end.',
-    swaps: [
-      'Zero onions, zero celery, zero fresh garlic cloves, zero spice!',
-      'Mix 1.25 lb ground turkey (or lean beef/pork mix) with 1 egg, ½ cup grated Parmesan, ¼ cup GF/regular breadcrumbs, 1 tsp dried Italian herbs, ¾ tsp garlic powder, and ½ tsp onion powder.',
-      'Simmer in 6 cups low-FODMAP chicken broth with diced carrots and a Parmesan rind; finish with fresh spinach and grated Parmesan.'
+  "v_weddingsoup": {
+    "id": "v_weddingsoup",
+    "source": "Swap Vault",
+    "imgKey": "v_weddingsoup",
+    "servings": 4,
+    "prepTime": "15 min",
+    "cookTime": "6 hr Low (or 3 hr High)",
+    "pace": "Slow Cooker · Soup",
+    "category": "slow",
+    "time": "15m AM · 6h Low",
+    "title": "Slow-Cooker Parmesan Meatball, Carrot & Spinach Wedding Soup",
+    "blurb": "Tender bite-sized herb-Parmesan meatballs slow-simmered in golden low-FODMAP chicken broth with sweet diced carrots, tiny soup pasta pearls, and fresh baby spinach.",
+    "sourceName": "NYT Cooking — Italian Wedding Soup by Lidey Heuck (Low-FODMAP Slow-Cooker Adapted)",
+    "sourceUrl": "https://cooking.nytimes.com/recipes/1024492-italian-wedding-soup",
+    "repurposeBadge": "Swap Vault · Cozy Mild Soup",
+    "repurposeNote": "Dropping raw 1-inch mini meatballs straight into the slow cooker keeps them feather-tender while infusing the broth with rich Parmesan-herb savoriness — zero stovetop browning required.",
+    "nutrition": {
+      "calories": 475,
+      "protein": "41g",
+      "carbs": "33g",
+      "fat": "19g",
+      "saturatedFat": "6.5g",
+      "fiber": "3.5g",
+      "sodium": "880mg"
+    },
+    "ingredients": [
+      "1.25 lb lean ground turkey or 90/10 lean ground beef (or a 50/50 mix)",
+      "1 large egg, lightly beaten",
+      "3/4 cup finely grated Parmesan cheese, divided (1/2 cup for meatballs, 1/4 cup for serving), plus optional Parmesan rind",
+      "1/3 cup gluten-free or regular plain breadcrumbs",
+      "1 1/2 tsp dried Italian seasoning",
+      "3/4 tsp garlic powder",
+      "1/2 tsp onion powder",
+      "1 1/4 tsp kosher salt, divided, plus 1/2 tsp freshly ground black pepper",
+      "6 cups low-FODMAP chicken broth",
+      "3 medium carrots (about 8 oz), peeled and cut into 1/4-inch dice",
+      "2/3 cup dry small soup pasta (acini di pepe, ditalini, or gluten-free stelline)",
+      "3 cups packed fresh baby spinach, roughly chopped, plus 1 tbsp extra-virgin olive oil"
     ],
-    ingredients: ['1.25 lb ground turkey (or beef/pork mix)', '6 cups low-FODMAP chicken broth + Parmesan rind/grated Parmesan', '3 carrots, diced + 3 cups fresh baby spinach', '1 egg + ¼ cup breadcrumbs + ½ cup small pasta (acini di pepe, stars, or GF pasta)'],
-    groceries: [
-      { aisle: 'Meat & Seafood', name: 'Ground turkey or beef/pork mix (1.25 lb, for soup meatballs)' },
-      { aisle: 'Produce', name: 'Carrots & baby spinach (check house staples)' },
-      { aisle: 'Dairy & Eggs (Hard Cheese & Butter)', name: 'Parmesan wedge & 1 egg' },
-      { aisle: 'Pantry, Pasta & Grains', name: 'Low-FODMAP chicken broth (2 cartons)' },
-      { aisle: 'Pantry, Pasta & Grains', name: 'Small soup pasta (acini di pepe, ditalini, or GF)' }
+    "steps": [
+      "Pour the 6 cups low-FODMAP chicken broth into a 5- to 6-quart slow cooker and stir in the diced carrots, 1/4 tsp of the kosher salt, and a Parmesan rind if you have one on hand.",
+      "In a large mixing bowl, combine the beaten egg, 1/2 cup grated Parmesan, breadcrumbs, dried Italian seasoning, garlic powder, onion powder, remaining 1 tsp kosher salt, 1/2 tsp black pepper, and 2 tbsp water into a uniform paste. Add the ground turkey (or beef) and mix gently with your hands just until combined without overworking.",
+      "With lightly oiled hands (or a 1-tbsp scoop), roll the mixture into roughly 32 to 36 mini 1-inch meatballs and nestle them gently into the broth in the slow cooker.",
+      "Cover and cook on Low for 5 1/2 to 6 hours (or on High for 2 1/2 to 3 hours) until the meatballs are firm, tender, and cooked through to 165°F and the carrots are soft.",
+      "About 15 minutes before serving, cook the 2/3 cup small soup pasta in a small saucepan of salted boiling water according to package directions until al dente (8 to 9 minutes), then drain well so the pasta stays springy and doesn’t soak up all the broth.",
+      "Remove the Parmesan rind if used. Ladle Emerson’s bowl with meatballs, carrots, broth, and cooked pasta first if he prefers no greens, then stir the remaining cooked pasta and chopped baby spinach into the hot slow cooker for 2 minutes until wilted. Serve in warm bowls finished with the remaining 1/4 cup grated Parmesan and a light drizzle of olive oil."
     ],
-    emerson: 'Emerson loves non-spicy soups & pasta! Mild savory broth, mini meatballs, and pasta (keep spinach light or stir into adult bowls).',
-    emersonShort: 'Emerson Favorite', emersonBackup: false
+    "swaps": [
+      "Zero mirepoix triggers: skips onions, celery, and fresh garlic cloves completely while layering rich umami from Parmesan, Italian herbs, carrots, and garlic/onion powder.",
+      "Cooking the tiny pasta separately for 8 minutes keeps leftovers crystal-clear and lets you easily use gluten-free soup pasta.",
+      "100% hard-cheese compliant (aged Parmesan only), zero tomato, and zero spice."
+    ],
+    "groceries": [
+      {
+        "aisle": "Meat & Seafood",
+        "name": "Lean ground turkey or 90/10 ground beef (1.25 lb, for mini meatballs)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Carrots (3 medium) & baby spinach (1 bag — check house staples)"
+      },
+      {
+        "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
+        "name": "Parmesan cheese wedge & 1 egg"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Low-FODMAP chicken broth (2 cartons, 48 oz total)"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Small soup pasta (acini di pepe, ditalini, or GF) & plain breadcrumbs"
+      }
+    ],
+    "emerson": "Emerson loves non-spicy soups and pasta! Ladle mini Parmesan meatballs, tender carrots, golden broth, and tiny pasta pearls into his bowl before stirring the spinach into the main pot.",
+    "emersonShort": "Emerson Favorite",
+    "emersonBackup": false
   },
-
-  v_eatout: {
-    id: 'v_eatout', isNoCook: true, source: 'Night Off', imgKey: 'v_eatout', pace: 'No Cooking · 0m Prep', category: 'quick', time: '0 prep · 0 groceries',
-    title: 'No Cooked Meal Tonight',
-    blurb: 'Eating out, leftovers, or fend-for-yourself night — zero prep, zero groceries, and any linked meals automatically adjust.',
-    nytTitle: 'Night Off — No Cooking Needed',
-    nytSearch: 'Quick Dinner',
-    repurposeBadge: '0 Groceries · Linked Meals Auto-Adjust',
-    repurposeNote: 'Setting any night to No Cooked Meal Tonight removes its groceries, scales down any earlier double-batch roast that was feeding tonight, or adds standalone ingredients if a later dinner relied on tonight.',
-    swaps: [
-      'Zero cooking tonight! Tap ⇄ Swap anytime to put a dinner back on this night.'
+  "v_lemon_thighs": {
+    "id": "v_lemon_thighs",
+    "source": "Swap Vault",
+    "imgKey": "v_lemon_thighs",
+    "servings": 4,
+    "prepTime": "15 mins",
+    "cookTime": "42 mins",
+    "pace": "Oven · Sheet-Pan",
+    "category": "oven",
+    "time": "15m prep · 42m oven",
+    "title": "Sheet-Pan Crispy Lemon-Herb Chicken Thighs & Golden Potatoes",
+    "blurb": "Crackling-skin bone-in chicken thighs roasted alongside golden Yukon Gold potato wedges and crisp-tender green beans, finished with warm lemon-butter pan drippings.",
+    "sourceName": "NYT Cooking (Low-FODMAP Adapted)",
+    "sourceUrl": "https://cooking.nytimes.com/recipes/1020726-sheet-pan-chicken-and-potatoes-with-feta-lemon-and-dill",
+    "repurposeBadge": "Swap Vault · 1-Pan Roast",
+    "repurposeNote": "Roasting the chicken thighs and potato wedges together lets the potatoes crisp in savory rendered chicken drippings before the green beans jump onto the sheet pan for the final 14 minutes.",
+    "nutrition": {
+      "calories": 640,
+      "protein": "41g",
+      "carbs": "34g",
+      "fat": "38g",
+      "saturatedFat": "12g",
+      "fiber": "5g",
+      "sodium": "690mg"
+    },
+    "ingredients": [
+      "2.25 lb bone-in, skin-on chicken thighs (4 to 6 thighs), patted very dry",
+      "1.5 lb Yukon Gold potatoes, scrubbed and cut into 1-inch wedges",
+      "12 oz fresh green beans, trimmed",
+      "3 tbsp extra-virgin olive oil, divided",
+      "2 tbsp salted butter, cut into small cubes",
+      "1 large lemon (finely grated zest + 3 tbsp fresh lemon juice, plus extra wedges)",
+      "1 1/2 tsp dried oregano",
+      "1 tsp dried rosemary, lightly crushed between fingers",
+      "1 tsp garlic powder",
+      "3/4 tsp onion powder",
+      "1 3/4 tsp kosher salt, divided",
+      "1/2 tsp freshly ground black pepper"
     ],
-    ingredients: ['Zero groceries needed tonight!'],
-    groceries: [],
-    emerson: 'Night off — eating out, leftovers, or easy favorites!',
-    emersonShort: 'No Cooking', emersonBackup: false
+    "steps": [
+      "Preheat the oven to 425°F with a rack in the upper-middle position and line a large 18x13-inch rimmed sheet pan with parchment paper or foil for easy cleanup.",
+      "In a small bowl, stir together 2 tbsp olive oil, the grated lemon zest, 1 tbsp lemon juice, dried oregano, crushed rosemary, garlic powder, onion powder, 1 1/2 tsp kosher salt, and black pepper.",
+      "Place the dry chicken thighs and Yukon Gold potato wedges on the sheet pan, rub two-thirds of the lemon-herb mixture all over the chicken (working a little under the skin while keeping the skin intact), and toss the potato wedges in the remaining mixture.",
+      "Arrange the chicken thighs skin-side up with space around them and turn the potato wedges cut-side down in a single layer; roast at 425°F for 28 minutes until the skin starts turning golden and crisp.",
+      "Toss the trimmed green beans in a bowl with the remaining 1 tbsp olive oil and 1/4 tsp kosher salt, scatter them onto an open corner of the sheet pan (flipping the potato wedges while the pan is out), and roast 12 to 14 minutes longer until the chicken reaches 175°F to 185°F and the potatoes are deeply golden.",
+      "Transfer the crispy chicken, potatoes, and green beans to separate sections of a warm platter, immediately whisk the 2 tbsp cubed salted butter and remaining 2 tbsp fresh lemon juice into the hot sheet-pan drippings, and spoon the glossy butter-lemon pan sauce over top."
+    ],
+    "swaps": [
+      "100% dairy-compliant & Low-FODMAP: omits feta cheese, fresh garlic cloves, and shallots in favor of garlic powder, onion powder, and a glossy salted-butter lemon pan sauce.",
+      "Adding the green beans for just the final 12–14 minutes keeps them bright green and crisp-tender while the bone-in thighs render shatteringly crispy skin."
+    ],
+    "groceries": [
+      {
+        "aisle": "Meat & Seafood",
+        "name": "Bone-in, skin-on chicken thighs (2.25 lb)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Yukon Gold potatoes (1.5 lb)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Fresh green beans (12 oz)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Lemons (2)"
+      },
+      {
+        "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
+        "name": "Salted butter"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Dried rosemary, dried oregano, garlic & onion powder"
+      }
+    ],
+    "emerson": "Roast meat & potatoes home run! Crispy-skinned chicken thighs, golden potato wedges, and green beans roast in distinct zones so Emerson’s plate stays 100% separate.",
+    "emersonShort": "Emerson Favorite",
+    "emersonBackup": false
+  },
+  "v_mongolian_beef": {
+    "id": "v_mongolian_beef",
+    "source": "Swap Vault",
+    "imgKey": "v_mongolian_beef",
+    "servings": 4,
+    "prepTime": "15 mins",
+    "cookTime": "10 mins",
+    "pace": "Quick ≤25m",
+    "category": "quick",
+    "time": "15m prep · 10m cook",
+    "title": "20-Minute Crispy Mongolian-Style Flank Steak & Scallion Greens",
+    "blurb": "Thinly sliced flank steak tossed in cornstarch and seared to velvety-crisp perfection in a sweet-savory soy, ginger, and brown sugar glaze with scallion greens, broccoli, and jasmine rice.",
+    "sourceName": "RecipeTin Eats (Low-FODMAP Adapted)",
+    "sourceUrl": "https://www.recipetineats.com/crispy-sticky-mongolian-beef/",
+    "repurposeBadge": "Swap Vault · Takeout Hit",
+    "repurposeNote": "A light dusting of cornstarch gives thin flank steak restaurant-style crispy caramelized edges in 90 seconds per side without deep-frying.",
+    "nutrition": {
+      "calories": 615,
+      "protein": "42g",
+      "carbs": "66g",
+      "fat": "19g",
+      "saturatedFat": "5g",
+      "fiber": "4g",
+      "sodium": "940mg"
+    },
+    "ingredients": [
+      "1.5 lb flank steak, sliced thinly (1/4-inch thick) against the grain",
+      "1 1/2 cups dry jasmine rice, rinsed",
+      "1 large head broccoli (about 12 oz florets), cut into bite-sized florets",
+      "1/4 cup + 2 tsp cornstarch, divided",
+      "3 tbsp neutral high-heat oil (avocado or vegetable oil), divided",
+      "1/3 cup low-sodium soy sauce (or tamari for gluten-free)",
+      "1/3 cup low-FODMAP chicken broth (or water)",
+      "3 tbsp light brown sugar, lightly packed",
+      "1 tbsp freshly grated ginger (or 1 tsp ground ginger)",
+      "1 tsp garlic powder",
+      "1/2 tsp onion powder",
+      "1 tsp toasted sesame oil",
+      "1 1/2 cups fresh scallion green tops only, cut into 1-inch pieces"
+    ],
+    "steps": [
+      "Cook the rinsed jasmine rice with 2 1/4 cups water and a pinch of salt in a covered saucepan (or rice cooker) for 15 minutes until fluffy, and steam the broccoli florets until bright green and tender-crisp, about 4 minutes.",
+      "Meanwhile, whisk together the soy sauce, low-FODMAP chicken broth, brown sugar, grated ginger, garlic powder, onion powder, toasted sesame oil, and 2 tsp cornstarch in a bowl until completely smooth.",
+      "Pat the sliced flank steak dry with paper towels, place in a large bowl, and toss evenly with 1/4 cup cornstarch so every strip has a light, powdery coating (shake off any excess).",
+      "Heat 2 tbsp neutral oil in a large 12-inch heavy skillet or wok over high heat until shimmering; sear half of the beef strips in a single uncrowded layer for 60 to 90 seconds per side until browned and crisp at the edges, transfer to a plate, and repeat with the remaining 1 tbsp oil and beef.",
+      "Reduce skillet heat to medium, give the sauce bowl a quick re-whisk, and pour into the skillet; simmer for 1 to 1 1/2 minutes, stirring constantly, until thickened into a glossy amber glaze.",
+      "Return the crispy beef and the 1-inch scallion green pieces to the skillet, toss for 30 seconds until coated, and serve immediately alongside the fluffy jasmine rice and steamed broccoli."
+    ],
+    "swaps": [
+      "Zero fresh garlic cloves, zero white scallion bulbs, and zero dried red chilies — uses garlic powder, onion powder, fresh ginger, and 1 1/2 cups of 1-inch green scallion tops for classic P.F. Chang’s-style flavor with zero heat.",
+      "Sweetened with brown sugar (never honey) and easily made gluten-free using tamari."
+    ],
+    "groceries": [
+      {
+        "aisle": "Meat & Seafood",
+        "name": "Flank steak (1.5 lb)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Broccoli (1 large head — check staples)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Scallions (2 bunches, green tops only)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Fresh ginger root"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Jasmine rice (1 1/2 cups dry)"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Cornstarch, low-sodium soy sauce & light brown sugar"
+      }
+    ],
+    "emerson": "Huge Chinese-takeout favorite! Sweet-savory mild crispy steak served side-by-side with plain steamed jasmine rice and broccoli (pull Emerson’s beef before tossing in scallion greens if preferred).",
+    "emersonShort": "Emerson Favorite",
+    "emersonBackup": false
+  },
+  "v_shrimp_scampi": {
+    "id": "v_shrimp_scampi",
+    "source": "Swap Vault",
+    "imgKey": "v_shrimp_scampi",
+    "servings": 4,
+    "prepTime": "12 mins",
+    "cookTime": "13 mins",
+    "pace": "Quick ≤25m",
+    "category": "quick",
+    "time": "12m prep · 13m cook",
+    "title": "Lemon-Butter & Parmesan Shrimp Pasta (Low-FODMAP Scampi)",
+    "blurb": "Plump seared jumbo shrimp tossed with al dente linguine, baby spinach, and grated Parmesan in a silky lemon-butter pan sauce.",
+    "sourceName": "NYT Cooking — Melissa Clark (Low-FODMAP Adapted)",
+    "sourceUrl": "https://cooking.nytimes.com/recipes/9101-classic-shrimp-scampi",
+    "repurposeBadge": "Swap Vault · 25-Min Pasta",
+    "repurposeNote": "Emulsifying starchy pasta cooking water with cold salted butter and aged Parmesan creates a restaurant-glossy scampi sauce without a drop of heavy cream or fresh garlic.",
+    "nutrition": {
+      "calories": 590,
+      "protein": "39g",
+      "carbs": "64g",
+      "fat": "20g",
+      "saturatedFat": "9g",
+      "fiber": "3g",
+      "sodium": "820mg"
+    },
+    "ingredients": [
+      "1.25 lb jumbo raw shrimp (16/20 count), peeled and deveined, patted dry",
+      "12 oz gluten-free or regular linguine (or spaghetti)",
+      "4 tbsp salted butter, divided",
+      "2 tbsp extra-virgin olive oil",
+      "1/2 cup low-FODMAP chicken broth (or 1/4 cup broth + 1/4 cup dry white wine)",
+      "1 large lemon (1 1/2 tsp finely grated zest + 3 tbsp fresh lemon juice)",
+      "1 tsp garlic powder, divided",
+      "1/2 tsp onion powder",
+      "4 oz (about 4 packed cups) fresh baby spinach",
+      "2/3 cup finely grated Parmesan cheese, plus extra for serving",
+      "1/4 cup chopped fresh flat-leaf parsley (or sliced scallion greens)",
+      "1 tsp kosher salt + 1/4 tsp freshly ground black pepper"
+    ],
+    "steps": [
+      "Bring a large pot of salted water to a boil and cook the linguine until just al dente according to package directions; reserve 3/4 cup of the starchy pasta water before draining.",
+      "While the pasta boils, toss the dry shrimp in a medium bowl with 3/4 tsp kosher salt, black pepper, 1/2 tsp garlic powder, and 1/4 tsp onion powder.",
+      "Heat 2 tbsp olive oil and 1 tbsp salted butter in a large 12-inch skillet over medium-high heat; add the shrimp in a single layer and sear for 1 1/2 to 2 minutes per side just until pink and opaque, then transfer immediately to a warm plate.",
+      "Lower skillet heat to medium, pour in the low-FODMAP chicken broth (or broth and white wine), lemon zest, lemon juice, remaining 1/2 tsp garlic powder, and remaining 1/4 tsp onion powder, and simmer for 2 minutes to reduce slightly.",
+      "Whisk in the remaining 3 tbsp salted butter along with 1/3 cup reserved pasta water until glossy, then add the drained linguine, baby spinach, and grated Parmesan, tossing vigorously for 1 minute until the spinach wilts and the sauce clings to every strand (splash in extra pasta water as needed).",
+      "Return the seared shrimp and any plate juices to the skillet, toss gently with fresh parsley, and serve warm with extra grated Parmesan."
+    ],
+    "swaps": [
+      "Zero fresh garlic cloves, zero shallots, and zero red-pepper flakes — garlic powder and onion powder bloom gently in the broth-lemon reduction without burning or triggering FODMAPs.",
+      "Uses only salted butter and aged grated Parmesan (zero heavy cream)."
+    ],
+    "groceries": [
+      {
+        "aisle": "Meat & Seafood",
+        "name": "Jumbo raw shrimp, peeled & deveined (1.25 lb)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Fresh baby spinach (1 bag — check staples)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Lemons (2) & fresh flat-leaf parsley"
+      },
+      {
+        "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
+        "name": "Salted butter & Parmesan wedge"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Gluten-free or regular linguine/spaghetti (12 oz)"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Low-FODMAP chicken broth"
+      }
+    ],
+    "emerson": "Pasta night option with built-in flexibility: set aside a bowl of plain buttered Parmesan linguine before adding the spinach and shrimp, and pair with quick pan-seared chicken tenders or nuggets if Emerson skips shrimp.",
+    "emersonShort": "Easy Backup OK",
+    "emersonBackup": true
+  },
+  "v_pulled_chicken": {
+    "id": "v_pulled_chicken",
+    "source": "Swap Vault",
+    "imgKey": "v_pulled_chicken",
+    "servings": 4,
+    "prepTime": "15 mins",
+    "cookTime": "4 hrs Low",
+    "pace": "Slow Cooker",
+    "category": "slow",
+    "time": "15m prep · 4h Low",
+    "title": "Slow-Cooker Maple-Dijon Pulled Chicken & Crispy Potato Wedges",
+    "blurb": "Juicy slow-braised pulled chicken coated in a tangy-sweet pure maple and Dijon glaze—100% tomato-free—served alongside oven-crisped russet wedges and green beans.",
+    "sourceName": "Damn Delicious (Low-FODMAP Adapted)",
+    "sourceUrl": "https://damndelicious.net/2015/10/27/slow-cooker-maple-dijon-chicken-and-broccoli/",
+    "repurposeBadge": "Swap Vault · Zero-Tomato BBQ",
+    "repurposeNote": "Delivers all the sticky, smoky-sweet comfort of Carolina gold BBQ pulled chicken using pure maple syrup, Dijon mustard, and smoked paprika with zero tomato or honey.",
+    "nutrition": {
+      "calories": 610,
+      "protein": "46g",
+      "carbs": "58g",
+      "fat": "21g",
+      "saturatedFat": "6g",
+      "fiber": "6g",
+      "sodium": "780mg"
+    },
+    "ingredients": [
+      "2 lb boneless, skinless chicken thighs (or half thighs, half breasts)",
+      "1/3 cup pure maple syrup",
+      "3 tbsp Dijon mustard",
+      "1 1/2 tbsp apple cider vinegar",
+      "2 tbsp salted butter, cut into pats",
+      "1 1/4 tsp mild smoked paprika",
+      "1 tsp garlic powder",
+      "3/4 tsp onion powder",
+      "1 1/2 tsp kosher salt + 1/2 tsp black pepper, divided",
+      "2 tsp cornstarch mixed with 1 tbsp cold water",
+      "1.75 lb russet potatoes, scrubbed and cut into 3/4-inch wedges",
+      "12 oz fresh green beans, trimmed",
+      "2 tbsp extra-virgin olive oil"
+    ],
+    "steps": [
+      "In the slow cooker insert, whisk together the pure maple syrup, Dijon mustard, apple cider vinegar, mild smoked paprika, garlic powder, onion powder, 1 tsp kosher salt, and 1/4 tsp black pepper.",
+      "Nestle the chicken thighs into the sauce, turn to coat, dot with the 2 tbsp salted butter, cover, and cook on LOW for 4 to 4 1/2 hours (or HIGH for 2 1/2 hours) until fork-tender.",
+      "About 35 minutes before serving, preheat the oven to 425°F; toss the russet potato wedges on a large sheet pan with 1 1/2 tbsp olive oil, 1/2 tsp kosher salt, and remaining black pepper, arrange cut-side down, and roast for 18 minutes.",
+      "Flip the potato wedges, toss the trimmed green beans with the remaining 1/2 tbsp olive oil and a pinch of salt on the open side of the sheet pan, and roast 12 to 15 minutes more until the wedges are crisp and golden.",
+      "Transfer the tender chicken to a board and shred into bite-sized pieces with two forks; whisk the cornstarch slurry into the hot slow-cooker liquid (or simmer 2 minutes in a small saucepan) until thickened into a glossy gold glaze.",
+      "Fold the shredded chicken back into the warm maple-Dijon glaze and serve plated separately alongside the crispy potato wedges and roasted green beans (or pile onto warm rolls or corn tortillas)."
+    ],
+    "swaps": [
+      "Zero ketchup, zero tomato paste, zero honey, and zero fresh alliums — pure maple syrup + Dijon + apple cider vinegar + mild smoked paprika make an addictive Carolina-gold style pulled chicken.",
+      "Boneless thighs stay ultra-juicy over 4 hours on LOW without drying out."
+    ],
+    "groceries": [
+      {
+        "aisle": "Meat & Seafood",
+        "name": "Boneless, skinless chicken thighs (2 lb)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Russet potatoes (1.75 lb)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Fresh green beans (12 oz)"
+      },
+      {
+        "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
+        "name": "Salted butter"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Pure maple syrup, Dijon mustard & apple cider vinegar"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Mild smoked paprika & cornstarch"
+      }
+    ],
+    "emerson": "Comfort-food plate with 100% separate components: mild sweet-savory pulled chicken, crispy oven potato wedges, and green beans (optional burger bun or warm corn tortillas on the side).",
+    "emersonShort": "Emerson Friendly",
+    "emersonBackup": false
+  },
+  "v_pork_chops": {
+    "id": "v_pork_chops",
+    "source": "Swap Vault",
+    "imgKey": "v_pork_chops",
+    "servings": 4,
+    "prepTime": "15 mins",
+    "cookTime": "22 mins",
+    "pace": "≤45m",
+    "category": "quick",
+    "time": "15m prep · 22m cook",
+    "title": "Cast-Iron Rosemary-Butter Pork Chops, Mashed Potatoes & Carrots",
+    "blurb": "Thick-cut center-cut pork chops seared golden in cast iron and basted with fragrant rosemary-thyme butter, paired with creamy milk-free Yukon Gold mashed potatoes and tender glazed carrots.",
+    "sourceName": "RecipeTin Eats (Low-FODMAP Adapted)",
+    "sourceUrl": "https://www.recipetineats.com/just-a-great-pork-rub/",
+    "repurposeBadge": "Swap Vault · Classic Roast Plate",
+    "repurposeNote": "Pulling thick pork chops from the skillet at 142°F–145°F and resting 5 minutes under foaming rosemary butter keeps them steakhouse-juicy.",
+    "nutrition": {
+      "calories": 655,
+      "protein": "45g",
+      "carbs": "42g",
+      "fat": "33g",
+      "saturatedFat": "15g",
+      "fiber": "6g",
+      "sodium": "760mg"
+    },
+    "ingredients": [
+      "4 thick center-cut boneless or bone-in pork chops (about 1-inch thick, ~2 lb total)",
+      "2 lb Yukon Gold potatoes, peeled and cut into 1 1/2-inch chunks",
+      "1 lb carrots, peeled and sliced 1/2-inch thick on the bias",
+      "6 tbsp salted butter, divided (3 tbsp for potatoes, 2 tbsp for chops, 1 tbsp for carrots)",
+      "1/2 cup warm low-FODMAP chicken broth (plus 1/3 cup water for carrots)",
+      "1/3 cup finely grated Parmesan cheese (optional, for mashed potatoes)",
+      "1 1/2 tbsp neutral high-heat oil or olive oil",
+      "2 sprigs fresh rosemary (or 1 tsp dried crushed rosemary) + 3 sprigs fresh thyme (or 3/4 tsp dried thyme)",
+      "1 tsp pure maple syrup (for carrots)",
+      "3/4 tsp garlic powder + 1/2 tsp onion powder",
+      "2 tsp kosher salt, divided + 1/2 tsp freshly ground black pepper"
+    ],
+    "steps": [
+      "Place the Yukon Gold potato chunks in a medium pot, cover with cold water by 1 inch, add 1 tsp kosher salt, bring to a boil, and simmer for 14 to 16 minutes until fork-tender.",
+      "Meanwhile, combine the sliced carrots, 1/3 cup water, 1 tbsp salted butter, 1 tsp pure maple syrup, and 1/4 tsp kosher salt in a covered skillet or saucepan over medium heat; simmer 8 minutes covered, then uncover and cook 3 minutes until tender and glossy.",
+      "Pat the pork chops very dry with paper towels, score the outer fat strip in 2 places so they stay flat, and season all over with garlic powder, onion powder, remaining 3/4 tsp kosher salt, and black pepper.",
+      "Heat 1 1/2 tbsp oil in a large 12-inch cast-iron skillet over medium-high heat until shimmering; use tongs to sear the fat caps upright for 1 1/2 minutes, then lay the chops flat and sear 3 1/2 to 4 minutes per side until deeply golden.",
+      "Reduce skillet heat to medium-low, drop in 2 tbsp salted butter along with the rosemary and thyme, tilt the pan, and spoon the foaming herb butter continuously over the chops for 1 to 1 1/2 minutes until an instant-read thermometer reads 145°F; transfer to a warm plate to rest 5 minutes.",
+      "Drain the tender potatoes, mash until smooth with 3 tbsp salted butter, warm low-FODMAP chicken broth, and grated Parmesan (zero milk or cream needed!), and plate separately beside the rested pork chops (spooning pan butter on top) and glazed carrots."
+    ],
+    "swaps": [
+      "Milk-free & cream-free mashed potatoes: buttery Yukon Golds whipped with salted butter, warm low-FODMAP chicken broth, and optional aged Parmesan taste rich and velvety with zero lactose.",
+      "Zero shallots or garlic cloves in the cast-iron baste — fresh rosemary, thyme, and garlic/onion powder rub infuse the foaming butter cleanly."
+    ],
+    "groceries": [
+      {
+        "aisle": "Meat & Seafood",
+        "name": "4 Thick center-cut pork chops (~2 lb total)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Yukon Gold potatoes (2 lb)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Carrots (1 lb — check house staples)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Fresh rosemary & thyme sprigs (or use dried)"
+      },
+      {
+        "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
+        "name": "Salted butter (1 stick) & Parmesan"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Low-FODMAP chicken broth"
+      }
+    ],
+    "emerson": "Classic meat-and-potatoes winner! Juicy pan-seared pork chop, creamy butter-broth mashed potatoes, and sweet carrots served 100% separate on the plate.",
+    "emersonShort": "Emerson Favorite",
+    "emersonBackup": false
+  },
+  "v_turkey_tacos": {
+    "id": "v_turkey_tacos",
+    "source": "Swap Vault",
+    "imgKey": "v_turkey_tacos",
+    "servings": 4,
+    "prepTime": "10 mins",
+    "cookTime": "10 mins",
+    "pace": "Quick ≤25m",
+    "category": "quick",
+    "time": "10m prep · 10m cook",
+    "title": "20-Minute Crispy Ground Turkey & Aged-Cheddar Tacos",
+    "blurb": "Savory skillet-browned ground turkey simmered in a homemade mild onion-free taco seasoning, tucked into crisp-warmed corn tortillas with aged sharp cheddar, romaine, and lime.",
+    "sourceName": "Once Upon a Chef (Low-FODMAP Adapted)",
+    "sourceUrl": "https://www.onceuponachef.com/recipes/chicken-tacos.html",
+    "repurposeBadge": "Swap Vault · 1.5 Tbsp Tomato Paste",
+    "repurposeNote": "Store-bought taco packets are packed with dehydrated onion, garlic, and cayenne — this 30-second pantry blend gives classic taco-night flavor with zero heat and just 1.5 tbsp tomato paste.",
+    "nutrition": {
+      "calories": 565,
+      "protein": "43g",
+      "carbs": "41g",
+      "fat": "26g",
+      "saturatedFat": "10g",
+      "fiber": "6g",
+      "sodium": "740mg"
+    },
+    "ingredients": [
+      "1.5 lb 93/7 lean ground turkey",
+      "1 1/2 tbsp extra-virgin olive oil (plus light brush for tortillas)",
+      "2 tsp ground cumin",
+      "2 tsp sweet paprika (plus 1/2 tsp mild smoked paprika, optional)",
+      "1 tsp dried oregano",
+      "1 tsp garlic powder",
+      "3/4 tsp onion powder",
+      "1 1/4 tsp kosher salt + 1/4 tsp freshly ground black pepper",
+      "1.5 tbsp tomato paste",
+      "1/2 cup low-FODMAP chicken broth",
+      "12 corn tortillas (6-inch)",
+      "1 1/2 cups (6 oz) shredded aged sharp cheddar cheese",
+      "2 cups finely shredded crisp romaine lettuce + 1 lime, cut into wedges (plus optional sliced scallion greens)"
+    ],
+    "steps": [
+      "Preheat the oven to 400°F (or heat a second dry cast-iron skillet over medium-high) so you can crisp-warm the corn tortillas while the turkey cooks.",
+      "In a small bowl, mix the homemade mild taco seasoning: ground cumin, sweet paprika, dried oregano, garlic powder, onion powder, kosher salt, and black pepper.",
+      "Heat 1 1/2 tbsp olive oil in a large 12-inch skillet over medium-high heat; add the ground turkey and cook for 5 to 6 minutes, breaking it into fine crumbles with a wooden spoon, until cooked through and lightly browned.",
+      "Sprinkle the taco spice blend and add the 1.5 tbsp tomato paste directly over the turkey; stir constantly for 45 seconds so the spices bloom and the tomato paste caramelizes slightly.",
+      "Pour in the 1/2 cup low-FODMAP chicken broth, scraping up any browned bits from the pan, and simmer 2 minutes until the liquid reduces into a rich, juicy coating that clings to the meat.",
+      "Arrange the corn tortillas on a baking sheet, lightly brush or mist with olive oil, and warm at 400°F for 4 to 5 minutes until pliable with lightly crisp edges (or fold around cheese to bake crisp); serve build-your-own style with the seasoned turkey, aged sharp cheddar, shredded romaine, and lime wedges."
+    ],
+    "swaps": [
+      "Strictly zero cayenne, zero chili flakes, zero onions, and max 1.5 tbsp tomato paste across all 4 servings for rich umami without tomato sauce acidity.",
+      "Skip sour cream and Mexican cheese blends with unaged cheeses — use 100% aged sharp cheddar."
+    ],
+    "groceries": [
+      {
+        "aisle": "Meat & Seafood",
+        "name": "93/7 Ground turkey (1.5 lb)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Romaine lettuce (1 head — check staples)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Limes (2) & optional scallion greens"
+      },
+      {
+        "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
+        "name": "Aged sharp cheddar (8 oz block)"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Corn tortillas (12-count pack)"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Tomato paste — small tube (1.5 tbsp) & low-FODMAP chicken broth"
+      }
+    ],
+    "emerson": "Taco night automatic win! Emerson builds his own crispy corn tacos from separate bowls of mild seasoned turkey, shredded aged cheddar, and crisp romaine.",
+    "emersonShort": "Emerson Favorite",
+    "emersonBackup": false
+  },
+  "v_chicken_rice_soup": {
+    "id": "v_chicken_rice_soup",
+    "source": "Swap Vault",
+    "imgKey": "v_chicken_rice_soup",
+    "servings": 4,
+    "prepTime": "15 mins",
+    "cookTime": "4.5 hrs Low",
+    "pace": "Slow Cooker · Soup",
+    "category": "slow",
+    "time": "15m prep · 4.5h Low",
+    "title": "Slow-Cooker Lemony Chicken, Carrot & Jasmine Rice Soup",
+    "blurb": "Golden, deeply savory Parmesan-rind chicken broth loaded with tender shredded chicken, sweet carrots, and plush jasmine rice, brightened at the end with salted butter and fresh lemon.",
+    "sourceName": "RecipeTin Eats (Low-FODMAP Adapted)",
+    "sourceUrl": "https://www.recipetineats.com/chicken-and-rice-soup/",
+    "repurposeBadge": "Swap Vault · Cozy Mild Soup",
+    "repurposeNote": "Stirring uncooked jasmine rice in for just the final 35–45 minutes keeps every grain plump and silky instead of mushy, while a Parmesan rind infuses deep umami without onions or celery.",
+    "nutrition": {
+      "calories": 485,
+      "protein": "44g",
+      "carbs": "39g",
+      "fat": "16g",
+      "saturatedFat": "7g",
+      "fiber": "3g",
+      "sodium": "850mg"
+    },
+    "ingredients": [
+      "1.5 lb boneless, skinless chicken breasts or thighs",
+      "7 cups low-FODMAP chicken broth",
+      "4 medium carrots (about 12 oz), peeled and diced into 1/2-inch coins",
+      "1 piece Parmesan cheese rind (2 to 3 inches, optional) + 1/2 cup finely grated Parmesan for serving",
+      "3/4 tsp dried thyme",
+      "1 dried bay leaf",
+      "1 tsp garlic powder",
+      "3/4 tsp onion powder",
+      "1 1/4 tsp kosher salt + 1/4 tsp freshly ground black pepper",
+      "3/4 cup uncooked jasmine rice, rinsed",
+      "2 tbsp salted butter",
+      "2 1/2 tbsp fresh lemon juice (from 1 juicy lemon, plus extra wedges)",
+      "1/2 cup thinly sliced scallion green tops only (plus chopped fresh parsley, optional)"
+    ],
+    "steps": [
+      "Combine the chicken, 7 cups low-FODMAP chicken broth, diced carrots, Parmesan rind (if using), dried thyme, bay leaf, garlic powder, onion powder, kosher salt, and black pepper in a 5- to 6-quart slow cooker.",
+      "Cover and cook on LOW for 3 1/2 to 4 hours (or HIGH for 2 hours) until the chicken is very tender and the carrots are sweet.",
+      "Turn the slow cooker to HIGH, remove the chicken to a cutting board, stir the rinsed jasmine rice directly into the hot broth, and re-cover immediately so the heat stays trapped.",
+      "Shred the warm chicken into bite-sized pieces with two forks, return it to the slow cooker, and cook covered on HIGH for 35 to 45 minutes until the jasmine rice is tender and plush.",
+      "Lift out and discard the bay leaf and softened Parmesan rind, then turn off the heat and stir in the 2 tbsp salted butter and 2 1/2 tbsp fresh lemon juice until melted and velvety.",
+      "Taste for salt, ladle into warm bowls, and top with finely grated Parmesan and sliced scallion greens (keeping garnishes on the side for build-your-own bowls)."
+    ],
+    "swaps": [
+      "Zero onions, zero celery, zero fresh garlic cloves, and zero heavy cream — a Parmesan rind + salted butter finish gives the broth rich golden body.",
+      "Fresh lemon juice goes in at the very end off-heat so the soup tastes bright and cozy, never sour."
+    ],
+    "groceries": [
+      {
+        "aisle": "Meat & Seafood",
+        "name": "Boneless, skinless chicken breasts or thighs (1.5 lb)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Carrots (1 lb — check house staples)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Lemon (1) & scallions (green tops only)"
+      },
+      {
+        "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
+        "name": "Parmesan wedge (with rind) & salted butter"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Low-FODMAP chicken broth (2 cartons, 7 cups)"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Jasmine rice (3/4 cup dry)"
+      }
+    ],
+    "emerson": "Emerson loves cozy non-spicy soups! Mild golden chicken-and-rice broth with tender shredded chicken and carrots — serve scallion greens on the side and add extra grated Parmesan on top.",
+    "emersonShort": "Emerson Favorite",
+    "emersonBackup": false
+  },
+  "v_smash_burgers": {
+    "id": "v_smash_burgers",
+    "source": "Swap Vault",
+    "imgKey": "v_smash_burgers",
+    "servings": 4,
+    "prepTime": "15 mins",
+    "cookTime": "28 mins",
+    "pace": "≤45m",
+    "category": "quick",
+    "time": "15m prep · 28m total",
+    "title": "Cast-Iron Cheddar Smash Burgers & Crispy Oven Fries",
+    "blurb": "Crispy lacy-edged cast-iron beef smash burgers topped with melted aged sharp cheddar on toasted buns, served with golden oven-baked russet fries and a crisp green salad.",
+    "sourceName": "Serious Eats — J. Kenji López-Alt (Low-FODMAP Adapted)",
+    "sourceUrl": "https://www.seriouseats.com/ultra-smashed-cheeseburger-recipe-food-lab",
+    "repurposeBadge": "Swap Vault · Diner Burger Night",
+    "repurposeNote": "Roast the russet fries at 450°F first; the smash burgers take just 2 1/2 minutes per batch in a dry blazing-hot cast-iron skillet right before dinner hits the table.",
+    "nutrition": {
+      "calories": 740,
+      "protein": "44g",
+      "carbs": "54g",
+      "fat": "38g",
+      "saturatedFat": "15g",
+      "fiber": "5g",
+      "sodium": "860mg"
+    },
+    "ingredients": [
+      "1.5 lb 85/15 ground beef, kept cold and loosely divided into 8 equal (3-oz) balls",
+      "1.5 lb russet potatoes (about 3 medium-large), scrubbed and cut into 3/8-inch matchstick fries",
+      "2 tbsp extra-virgin olive oil (for fries and salad)",
+      "4 oz thinly sliced or freshly shredded aged sharp cheddar cheese",
+      "4 gluten-free or regular potato burger buns (or crisp iceberg/romaine lettuce wraps)",
+      "2 tbsp salted butter, softened (for toasting buns)",
+      "1 3/4 tsp kosher salt, divided",
+      "1/2 tsp freshly ground black pepper",
+      "1/2 tsp garlic powder + 1/4 tsp onion powder (mixed with salt for burgers & fries)",
+      "4 cups crisp romaine or green leaf lettuce, torn (for burger toppings & simple side salad)",
+      "1 tsp Dijon or yellow mustard + 1 tbsp lemon juice (whisked with 1 tbsp olive oil for quick salad dressing, plus garlic-free dill pickle chips for burgers)"
+    ],
+    "steps": [
+      "Preheat the oven to 450°F; soak or rinse the cut russet fries in cold water to remove surface starch, pat thoroughly dry with a clean dish towel, toss on a large sheet pan with 1 tbsp olive oil, 3/4 tsp kosher salt, and a pinch of garlic powder, and spread in an uncrowded single layer.",
+      "Bake the fries at 450°F for 26 to 30 minutes, flipping halfway through with a spatula, until deeply golden and crisp at the edges.",
+      "While the fries finish baking, heat a large 12-inch cast-iron skillet over medium-high heat, butter the cut sides of the burger buns with the softened salted butter, toast cut-side down for 60 seconds until golden, and set buns aside on plates.",
+      "Crank the dry cast-iron skillet to high heat until lightly smoking (open a window or run the hood fan), and mix the remaining 1 tsp kosher salt, black pepper, remaining garlic powder, and onion powder in a small pinch bowl.",
+      "Working with 2 to 4 loose beef balls at a time, place in the hot dry skillet, cover each with a small square of parchment paper, smash ultra-flat with a stiff metal spatula (pressing another tool on top for leverage), peel off parchment, season generously with the salt mix, and sear undisturbed for 90 seconds until lacy brown crusts form.",
+      "Scrape thoroughly underneath each patty with a sharp metal spatula to keep all the crispy crust intact, flip, top immediately with aged sharp cheddar for 30 to 45 seconds until melted, stack double-patty style onto the toasted buns (or lettuce wraps) with crisp lettuce, garlic-free pickles, and mustard, and serve hot with the crispy oven fries and lemon-dressed green salad."
+    ],
+    "swaps": [
+      "Zero tomato & zero American cheese: uses real aged sharp cheddar (lactose-free hard cheese) and skips raw onion, ketchup, and tomato slices completely — mustard, garlic-free dill pickles, and crisp lettuce keep them classic and Low-FODMAP.",
+      "Gluten-free buns or crisp lettuce wraps work effortlessly side-by-side with regular buns."
+    ],
+    "groceries": [
+      {
+        "aisle": "Meat & Seafood",
+        "name": "85/15 Ground beef (1.5 lb)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Russet potatoes (1.5 lb, for oven fries)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Romaine or green leaf lettuce (1 head) & lemon (1)"
+      },
+      {
+        "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
+        "name": "Aged sharp cheddar (4–6 oz) & salted butter"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Burger buns, GF or regular (4-pack)"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Garlic-free dill pickle chips & yellow/Dijon mustard"
+      }
+    ],
+    "emerson": "Ultimate burger-and-fries hit! Double cheddar smash burger on a toasted buttered bun alongside crispy homemade oven fries — zero onions, zero tomato, zero backup needed.",
+    "emersonShort": "Emerson Favorite",
+    "emersonBackup": false
+  },
+  "v_eatout": {
+    "id": "v_eatout",
+    "isNoCook": true,
+    "source": "Night Off",
+    "imgKey": "v_eatout",
+    "servings": 4,
+    "prepTime": "0 mins",
+    "cookTime": "0 mins",
+    "pace": "No Cooking · 0m Prep",
+    "category": "quick",
+    "time": "0 prep · 0 groceries",
+    "title": "No Cooked Meal Tonight",
+    "blurb": "Eating out, leftovers, or fend-for-yourself night — zero prep, zero groceries, and any linked meals automatically adjust.",
+    "sourceName": "Night Off",
+    "sourceUrl": "",
+    "repurposeBadge": "0 Groceries · Linked Meals Auto-Adjust",
+    "repurposeNote": "Setting any night to No Cooked Meal Tonight removes its groceries, scales down any earlier double-batch roast that was feeding tonight, or adds standalone ingredients if a later dinner relied on tonight.",
+    "ingredients": [
+      "Zero groceries needed tonight!"
+    ],
+    "steps": [
+      "No cooking tonight — enjoy a night off! Tap ⇄ Swap anytime to put a dinner back on this night."
+    ],
+    "swaps": [],
+    "groceries": [],
+    "emerson": "Night off — eating out, leftovers, or easy favorites!",
+    "emersonShort": "No Cooking",
+    "emersonBackup": false
   }
 };
 
@@ -1056,7 +2941,7 @@ function renderMeals() {
           </div>
         ` : ''}
         <div class="meal-footer">
-          <span class="emerson-tag ${m.emersonBackup ? 'backup' : ''}">${isNoCook ? '0 groceries tonight' : `Emerson: ${m.emersonShort}`}</span>
+          <span class="emerson-tag ${m.emersonBackup ? 'backup' : ''}">${isNoCook ? '0 groceries tonight' : `${m.nutrition ? m.nutrition.calories + ' cal · ' : ''}Emerson: ${m.emersonShort}`}</span>
           <span class="open-link">${isNoCook ? 'Put a Meal Back →' : (hasRev ? 'Rated · Edit →' : 'Rate & Recipe →')}</span>
         </div>
       </div>
@@ -1225,13 +3110,23 @@ function closeSwapModal() {
 
 /* ---------- Recipe Drawer with Ratings, Notes & Swap Button ---------- */
 
+const completedCookSteps = {}; // mealId -> Set(stepIdx)
+
+function toggleCookStep(mealId, stepIdx) {
+  if (!completedCookSteps[mealId]) completedCookSteps[mealId] = new Set();
+  if (completedCookSteps[mealId].has(stepIdx)) completedCookSteps[mealId].delete(stepIdx);
+  else completedCookSteps[mealId].add(stepIdx);
+  const el = document.getElementById(`cook-step-${mealId}-${stepIdx}`);
+  if (el) el.classList.toggle('done', completedCookSteps[mealId].has(stepIdx));
+}
+
 function openRecipe(mealId, dayIdx = null) {
   const m = getRecipe(mealId);
   if (!m) return;
 
   const rev = getReview(m.id);
-  const nytUrl = `https://cooking.nytimes.com/search?q=${encodeURIComponent(m.nytSearch)}`;
   const drawer = document.getElementById('recipe-drawer-content');
+  const doneSteps = completedCookSteps[m.id] || new Set();
 
   const starsHtml = [1, 2, 3, 4, 5].map((n) => `
     <button type="button" class="star-btn ${rev.stars >= n ? 'active' : ''}"
@@ -1251,25 +3146,127 @@ function openRecipe(mealId, dayIdx = null) {
   `).join('');
 
   const dayLabel = dayIdx !== null ? DAYS_OF_WEEK[dayIdx] : m.source;
+  const servingsCount = m.servings || 4;
+  const prepLabel = m.prepTime || (m.time ? m.time.split('·')[0].trim() : '≤45 mins');
+  const cookLabel = m.cookTime || (m.time && m.time.includes('·') ? m.time.split('·')[1].trim() : 'See steps');
+
+  const stepsArr = Array.isArray(m.steps) && m.steps.length
+    ? m.steps
+    : ['Prepare ingredients using US Imperial amounts listed above and cook until tender and golden.'];
+
+  const nut = m.nutrition || null;
+  const nutritionHtml = nut ? `
+    <div class="drawer-block">
+      <h4>Standard Nutritional Information · Per Serving (1 of ${servingsCount})</h4>
+      <div class="nutrition-grid">
+        <div class="nutri-box"><span class="nutri-val">${escapeHtml(String(nut.calories))}</span><span class="nutri-lbl">Calories</span></div>
+        <div class="nutri-box"><span class="nutri-val">${escapeHtml(nut.protein || '—')}</span><span class="nutri-lbl">Protein</span></div>
+        <div class="nutri-box"><span class="nutri-val">${escapeHtml(nut.carbs || '—')}</span><span class="nutri-lbl">Carbs</span></div>
+        <div class="nutri-box"><span class="nutri-val">${escapeHtml(nut.fat || '—')}</span><span class="nutri-lbl">Total Fat</span></div>
+        <div class="nutri-box"><span class="nutri-val">${escapeHtml(nut.saturatedFat || '—')}</span><span class="nutri-lbl">Sat. Fat</span></div>
+        <div class="nutri-box"><span class="nutri-val">${escapeHtml(nut.fiber || '—')}</span><span class="nutri-lbl">Fiber</span></div>
+        <div class="nutri-box"><span class="nutri-val">${escapeHtml(nut.sodium || '—')}</span><span class="nutri-lbl">Sodium</span></div>
+      </div>
+    </div>
+  ` : '';
+
+  const hasVerifiedUrl = m.sourceUrl && /^https?:\/\//.test(m.sourceUrl) && !m.sourceUrl.includes('/search?');
+  const sourceLabel = m.sourceName || m.nytTitle || 'The Family Table Cookbook';
+  const sourceFooterHtml = hasVerifiedUrl ? `
+    <div class="source-attribution">
+      <span>Complete Low-FODMAP recipe is above · Primary source: <strong>${escapeHtml(sourceLabel)}</strong></span>
+      <a href="${escapeHtml(m.sourceUrl)}" target="_blank" rel="noopener noreferrer">Original Recipe ↗</a>
+    </div>
+  ` : `
+    <div class="source-attribution">
+      <span>Source: <strong>${escapeHtml(sourceLabel)}</strong> · All measurements in US Imperial (${servingsCount} servings)</span>
+    </div>
+  `;
 
   drawer.innerHTML = `
     <div class="drawer-media">
-      <img src="${IMAGE_SOURCES[m.imgKey] || IMAGE_SOURCES.w2_sun}" alt="${m.title}" />
+      <img src="${IMAGE_SOURCES[m.imgKey] || IMAGE_SOURCES.w2_sun}" alt="${escapeHtml(m.title)}" />
       <button type="button" class="drawer-close" onclick="closeRecipe()" aria-label="Close recipe">×</button>
     </div>
     <div class="drawer-body">
       <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap;">
         <div style="flex:1; min-width:220px;">
-          <div class="kicker">${dayLabel} · ${m.pace} · ${m.time}</div>
-          <h2 class="drawer-title">${m.title}</h2>
+          <div class="kicker">${escapeHtml(dayLabel)} · ${escapeHtml(m.pace)}</div>
+          <h2 class="drawer-title">${escapeHtml(m.title)}</h2>
+          <p style="margin:6px 0 0; font-size:0.88rem; color:var(--ink-secondary);">${escapeHtml(m.blurb || '')}</p>
         </div>
         ${dayIdx !== null ? `
           <button type="button" class="btn-secondary" style="padding:8px 14px; font-size:0.8rem;"
             onclick="closeRecipe(); openSwapModal(${dayIdx});">
-            ⇄ Swap ${SHORT_DAYS[dayIdx]} Dinner
+            ⇄ Swap ${SHORT_DAYS[dayIdx]}
           </button>
         ` : ''}
       </div>
+
+      <!-- 4-Serving Specs Bar -->
+      <div class="recipe-specs-bar">
+        <div class="spec-cell">
+          <span class="spec-label">Servings</span>
+          <span class="spec-val">${servingsCount} Servings</span>
+        </div>
+        <div class="spec-cell">
+          <span class="spec-label">Active Prep</span>
+          <span class="spec-val">${escapeHtml(prepLabel)}</span>
+        </div>
+        <div class="spec-cell">
+          <span class="spec-label">Cook Time</span>
+          <span class="spec-val">${escapeHtml(cookLabel)}</span>
+        </div>
+      </div>
+
+      <!-- Complete Measured Ingredients (US Imperial) -->
+      <div class="drawer-block">
+        <h4>Ingredients · ${servingsCount} Servings (US Imperial · Low-FODMAP Ready)</h4>
+        <ul class="ingredients-checklist">
+          ${(m.ingredients || []).map((ing) => `
+            <li class="ing-item">
+              <span class="ing-bullet">•</span>
+              <span>${escapeHtml(ing)}</span>
+            </li>
+          `).join('')}
+        </ul>
+      </div>
+
+      <!-- Step-by-Step In-App Cooking Instructions -->
+      <div class="drawer-block">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px; flex-wrap:wrap;">
+          <h4 style="margin:0;">Step-by-Step Instructions</h4>
+          <span style="font-size:0.74rem; color:var(--ink-muted);">Tap any step to check off as you cook</span>
+        </div>
+        <div class="steps-list">
+          ${stepsArr.map((st, idx) => `
+            <div id="cook-step-${m.id}-${idx}" class="step-card ${doneSteps.has(idx) ? 'done' : ''}"
+              onclick="toggleCookStep('${m.id}', ${idx})">
+              <span class="step-num-circle">${idx + 1}</span>
+              <div class="step-text">${escapeHtml(st)}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <!-- Emerson & Cook-Once-Eat-Twice Notes -->
+      <div class="drawer-two-col">
+        <div class="drawer-block"><h4>Emerson’s Plate</h4><p>${escapeHtml(m.emerson)}</p></div>
+        <div class="drawer-block"><h4>Prep &amp; Repurpose</h4><p>${escapeHtml(m.repurposeNote)}</p></div>
+      </div>
+
+      <!-- Standard Nutritional Information -->
+      ${nutritionHtml}
+
+      <!-- Low-FODMAP Adaptation Summary -->
+      ${(m.swaps && m.swaps.length) ? `
+        <details class="drawer-block">
+          <summary style="cursor:pointer; font-size:0.8rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--sage);">
+            ✓ Low-FODMAP &amp; Family Adaptations Built Into This Recipe
+          </summary>
+          <ul style="margin-top:10px;">${m.swaps.map((s) => `<li>${escapeHtml(s)}</li>`).join('')}</ul>
+        </details>
+      ` : ''}
 
       <!-- Rating & Family Notes Panel -->
       <div class="rating-panel">
@@ -1283,35 +3280,15 @@ function openRecipe(mealId, dayIdx = null) {
         <div class="verdict-row">${verdictsHtml}</div>
         <div class="verdict-row">${emersonHtml}</div>
         <textarea class="notes-textarea"
-          placeholder="Notes for next time (e.g. 'Double the glaze', 'Emerson loved the pork + rice', 'Too much prep for a Tuesday')…"
+          placeholder="Notes for next time (e.g. 'Double the glaze', 'Emerson loved the pork + rice', 'Cook 3 min less')…"
           oninput="setMealNotes('${m.id}', this.value)">${escapeHtml(rev.notes || '')}</textarea>
       </div>
 
-      <a class="nyt-link-card" href="${nytUrl}" target="_blank" rel="noopener noreferrer">
-        <div>
-          <div class="nyt-label">Open Recipe in NYT Cooking</div>
-          <div class="nyt-name">${m.nytTitle}</div>
-        </div>
-        <span style="font-size:1.1rem; color: var(--terracotta);">↗</span>
-      </a>
-
-      <div class="drawer-block">
-        <h4>Low FODMAP &amp; Dietary Swaps</h4>
-        <ul>${m.swaps.map((s) => `<li>${s}</li>`).join('')}</ul>
-      </div>
-
-      <div class="drawer-block">
-        <h4>Key Ingredients</h4>
-        <ul>${m.ingredients.map((i) => `<li>${i}</li>`).join('')}</ul>
-      </div>
-
-      <div class="drawer-two-col">
-        <div class="drawer-block"><h4>Prep &amp; Repurpose</h4><p>${m.repurposeNote}</p></div>
-        <div class="drawer-block"><h4>Emerson’s Plate</h4><p>${m.emerson}</p></div>
-      </div>
+      <!-- Primary Source Attribution (Secondary, Non-Blocking) -->
+      ${sourceFooterHtml}
 
       <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <button type="button" class="btn-primary" onclick="closeRecipe()">Save &amp; Back</button>
+        <button type="button" class="btn-primary" onclick="closeRecipe()">Done</button>
         <button type="button" class="btn-secondary" onclick="closeRecipe(); setView('groceries');">View Groceries</button>
       </div>
     </div>
@@ -1411,7 +3388,7 @@ function computeDynamicAisles() {
         itemName = '1 Pork tenderloin (~1.25 lb — scaled for Sunday only)';
       } else if (m.id === 'w2_mon' && itemName.toLowerCase().includes('jasmine') && !slots.includes('w2_tue')) {
         itemName = 'Jasmine or long-grain white rice (1 cup dry — single batch)';
-      } else if (m.id === 'w2_wed' && itemName.includes('Ground beef for chili (2 lb)') && !slots.includes('w2_fri')) {
+      } else if (m.id === 'w2_wed' && itemName.toLowerCase().includes('ground beef') && !slots.includes('w2_fri')) {
         itemName = 'Ground beef for chili (1.25 lb — scaled for Wed only)';
       }
       addRow(g.aisle, itemName, dShort);

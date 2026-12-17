@@ -1677,3 +1677,191 @@ button {
   font-size: 0.88rem;
   color: var(--ink);
 }
+
+
+/* ==========================================================================
+   v5: Complete In-App Cookbook — Servings Strip, Step Checklist & Nutrition
+   ========================================================================== */
+
+.recipe-specs-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  text-align: center;
+}
+
+.spec-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.spec-cell + .spec-cell {
+  border-left: 1px solid var(--border);
+}
+
+.spec-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.spec-val {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.ingredients-checklist {
+  list-style: none !important;
+  padding-left: 0 !important;
+  margin: 0;
+  display: grid;
+  gap: 8px !important;
+}
+
+.ing-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--ink);
+  line-height: 1.45;
+  padding: 4px 0;
+  border-bottom: 1px dashed var(--border);
+}
+
+.ing-item:last-child {
+  border-bottom: none;
+}
+
+.ing-bullet {
+  color: var(--terracotta);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.step-card {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  user-select: none;
+  transition: opacity 150ms ease, background 150ms ease, border-color 150ms ease;
+}
+
+.step-card:hover {
+  border-color: var(--border-strong);
+}
+
+.step-num-circle {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--terracotta);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+
+.step-text {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.step-card.done {
+  opacity: 0.52;
+  background: var(--surface-warm);
+}
+
+.step-card.done .step-num-circle {
+  background: var(--sage);
+}
+
+.step-card.done .step-text {
+  text-decoration: line-through;
+}
+
+.nutrition-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+}
+
+@media (min-width: 560px) {
+  .nutrition-grid {
+    grid-template-columns: repeat(7, 1fr);
+  }
+}
+
+.nutri-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 6px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nutri-val {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+.nutri-lbl {
+  font-size: 0.67rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+
+.source-attribution {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-warm);
+  border: 1px solid var(--border);
+}
+
+.source-attribution a {
+  color: var(--terracotta);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.source-attribution a:hover {
+  text-decoration: underline;
+}
