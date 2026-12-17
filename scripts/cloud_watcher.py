@@ -25,13 +25,15 @@ Max active prep: 45 minutes.
 STRICT LOW-FODMAP & DIETARY RULES (NEVER VIOLATE):
 - NO onions, NO fresh garlic cloves, NO celery, NO peas, NOTHING spicy (no chili flakes, cayenne, jalapeño, hot sauce), NO honey.
 - Minimal tomato: max 1x/week small amount (1-2 tbsp) of tomato paste; no marinara or canned tomato sauces.
-- Dairy: Hard cheeses ONLY (Parmesan, Pecorino Romano, aged sharp cheddar) and salted butter. NO milk, heavy cream, sour cream, cream cheese, Velveeta, or ricotta.
-  * Culinary rule for Mac & Cheese or creamy pasta: NEVER use milk or cream. Instead, toss shredded aged sharp cheddar + finely grated Parmesan with 1 tbsp cornstarch, then emulsify off-heat with salted butter and reserved hot starchy pasta cooking water (plus a splash of low-FODMAP chicken broth or Dijon) for a velvety, restaurant-glossy cheese sauce that never splits.
+- Dairy: Hard aged cheeses ONLY (Parmesan, Pecorino Romano, aged white or yellow sharp cheddar) and salted butter. STRICTLY NO mozzarella (not even low-moisture mozzarella!), NO milk, heavy cream, sour cream, cream cheese, Velveeta, or ricotta.
+  * Culinary rule for Pizza: NEVER use mozzarella. Layer shredded aged white sharp cheddar + aged yellow sharp cheddar + finely grated Parmesan/Pecorino Romano with salted butter and max 2 tbsp seasoned tomato paste whisked with olive oil, melted butter, garlic powder, and dried oregano.
+  * Culinary rule for Mac & Cheese or creamy pasta: NEVER use milk or cream. Toss shredded aged sharp cheddar + finely grated Parmesan with 1 tbsp cornstarch, then emulsify off-heat with salted butter and reserved hot starchy pasta cooking water (plus a splash of low-FODMAP chicken broth or Dijon) for a velvety cheese sauce.
 - Allowed flavor builders: garlic powder, onion powder, scallion greens (green tops only), dried herbs & spices, Dijon mustard, lemon/lime/orange, soy sauce, ginger, toasted sesame oil, pure maple syrup or brown sugar.
 - House staples always on hand: broccoli, spinach, carrots, lettuce, green beans. Also great: green bell peppers, potatoes, rice, GF/regular pasta, corn tortillas.
-- Approved proteins ONLY: chicken (breasts, thighs, whole), ground turkey, pork, steak, ground beef, shrimp, eggs (NO salmon/fish).
-- Every recipe MUST be planned for **4 servings** (`"servings": 4`) using **100% US Imperial measurements ONLY** (`lb`, `oz`, `cups`, `tbsp`, `tsp`, `pinch`, `inches`, `°F` — NEVER metric grams/ml/Celsius).
-- When `newPostsToApply` contains multiple `[NEW_RECIPE ...]` items, create a distinct `"custom_<slug>"` entry in `newCustomMeals` for EACH request, apply any `day=<0..6>` placement to that request's `week=<w1|w2|...>` in `updatedSlots` (keep `"day=vault"` recipes in `newCustomMeals` without overwriting a day slot), and provide a `"noteStatuses"` entry for every post timestamp.
+- Approved proteins ONLY: chicken (breasts, thighs, whole), ground turkey, pork, pepperoni, steak, ground beef, shrimp, eggs (NO salmon/fish).
+- Every recipe MUST be planned for **4 servings** (`"servings": 4`) using **100% US Imperial measurements ONLY** (`lb`, `oz`, `cups`, `tbsp`, `tsp`, `pinch`, `inches`, `°F` — NEVER include metric grams/ml/Celsius, not even in parentheses like `(220°C)`!).
+- Check each post's `context` (e.g., `"Week 2"` -> apply day changes to `"w2"`, `"Week 1"` -> apply day changes to `"w1"`) and `[NEW_RECIPE week=<wk> day=<0..6|vault> ...]` tags so updates always target the exact requested week and day!
+- NEVER reuse an ID that already exists in `existingCustomMeals` when creating a new recipe—give every new recipe its own unique `"custom_<descriptive_slug>"` ID!
 
 BUILT-IN MEAL IDS (slots array is ALWAYS 7 meal IDs for [Sun, Mon, Tue, Wed, Thu, Fri, Sat]):
 - w1_sun: Crispy Parmesan Roast Chicken & Butter-Broth Mashed Potatoes (oven)
@@ -65,10 +67,10 @@ BUILT-IN MEAL IDS (slots array is ALWAYS 7 meal IDs for [Sun, Mon, Tue, Wed, Thu
 - v_eggroll: 15-Minute "Egg Roll in a Bowl" Crispy Pork Skillet (quick)
 - v_pizzas: Crispy Thin-Crust Corn Tortilla Bar Pizzas (quick/oven)
 
-If creating a brand-new recipe not in the built-in list, it MUST be a complete, self-contained 4-serving US Imperial recipe inside the app under `newCustomMeals` keyed by `"custom_<slug>"`:
+If creating a brand-new recipe not in the built-in list, it MUST be a complete, self-contained 4-serving US Imperial recipe inside the app under `newCustomMeals` keyed by a unique `"custom_<slug>"`:
 {
   "id": "custom_<slug>", "source": "Chef AI", "servings": 4, "prepTime": "15 mins", "cookTime": "20 mins",
-  "imgKey": "<closest key from: sun, mon, tue, wed, thu, fri, sat, w2_sun, w2_mon, w2_tue, w2_wed, w2_thu, w2_fri, w2_sat, v_tenders, v_teriyaki, v_steakbites, v_chowder, v_eggroll, v_pizzas, v_weddingsoup, v_lemon_thighs, v_mongolian_beef, v_shrimp_scampi, v_pulled_chicken, v_pork_chops, v_turkey_tacos, v_chicken_rice_soup, v_smash_burgers, v_mac_cheese, v_eatout>",
+  "imgKey": "<closest key from: sun, mon, tue, wed, thu, fri, sat, w2_sun, w2_mon, w2_tue, w2_wed, w2_thu, w2_fri, w2_sat, v_tenders, v_teriyaki, v_steakbites, v_chowder, v_eggroll, v_pizzas, v_deep_dish_pizza, v_mac_cheese, v_weddingsoup, v_lemon_thighs, v_mongolian_beef, v_shrimp_scampi, v_pulled_chicken, v_pork_chops, v_turkey_tacos, v_chicken_rice_soup, v_smash_burgers, v_eatout>",
   "pace": "Quick <=25m | Oven | Slow Cooker", "category": "quick | oven | slow", "time": "15m prep · 20m cook",
   "title": "...", "blurb": "...",
   "sourceName": "Chef AI Original (Low-FODMAP)", "sourceUrl": "",
@@ -356,24 +358,99 @@ def main():
     result = call_low_tier_llm(prompt_data)
     print("LLM Decision:", json.dumps(result, indent=2))
 
-    # Merge updates safely
-    updated_slots = {**current_state.get("slots", {}), **(result.get("updatedSlots") or {})}
-    # Validate every week has 7 slots
-    for wk_id, sl in list(updated_slots.items()):
-        if not isinstance(sl, list) or len(sl) != 7:
-            del updated_slots[wk_id]
+    import re
+
+    valid_img_keys = {
+        "sun", "mon", "tue", "wed", "thu", "fri", "sat",
+        "w1_sun", "w1_mon", "w1_tue", "w1_wed", "w1_thu", "w1_fri", "w1_sat",
+        "w2_sun", "w2_mon", "w2_tue", "w2_wed", "w2_thu", "w2_fri", "w2_sat",
+        "v_tenders", "v_teriyaki", "v_steakbites", "v_chowder", "v_eggroll",
+        "v_pizzas", "v_deep_dish_pizza", "v_mac_cheese", "v_weddingsoup",
+        "v_lemon_thighs", "v_mongolian_beef", "v_shrimp_scampi", "v_pulled_chicken",
+        "v_pork_chops", "v_turkey_tacos", "v_chicken_rice_soup", "v_smash_burgers",
+        "v_eatout",
+    }
+
+    def clean_text(txt: str) -> str:
+        if not isinstance(txt, str):
+            return ""
+        # Strip parenthetical metric conversions e.g. (220°C), (200 g), (250ml)
+        txt = re.sub(r"\s*\(\s*\d+(?:\.\d+)?\s*(?:°\s*C|C\b|g\b|kg\b|ml\b|mL\b|L\b)\s*\)", "", txt)
+        # Replace any accidental soft mozzarella mention with Low-FODMAP hard aged white sharp cheddar
+        txt = re.sub(r"(?:low-moisture\s+)?mozzarella(?:\s+cheese)?", "aged white sharp cheddar cheese", txt, flags=re.I)
+        return txt.strip()
+
+    def norm_aisle(raw_aisle: str, item_name: str = "") -> str:
+        a = (raw_aisle or "").lower()
+        s = (item_name or "").lower()
+        if any(k in a for k in ("meat", "seafood", "poultry")):
+            return "Meat & Seafood"
+        if any(k in a for k in ("produce", "veg", "fruit")):
+            return "Produce"
+        if any(k in a for k in ("dairy", "cheese", "egg", "butter")):
+            return "Dairy & Eggs (Hard Cheese & Butter)"
+        if any(k in a for k in ("pantry", "pasta", "grain", "bakery", "spice")):
+            return "Pantry, Pasta & Grains"
+        if any(k in s for k in ("chicken", "beef", "steak", "pork", "turkey", "shrimp", "pepperoni", "sausage")):
+            return "Meat & Seafood"
+        if any(k in s for k in ("butter", "parmesan", "pecorino", "cheddar", "cheese", "egg")):
+            return "Dairy & Eggs (Hard Cheese & Butter)"
+        if any(k in s for k in ("potato", "broccoli", "spinach", "carrot", "lettuce", "bean", "pepper", "lemon", "lime", "scallion", "ginger")):
+            return "Produce"
+        return "Pantry, Pasta & Grains"
+
+    existing_meals_map = {**(existing_overrides.get("customMeals") or {}), **(current_state.get("userMeals") or {})}
+    raw_updated_slots = result.get("updatedSlots") or {}
+    sanitized_new_meals = {}
+    id_remap = {}
+
+    for raw_id, meal in (result.get("newCustomMeals") or {}).items():
+        if not isinstance(meal, dict):
+            continue
+        final_id = raw_id if str(raw_id).startswith("custom_") else f"custom_{raw_id}"
+        if final_id in existing_meals_map and existing_meals_map[final_id].get("title") != meal.get("title"):
+            suffix = datetime.datetime.now(datetime.timezone.utc).strftime("%H%M%S")
+            final_id = f"{final_id}_{suffix}"
+            id_remap[raw_id] = final_id
+        meal["id"] = final_id
+        meal["source"] = meal.get("source") or "Chef AI"
+        meal["servings"] = 4
+        title_low = (meal.get("title") or "").lower()
+        if ("thick" in title_low or "deep" in title_low or "chicago" in title_low) and "pizza" in title_low:
+            meal["imgKey"] = "v_deep_dish_pizza"
+        elif "mac" in title_low and "cheese" in title_low:
+            meal["imgKey"] = "v_mac_cheese"
+        elif meal.get("imgKey") not in valid_img_keys:
+            meal["imgKey"] = "w2_sun"
+        meal["title"] = clean_text(meal.get("title") or "Chef AI Custom Low-FODMAP Dinner")
+        meal["blurb"] = clean_text(meal.get("blurb") or "")
+        meal["ingredients"] = [clean_text(x) for x in (meal.get("ingredients") or []) if clean_text(x)]
+        meal["steps"] = [clean_text(x) for x in (meal.get("steps") or []) if clean_text(x)]
+        meal["swaps"] = [clean_text(x) for x in (meal.get("swaps") or []) if clean_text(x)]
+        cleaned_groc = []
+        for g in (meal.get("groceries") or []):
+            if isinstance(g, dict) and g.get("name"):
+                nm = clean_text(g["name"])
+                cleaned_groc.append({"aisle": norm_aisle(g.get("aisle", ""), nm), "name": nm})
+        meal["groceries"] = cleaned_groc
+        sanitized_new_meals[final_id] = meal
+
+    # Merge updates safely (apply any ID remap if a duplicate ID was de-collided)
+    updated_slots = {**current_state.get("slots", {})}
+    for wk_id, sl in raw_updated_slots.items():
+        if isinstance(sl, list) and len(sl) == 7:
+            updated_slots[wk_id] = [id_remap.get(x, x) for x in sl]
 
     custom_meals = {
-        **(existing_overrides.get("customMeals") or {}),
-        **(current_state.get("userMeals") or {}),
-        **(result.get("newCustomMeals") or {}),
+        **existing_meals_map,
+        **sanitized_new_meals,
     }
     custom_weeks = {
         **(existing_overrides.get("customWeeks") or {}),
         **(current_state.get("customWeeks") or {}),
         **(result.get("newCustomWeeks") or {}),
     }
-    banner = result.get("chefBanner") or current_state.get("chefBanner") or existing_overrides.get("chefBanner", "")
+    banner = clean_text(result.get("chefBanner") or current_state.get("chefBanner") or existing_overrides.get("chefBanner", ""))
 
     applied_notes = {**(watcher_state.get("appliedNotes") or {}), **cloud_applied}
     note_statuses = result.get("noteStatuses") or {}
@@ -382,7 +459,9 @@ def main():
         processed.add(ts)
         applied_notes[ts] = note_statuses.get(ts, "✓ Auto-Applied by Cloud Chef AI")
 
-    new_week = result.get("activeWeek") or current_state.get("week", "w2")
+    # Keep current week stable unless a brand-new week (e.g. w3) was just created
+    req_week = result.get("activeWeek")
+    new_week = req_week if (req_week and req_week in (result.get("newCustomWeeks") or {})) else current_state.get("week", "w2")
     new_state = {
         "week": new_week,
         "slots": updated_slots,

@@ -15,8 +15,10 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261217-v6" />
 </head>
 <body>
 
@@ -79,6 +81,9 @@
         </div>
       </article>
 
+      <!-- Live Chef AI Status Strip on Main Menu View -->
+      <div id="menu-ai-live-strip" class="ai-banner" style="display:none; margin-bottom:14px;"></div>
+
       <!-- Compact Cook-Once-Eat-Twice Banner -->
       <div id="prep-inline-banner" class="ai-banner"></div>
 
@@ -134,16 +139,23 @@
     <section id="view-reviews" class="view-section" aria-label="Family Ratings and Notes">
       <div class="grocery-header">
         <div>
-          <div class="kicker">In-App Cookbook · 29 Complete 4-Serving Recipes</div>
+          <div id="cookbook-total-kicker" class="kicker">In-App Cookbook · Complete 4-Serving Recipes</div>
           <h2 class="section-heading">Ratings &amp; Recipe Vault</h2>
           <p style="margin:6px 0 0; color:var(--ink-secondary); font-size:0.9rem;">
-            Tap any recipe below to rate it, add notes for next time, or slot it onto this week’s menu.
+            Tap any recipe below to view full instructions &amp; nutrition, rate it, or slot it onto this week’s menu.
           </p>
         </div>
         <div class="grocery-actions">
           <span id="reviews-count-label" style="font-size:0.82rem; color:var(--ink-muted); align-self:center;">0 rated</span>
+          <button type="button" class="btn-secondary" onclick="openCreateRecipeModal(null)">+ New Recipe</button>
           <button type="button" class="btn-primary" onclick="setView('ai')">Send to Chef AI →</button>
         </div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-bottom:16px;">
+        <div id="vault-filter-bar" class="filter-bar"></div>
+        <input id="vault-search-input" class="add-item-input" style="max-width:280px; border-radius:999px; padding:8px 14px; font-size:0.84rem;"
+          type="search" placeholder="Search recipes or ingredients…" oninput="setVaultSearch(this.value)" aria-label="Search recipes" />
       </div>
 
       <div id="review-cards" class="review-cards"></div>
@@ -250,6 +262,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=20261217-v6"></script>
 </body>
 </html>

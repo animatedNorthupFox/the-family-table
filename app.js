@@ -35,6 +35,7 @@ const IMAGE_SOURCES = window.__EMBEDDED_IMAGES__ || {
   v_chicken_rice_soup: 'images/v_chicken_rice_soup.jpg',
   v_smash_burgers: 'images/v_smash_burgers.jpg',
   v_mac_cheese: 'images/v_mac_cheese.jpg',
+  v_deep_dish_pizza: 'images/v_deep_dish_pizza.jpg',
   w1_sun: 'images/sun.jpg',
   w1_mon: 'images/mon.jpg',
   w1_tue: 'images/tue.jpg',
@@ -2482,6 +2483,8 @@ let state = {
   week: 'w2',
   view: 'menu',
   filter: 'all',
+  vaultFilter: 'all',
+  vaultSearch: '',
   slots: {
     w1: [...BASE_WEEKS.w1.defaultSlots],
     w2: [...BASE_WEEKS.w2.defaultSlots]
@@ -2491,6 +2494,7 @@ let state = {
   userMeals: {},
   reviews: {},
   feedback: [],
+  appliedNotes: {},
   feedbackAuthor: 'Husband',
   aiOverrides: { customMeals: {}, customWeeks: {}, chefBanner: '' },
   syncUrl: DEFAULT_SYNC_URL,
@@ -2498,6 +2502,14 @@ let state = {
   swapTargetIndex: 0,
   swapFilter: 'recommended',
   createMode: 'ai'
+};
+
+// Track locally modified fields between cloud pulls so pushes never clobber other weeks or Chef AI edits
+const dirtyTracker = {
+  hasUserSelectedWeek: false,
+  slotWeeks: new Set(),
+  groceriesDirty: false,
+  userMealsDirty: false
 };
 
 /* ---------- Catalog Accessors (Base + User On-the-Fly + AI-Pushed Recipes/Weeks) ---------- */
@@ -2546,7 +2558,8 @@ function loadState() {
   if (window.location.hash && window.location.hash.startsWith('#sync=')) {
     try {
       const parsed = JSON.parse(decodeURIComponent(atob(window.location.hash.slice('#sync='.length))));
-      applyExternalState(parsed);
+      applyExternalState(parsed, { adoptWeek: true });
+      dirtyTracker.hasUserSelectedWeek = true;
       if (parsed.u) {
         state.syncUrl = parsed.u;
         try { localStorage.setItem(SYNC_URL_KEY, parsed.u); } catch (e) {}
@@ -2557,7 +2570,11 @@ function loadState() {
   } else {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) applyExternalState(JSON.parse(raw));
+      if (raw) {
+        const localParsed = JSON.parse(raw);
+        applyExternalState(localParsed, { adoptWeek: true });
+        if (localParsed && localParsed.week) dirtyTracker.hasUserSelectedWeek = true;
+      }
     } catch (e) {}
   }
 
@@ -2567,13 +2584,29 @@ function loadState() {
   }
 }
 
-function applyExternalState(parsed) {
+function applyExternalState(parsed, opts = {}) {
   if (!parsed) return;
-  if (parsed.w || parsed.week) state.week = parsed.w || parsed.week;
-  if (parsed.s || parsed.slots) state.slots = { ...state.slots, ...(parsed.s || parsed.slots) };
-  if (Array.isArray(parsed.c || parsed.checked)) state.checked = new Set(parsed.c || parsed.checked);
-  if (parsed.x || parsed.customItems) state.customItems = { ...state.customItems, ...(parsed.x || parsed.customItems) };
-  if (parsed.m || parsed.userMeals) state.userMeals = { ...state.userMeals, ...(parsed.m || parsed.userMeals) };
+  if ((parsed.w || parsed.week) && (opts.adoptWeek || !dirtyTracker.hasUserSelectedWeek)) {
+    state.week = parsed.w || parsed.week;
+  }
+  if (parsed.s || parsed.slots) {
+    const incomingSlots = parsed.s || parsed.slots;
+    const mergedSlots = { ...state.slots };
+    Object.entries(incomingSlots).forEach(([wk, arr]) => {
+      // Do not overwrite a week whose slots were locally edited and haven't pushed yet
+      if (!dirtyTracker.slotWeeks.has(wk) && Array.isArray(arr) && arr.length === 7) {
+        mergedSlots[wk] = [...arr];
+      }
+    });
+    state.slots = mergedSlots;
+  }
+  if (!dirtyTracker.groceriesDirty) {
+    if (Array.isArray(parsed.c || parsed.checked)) state.checked = new Set(parsed.c || parsed.checked);
+    if (parsed.x || parsed.customItems) state.customItems = { ...state.customItems, ...(parsed.x || parsed.customItems) };
+  }
+  if (parsed.m || parsed.userMeals) {
+    state.userMeals = { ...(state.userMeals || {}), ...(parsed.m || parsed.userMeals) };
+  }
   if (parsed.r || parsed.reviews) state.reviews = { ...state.reviews, ...(parsed.r || parsed.reviews) };
   if (Array.isArray(parsed.f || parsed.feedback)) state.feedback = parsed.f || parsed.feedback;
   if (parsed.appliedNotes && typeof parsed.appliedNotes === 'object') {
@@ -2608,30 +2641,91 @@ function saveToStorage() {
 function hasPendingAIRequests() {
   return (state.feedback || []).some((f) => {
     const st = String((f && f.status) || '');
-    return st && !st.startsWith('✓') && /queued|synced to ai/i.test(st);
+    return st && !st.startsWith('✓') && /queued|synced to ai|generating/i.test(st);
   });
 }
 
 let pushTimer = null;
+let reviewsPushTimer = null;
 let isPushing = false;
-function scheduleCloudPush(newFeedbackItem = null) {
+
+function scheduleCloudPush(opts = {}) {
+  if (opts.slotWeek) dirtyTracker.slotWeeks.add(opts.slotWeek);
+  if (opts.groceries) dirtyTracker.groceriesDirty = true;
+  if (opts.userMeals) dirtyTracker.userMealsDirty = true;
   saveToStorage();
   if (!state.syncUrl) return;
   clearTimeout(pushTimer);
   pushTimer = setTimeout(() => {
     pushTimer = null;
-    pushToCloud(newFeedbackItem);
+    pushStateToCloud();
   }, 350);
+}
+
+function scheduleReviewsPush() {
+  saveToStorage();
+  if (!state.syncUrl) return;
+  clearTimeout(reviewsPushTimer);
+  reviewsPushTimer = setTimeout(() => {
+    reviewsPushTimer = null;
+    pushReviewsOnlyToCloud();
+  }, 400);
+}
+
+async function pushFeedbackOnlyToCloud(newFeedbackItem) {
+  saveToStorage();
+  if (!state.syncUrl || !newFeedbackItem) return;
+  try {
+    const res = await fetch(state.syncUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ newFeedback: newFeedbackItem })
+    });
+    const data = await res.json();
+    if (data && data.ok) {
+      state.syncOnline = true;
+      updateSyncBadge();
+    }
+  } catch (e) {
+    state.syncOnline = false;
+    updateSyncBadge();
+  }
+}
+
+async function pushReviewsOnlyToCloud() {
+  if (!state.syncUrl) return;
+  try {
+    const res = await fetch(state.syncUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ reviews: state.reviews })
+    });
+    const data = await res.json();
+    if (data && data.ok) {
+      state.syncOnline = true;
+      updateSyncBadge();
+    }
+  } catch (e) {
+    state.syncOnline = false;
+    updateSyncBadge();
+  }
+}
+
+function buildUncachedSyncUrl() {
+  const sep = state.syncUrl.includes('?') ? '&' : '?';
+  return `${state.syncUrl}${sep}_t=${Date.now()}`;
 }
 
 async function pullFromCloud(silent = false) {
   if (!state.syncUrl || pushTimer || isPushing) return;
   const hadPendingBefore = hasPendingAIRequests();
+  const prevMealCount = Object.keys(getAllRecipesMap()).length;
+  const prevSlotsJson = JSON.stringify(state.slots);
   try {
     const [res, watcherRes] = await Promise.all([
-      fetch(state.syncUrl, { method: 'GET' }),
+      fetch(buildUncachedSyncUrl(), { method: 'GET', cache: 'no-store' }),
       window.location.protocol.startsWith('http')
-        ? fetch(`cloud_watcher_state.json?t=${Date.now()}`).catch(() => null)
+        ? fetch(`cloud_watcher_state.json?t=${Date.now()}`, { cache: 'no-store' }).catch(() => null)
         : Promise.resolve(null)
     ]);
     const data = await res.json();
@@ -2642,7 +2736,11 @@ async function pullFromCloud(silent = false) {
       const gitOverrides = (watcherData && watcherData.aiOverrides) || {};
       const stateFromSheet = data.state || {};
       state.aiOverrides = {
-        customMeals: { ...(sheetOverrides.customMeals || {}), ...(gitOverrides.customMeals || {}) },
+        customMeals: {
+          ...(sheetOverrides.customMeals || {}),
+          ...(gitOverrides.customMeals || {}),
+          ...(stateFromSheet.userMeals || {})
+        },
         customWeeks: {
           ...(sheetOverrides.customWeeks || {}),
           ...(gitOverrides.customWeeks || {}),
@@ -2650,9 +2748,9 @@ async function pullFromCloud(silent = false) {
         },
         chefBanner: stateFromSheet.chefBanner || gitOverrides.chefBanner || sheetOverrides.chefBanner || ''
       };
-      if (data.state) applyExternalState(data.state);
+      if (data.state) applyExternalState(data.state, { adoptWeek: false });
       if (data.reviews && Object.keys(data.reviews).length > 0) {
-        state.reviews = { ...state.reviews, ...data.reviews };
+        state.reviews = { ...data.reviews, ...state.reviews };
       }
       const appliedMap = {
         ...(state.appliedNotes || {}),
@@ -2670,8 +2768,10 @@ async function pullFromCloud(silent = false) {
       saveToStorage();
       updateSyncBadge();
       renderAll();
-      if (hadPendingBefore && !hasPendingAIRequests()) {
-        showToast(state.aiOverrides.chefBanner || '✦ Chef AI generated your new Low-FODMAP recipe!');
+      const newMealCount = Object.keys(getAllRecipesMap()).length;
+      const slotsChanged = JSON.stringify(state.slots) !== prevSlotsJson;
+      if ((hadPendingBefore && !hasPendingAIRequests()) || (silent && (newMealCount > prevMealCount || slotsChanged))) {
+        showToast(state.aiOverrides.chefBanner || '✦ Chef AI updated your menu & recipes!');
       } else if (!silent) {
         showToast('Synced live with Cloud & Chef AI!');
       }
@@ -2683,27 +2783,58 @@ async function pullFromCloud(silent = false) {
   }
 }
 
-async function pushToCloud(newFeedbackItem = null) {
+async function pushStateToCloud() {
   if (!state.syncUrl) return;
   isPushing = true;
+  const dirtyWeeksSnapshot = new Set(dirtyTracker.slotWeeks);
   try {
+    // Pull latest cloud state first so we only overwrite fields/weeks edited on this device!
+    let cloudState = {};
+    try {
+      const preRes = await fetch(buildUncachedSyncUrl(), { method: 'GET', cache: 'no-store' });
+      const preData = await preRes.json();
+      if (preData && preData.ok && preData.state) cloudState = preData.state;
+    } catch (e) {}
+
+    const mergedSlots = { ...(cloudState.slots || {}), ...state.slots };
+    if (cloudState.slots) {
+      Object.entries(cloudState.slots).forEach(([wk, arr]) => {
+        if (!dirtyWeeksSnapshot.has(wk) && Array.isArray(arr) && arr.length === 7) {
+          mergedSlots[wk] = [...arr];
+        }
+      });
+    }
+    state.slots = mergedSlots;
+
     const mergedMeals = {
+      ...(cloudState.userMeals || {}),
       ...((state.aiOverrides && state.aiOverrides.customMeals) || {}),
       ...(state.userMeals || {})
     };
+    state.userMeals = mergedMeals;
+
+    const mergedWeeks = {
+      ...(cloudState.customWeeks || {}),
+      ...((state.aiOverrides && state.aiOverrides.customWeeks) || {})
+    };
+    const mergedApplied = {
+      ...(cloudState.appliedNotes || {}),
+      ...(state.appliedNotes || {})
+    };
+    state.appliedNotes = mergedApplied;
+    const mergedBanner = cloudState.chefBanner || (state.aiOverrides && state.aiOverrides.chefBanner) || '';
+
     const body = {
       state: {
-        week: state.week,
-        slots: state.slots,
+        week: cloudState.week || state.week,
+        slots: mergedSlots,
         checked: Array.from(state.checked),
         customItems: state.customItems,
         userMeals: mergedMeals,
-        customWeeks: (state.aiOverrides && state.aiOverrides.customWeeks) || {},
-        appliedNotes: state.appliedNotes || {},
-        chefBanner: (state.aiOverrides && state.aiOverrides.chefBanner) || ''
-      },
-      reviews: state.reviews,
-      newFeedback: newFeedbackItem
+        customWeeks: mergedWeeks,
+        appliedNotes: mergedApplied,
+        chefBanner: mergedBanner
+      }
     };
     const res = await fetch(state.syncUrl, {
       method: 'POST',
@@ -2712,7 +2843,11 @@ async function pushToCloud(newFeedbackItem = null) {
     });
     const data = await res.json();
     if (data && data.ok) {
+      dirtyWeeksSnapshot.forEach((wk) => dirtyTracker.slotWeeks.delete(wk));
+      dirtyTracker.groceriesDirty = false;
+      dirtyTracker.userMealsDirty = false;
       state.syncOnline = true;
+      saveToStorage();
       updateSyncBadge();
     }
   } catch (e) {
@@ -2721,6 +2856,11 @@ async function pushToCloud(newFeedbackItem = null) {
   } finally {
     isPushing = false;
   }
+}
+
+// Backwards-compatible alias for manual Connect button
+function pushToCloud() {
+  return pushStateToCloud();
 }
 
 function updateSyncBadge() {
@@ -2747,15 +2887,16 @@ function renderWeekTabs() {
   const container = document.getElementById('week-tabs-container');
   container.innerHTML = Object.entries(weeks).map(([wkId, wk]) => `
     <button type="button" class="week-tab ${state.week === wkId ? 'active' : ''}"
-      onclick="setWeek('${wkId}')">${wk.label}</button>
+      onclick="setWeek('${wkId}')">${escapeHtml(wk.label)}</button>
   `).join('');
 }
 
 function setWeek(weekId) {
   state.week = weekId;
+  dirtyTracker.hasUserSelectedWeek = true;
   state.filter = 'all';
   document.querySelectorAll('.filter-chip[data-filter]').forEach((c) => c.classList.toggle('active', c.dataset.filter === 'all'));
-  scheduleCloudPush();
+  saveToStorage();
   renderAll();
 }
 
@@ -2896,14 +3037,44 @@ function renderHeroAndBanner() {
   const summaryBits = [...activeLinks, ...scaledDownNotes];
   banner.innerHTML = `
     <div style="flex:1; min-width:250px;">
-      <div class="kicker">Meal Links &amp; Portion Scaling (${wk.label})</div>
+      <div class="kicker">Meal Links &amp; Portion Scaling (${escapeHtml(wk.label)})</div>
       <div style="font-size:0.85rem; color:var(--ink-secondary); margin-top:4px;">
         ${summaryBits.length ? summaryBits.join(' &nbsp;·&nbsp; ') : 'All active dinners are standalone — Groceries match your exact cooked nights.'}
       </div>
       ${warningHtml}
     </div>
-    ${swapCount > 0 ? `<button type="button" class="btn-secondary" style="padding:6px 13px; font-size:0.76rem;" onclick="resetWeekSwaps()">Reset ${wk.label}</button>` : ''}
+    ${swapCount > 0 ? `<button type="button" class="btn-secondary" style="padding:6px 13px; font-size:0.76rem;" onclick="resetWeekSwaps()">Reset ${escapeHtml(wk.label)}</button>` : ''}
   `;
+
+  // Live Chef AI Status Strip right on the main Menu view
+  const aiStrip = document.getElementById('menu-ai-live-strip');
+  if (aiStrip) {
+    const pending = hasPendingAIRequests();
+    const bannerMsg = (state.aiOverrides && state.aiOverrides.chefBanner) || '';
+    if (pending) {
+      aiStrip.style.display = 'flex';
+      aiStrip.innerHTML = `
+        <div style="flex:1; min-width:240px;">
+          <div class="kicker" style="color:var(--terracotta);">⏳ Cloud Chef AI · Working Live</div>
+          <div style="font-size:0.86rem; color:var(--ink); margin-top:3px;">
+            Generating your custom 4-serving Low-FODMAP recipe (~15s) — it will appear here automatically!
+          </div>
+        </div>
+        <button type="button" class="btn-secondary" style="padding:6px 12px; font-size:0.76rem;" onclick="pullFromCloud(false)">↻ Check Now</button>
+      `;
+    } else if (bannerMsg) {
+      aiStrip.style.display = 'flex';
+      aiStrip.innerHTML = `
+        <div style="flex:1; min-width:240px;">
+          <div class="kicker">✦ Latest from Chef AI</div>
+          <div style="font-size:0.86rem; color:var(--ink); margin-top:3px;">${escapeHtml(bannerMsg)}</div>
+        </div>
+        <button type="button" class="btn-secondary" style="padding:6px 12px; font-size:0.76rem;" onclick="setView('ai')">Chef AI Log →</button>
+      `;
+    } else {
+      aiStrip.style.display = 'none';
+    }
+  }
 }
 
 function setFilter(filter) {
@@ -2952,7 +3123,7 @@ function renderMeals() {
     let badgeHtml = '';
     if (hasRev) {
       const starText = rev.stars ? `<span class="star-filled">★</span> ${rev.stars}/5` : '';
-      const verdictText = rev.verdict ? `${starText ? ' · ' : ''}${rev.verdict}` : '';
+      const verdictText = rev.verdict ? `${starText ? ' · ' : ''}${escapeHtml(rev.verdict)}` : '';
       const noteDot = (!starText && !verdictText && rev.notes) ? '✎ Note' : '';
       badgeHtml = `<span class="card-rating-badge">${starText}${verdictText}${noteDot}</span>`;
     }
@@ -2963,10 +3134,10 @@ function renderMeals() {
 
     card.innerHTML = `
       <div class="meal-card-media">
-        <img src="${IMAGE_SOURCES[m.imgKey] || IMAGE_SOURCES.w2_sun}" alt="${m.title}" loading="lazy" />
+        <img src="${IMAGE_SOURCES[m.imgKey] || IMAGE_SOURCES.w2_sun}" alt="${escapeHtml(m.title)}" loading="lazy" />
         <span class="day-badge">${DAYS_OF_WEEK[dayIdx]}</span>
         ${badgeHtml}
-        ${m.repurposeBadge ? `<span class="repurpose-badge">${m.repurposeBadge}</span>` : ''}
+        ${m.repurposeBadge ? `<span class="repurpose-badge">${escapeHtml(m.repurposeBadge)}</span>` : ''}
         <div class="card-action-group">
           ${!isNoCook ? `
             <button type="button" class="card-nomeal-btn" onclick="event.stopPropagation(); setNoCookNight(${dayIdx});" title="No cooked meal tonight">
@@ -2980,18 +3151,18 @@ function renderMeals() {
       </div>
       <div class="meal-card-body">
         <div class="meal-meta">
-          <span>${m.pace} ${isSwapped && !isNoCook ? '<span class="swapped-indicator">Swapped</span>' : ''}</span>
-          <span class="meal-time">${m.time}</span>
+          <span>${escapeHtml(m.pace)} ${isSwapped && !isNoCook ? '<span class="swapped-indicator">Swapped</span>' : ''}</span>
+          <span class="meal-time">${escapeHtml(m.time)}</span>
         </div>
-        <h3 class="meal-title">${m.title}</h3>
-        <p class="meal-blurb">${m.blurb}</p>
+        <h3 class="meal-title">${escapeHtml(m.title)}</h3>
+        <p class="meal-blurb">${escapeHtml(m.blurb)}</p>
         ${missingDeps.length ? `
           <div class="dep-warning-pill">
-            ⚠ ${missingDeps[0].label} is off — standalone ingredients added to Groceries
+            ⚠ ${escapeHtml(missingDeps[0].label)} is off — standalone ingredients added to Groceries
           </div>
         ` : ''}
         <div class="meal-footer">
-          <span class="emerson-tag ${m.emersonBackup ? 'backup' : ''}">${isNoCook ? '0 groceries tonight' : `${m.nutrition ? m.nutrition.calories + ' cal · ' : ''}Emerson: ${m.emersonShort}`}</span>
+          <span class="emerson-tag ${m.emersonBackup ? 'backup' : ''}">${isNoCook ? '0 groceries tonight' : `${m.nutrition ? m.nutrition.calories + ' cal · ' : ''}Emerson: ${escapeHtml(m.emersonShort)}`}</span>
           <span class="open-link">${isNoCook ? 'Put a Meal Back →' : (hasRev ? 'Rated · Edit →' : 'Rate & Recipe →')}</span>
         </div>
       </div>
@@ -3025,14 +3196,14 @@ function openSwapModal(dayIdx, filter = 'recommended') {
     const ra = getReview(a.id).stars || 0;
     const rb = getReview(b.id).stars || 0;
     if (rb !== ra) return rb - ra;
-    const aVault = (a.source === 'Custom' || a.source === 'Chef AI' || a.source === 'Swap Vault') ? 1 : 0;
-    const bVault = (b.source === 'Custom' || b.source === 'Chef AI' || b.source === 'Swap Vault') ? 1 : 0;
-    return bVault - aVault;
+    const aAi = (a.source === 'Chef AI' || a.source === 'Custom') ? 2 : (a.source === 'Swap Vault' ? 1 : 0);
+    const bAi = (b.source === 'Chef AI' || b.source === 'Custom') ? 2 : (b.source === 'Swap Vault' ? 1 : 0);
+    return bAi - aAi;
   });
 
   const filters = [
     { id: 'recommended', label: `Best for ${SHORT_DAYS[dayIdx]}` },
-    { id: 'vault', label: 'Vault & Custom' },
+    { id: 'vault', label: 'Vault & Chef AI' },
     { id: 'emerson', label: 'Emerson Hits' },
     { id: 'quick', label: 'Quick ≤25m' },
     { id: 'oven', label: 'Oven' },
@@ -3048,7 +3219,7 @@ function openSwapModal(dayIdx, filter = 'recommended') {
           <div class="kicker">${dayName} · Change Plan</div>
           <h2 class="drawer-title" style="font-size:1.45rem;">Update ${dayName}’s Dinner</h2>
           <div style="font-size:0.82rem; color:var(--ink-muted); margin-top:3px;">
-            Currently: <strong>${currentMeal.title}</strong> · Linked meals &amp; Groceries adjust automatically.
+            Currently: <strong>${escapeHtml(currentMeal.title)}</strong> · Tap any dish title to preview recipe.
           </div>
         </div>
         <button type="button" class="btn-secondary" style="padding:6px 12px;" onclick="closeSwapModal()">Close</button>
@@ -3064,7 +3235,7 @@ function openSwapModal(dayIdx, filter = 'recommended') {
         ` : (defMealId ? `
           <button type="button" class="swap-QuickCard" onclick="selectSwapMeal(${dayIdx}, '${defMealId}')">
             <strong>↺ Restore ${SHORT_DAYS[dayIdx]}’s Planned Meal</strong>
-            <span>Put back ${getRecipe(defMealId).title.split('&')[0].trim()}</span>
+            <span>Put back ${escapeHtml(getRecipe(defMealId).title.split('&')[0].trim())}</span>
           </button>
         ` : '')}
         <button type="button" class="swap-QuickCard" onclick="closeSwapModal(); openCreateRecipeModal(${dayIdx});">
@@ -3077,7 +3248,7 @@ function openSwapModal(dayIdx, filter = 'recommended') {
         <div>
           <button type="button" class="btn-secondary" style="font-size:0.8rem; padding:7px 14px;"
             onclick="selectSwapMeal(${dayIdx}, '${defMealId}')">
-            ↺ Restore Original (${getRecipe(defMealId).title.split('&')[0].trim()})
+            ↺ Restore Original (${escapeHtml(getRecipe(defMealId).title.split('&')[0].trim())})
           </button>
         </div>
       ` : ''}
@@ -3095,17 +3266,19 @@ function openSwapModal(dayIdx, filter = 'recommended') {
           const alreadyUsedIdx = slots.indexOf(m.id);
           return `
             <div class="vault-item">
-              <img class="vault-thumb" src="${IMAGE_SOURCES[m.imgKey] || IMAGE_SOURCES.w2_sun}" alt="${m.title}" />
-              <div class="vault-info">
+              <img class="vault-thumb" style="cursor:pointer;" onclick="closeSwapModal(); openRecipe('${m.id}', null);"
+                src="${IMAGE_SOURCES[m.imgKey] || IMAGE_SOURCES.w2_sun}" alt="${escapeHtml(m.title)}" />
+              <div class="vault-info" style="cursor:pointer;" onclick="closeSwapModal(); openRecipe('${m.id}', null);">
                 <div class="vault-meta">
-                  <span style="color:var(--terracotta); font-weight:700;">${m.source}</span>
-                  <span>· ${m.pace}</span>
-                  <span>· ${m.time}</span>
+                  <span style="color:var(--terracotta); font-weight:700;">${escapeHtml(m.source)}</span>
+                  <span>· ${escapeHtml(m.pace)}</span>
+                  <span>· ${escapeHtml(m.time)}</span>
+                  ${m.nutrition ? `<span>· ${m.nutrition.calories} cal</span>` : ''}
                   ${rev.stars ? `<span style="color:var(--terracotta); font-weight:700;">· ★ ${rev.stars}/5</span>` : ''}
                 </div>
-                <h3 class="vault-title">${m.title}</h3>
+                <h3 class="vault-title">${escapeHtml(m.title)}</h3>
                 <div style="font-size:0.78rem; color:var(--ink-secondary);">
-                  Emerson: ${m.emersonShort}
+                  Emerson: ${escapeHtml(m.emersonShort)}
                   ${alreadyUsedIdx !== -1 ? ` · <em>Currently on ${SHORT_DAYS[alreadyUsedIdx]} (will swap days)</em>` : ''}
                 </div>
               </div>
@@ -3136,10 +3309,18 @@ function selectSwapMeal(dayIdx, newMealId) {
   }
   state.slots[state.week] = slots;
   closeSwapModal();
-  scheduleCloudPush();
+  scheduleCloudPush({ slotWeek: state.week });
   renderAll();
   if (newMealId !== 'v_eatout') {
     showToast(`${DAYS_OF_WEEK[dayIdx]} updated → Groceries & linked meals adjusted!`);
+  }
+}
+
+function assignMealFromDrawer(mealId, targetDayIdx) {
+  closeRecipe();
+  selectSwapMeal(targetDayIdx, mealId);
+  if (state.view !== 'menu') {
+    setView('menu');
   }
 }
 
@@ -3147,7 +3328,7 @@ function resetWeekSwaps() {
   const wk = getAllWeeksMap()[state.week];
   if (wk && wk.defaultSlots) {
     state.slots[state.week] = [...wk.defaultSlots];
-    scheduleCloudPush();
+    scheduleCloudPush({ slotWeek: state.week });
     renderAll();
     showToast(`Restored original ${wk.label} lineup`);
   }
@@ -3170,29 +3351,30 @@ function toggleCookStep(mealId, stepIdx) {
   if (el) el.classList.toggle('done', completedCookSteps[mealId].has(stepIdx));
 }
 
-function openRecipe(mealId, dayIdx = null) {
+function openRecipe(mealId, dayIdx = null, preserveScroll = false) {
   const m = getRecipe(mealId);
   if (!m) return;
 
   const rev = getReview(m.id);
   const drawer = document.getElementById('recipe-drawer-content');
+  const prevScroll = preserveScroll ? drawer.scrollTop : 0;
   const doneSteps = completedCookSteps[m.id] || new Set();
 
   const starsHtml = [1, 2, 3, 4, 5].map((n) => `
     <button type="button" class="star-btn ${rev.stars >= n ? 'active' : ''}"
-      onclick="setMealStar('${m.id}', ${n}, ${dayIdx})" aria-label="Rate ${n} stars">★</button>
+      onclick="setMealStar('${m.id}', ${n}, ${dayIdx === null ? 'null' : dayIdx})" aria-label="Rate ${n} stars">★</button>
   `).join('');
 
   const verdicts = ['Keeper', 'Tweak & Retry', 'Skip Next Time'];
   const verdictsHtml = verdicts.map((v) => `
     <button type="button" class="verdict-chip ${rev.verdict === v ? 'active' : ''}"
-      onclick="toggleMealField('${m.id}', 'verdict', '${v}', ${dayIdx})">${v}</button>
+      onclick="toggleMealField('${m.id}', 'verdict', '${v}', ${dayIdx === null ? 'null' : dayIdx})">${v}</button>
   `).join('');
 
   const emersonOpts = ['Emerson Ate It', 'Partial / Separate', 'Needed Backup'];
   const emersonHtml = emersonOpts.map((v) => `
     <button type="button" class="verdict-chip ${rev.emerson === v ? 'emerson-active' : ''}"
-      onclick="toggleMealField('${m.id}', 'emerson', '${v}', ${dayIdx})">${v}</button>
+      onclick="toggleMealField('${m.id}', 'emerson', '${v}', ${dayIdx === null ? 'null' : dayIdx})">${v}</button>
   `).join('');
 
   const dayLabel = dayIdx !== null ? DAYS_OF_WEEK[dayIdx] : m.source;
@@ -3233,6 +3415,25 @@ function openRecipe(mealId, dayIdx = null) {
     </div>
   `;
 
+  const activeWeekObj = getAllWeeksMap()[state.week] || BASE_WEEKS.w2;
+  const activeSlots = getActiveSlots();
+  const quickAssignBarHtml = (dayIdx === null && m.id !== 'v_eatout') ? `
+    <div class="drawer-block" style="padding:12px 14px; background:var(--surface-warm);">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+        <span style="font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--terracotta);">
+          Put on ${escapeHtml(activeWeekObj.label)} Menu:
+        </span>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          ${SHORT_DAYS.map((sd, idx) => {
+            const isCurrent = activeSlots[idx] === m.id;
+            return `<button type="button" class="filter-chip ${isCurrent ? 'active' : ''}" style="padding:5px 10px; font-size:0.76rem;"
+              onclick="assignMealFromDrawer('${m.id}', ${idx})">${sd}${isCurrent ? ' ✓' : ''}</button>`;
+          }).join('')}
+        </div>
+      </div>
+    </div>
+  ` : '';
+
   drawer.innerHTML = `
     <div class="drawer-media">
       <img src="${IMAGE_SOURCES[m.imgKey] || IMAGE_SOURCES.w2_sun}" alt="${escapeHtml(m.title)}" />
@@ -3252,6 +3453,8 @@ function openRecipe(mealId, dayIdx = null) {
           </button>
         ` : ''}
       </div>
+
+      ${quickAssignBarHtml}
 
       <!-- 4-Serving Specs Bar -->
       <div class="recipe-specs-bar">
@@ -3346,6 +3549,7 @@ function openRecipe(mealId, dayIdx = null) {
 
   document.getElementById('recipe-backdrop').classList.add('open');
   document.body.style.overflow = 'hidden';
+  if (preserveScroll) drawer.scrollTop = prevScroll;
 }
 
 function closeRecipe() {
@@ -3361,8 +3565,8 @@ function setMealStar(mealId, stars, dayIdx) {
   r.stars = r.stars === stars ? 0 : stars;
   r.updatedAt = new Date().toISOString();
   state.reviews[mealId] = r;
-  scheduleCloudPush();
-  openRecipe(mealId, dayIdx);
+  scheduleReviewsPush();
+  openRecipe(mealId, dayIdx, true);
   updateReviewCounts();
 }
 
@@ -3371,8 +3575,8 @@ function toggleMealField(mealId, field, value, dayIdx) {
   r[field] = r[field] === value ? '' : value;
   r.updatedAt = new Date().toISOString();
   state.reviews[mealId] = r;
-  scheduleCloudPush();
-  openRecipe(mealId, dayIdx);
+  scheduleReviewsPush();
+  openRecipe(mealId, dayIdx, true);
   updateReviewCounts();
 }
 
@@ -3381,11 +3585,26 @@ function setMealNotes(mealId, value) {
   r.notes = value;
   r.updatedAt = new Date().toISOString();
   state.reviews[mealId] = r;
-  scheduleCloudPush();
+  scheduleReviewsPush();
   updateReviewCounts();
 }
 
 /* ---------- Dynamic Auto-Computed Grocery List ---------- */
+
+function normalizeAisleName(rawAisle, itemName = '') {
+  const a = String(rawAisle || '').toLowerCase();
+  if (a === 'added by us') return 'Added by Us';
+  if (a.includes('backup')) return 'Emerson Backup Stash (Optional)';
+  if (a.includes('meat') || a.includes('seafood') || a.includes('poultry')) return 'Meat & Seafood';
+  if (a.includes('produce') || a.includes('veg') || a.includes('fruit')) return 'Produce';
+  if (a.includes('dairy') || a.includes('cheese') || a.includes('egg') || a.includes('butter')) {
+    return 'Dairy & Eggs (Hard Cheese & Butter)';
+  }
+  if (a.includes('pantry') || a.includes('pasta') || a.includes('grain') || a.includes('bakery') || a.includes('spice')) {
+    return 'Pantry, Pasta & Grains';
+  }
+  return guessAisleForIngredient(itemName);
+}
 
 function computeDynamicAisles() {
   const slots = getActiveSlots();
@@ -3399,22 +3618,23 @@ function computeDynamicAisles() {
   ];
 
   const byAisle = {};
-  const addRow = (aisle, name, dayShort) => {
+  const addRow = (rawAisle, name, dayShort, customId = null) => {
+    if (!name || !String(name).trim()) return;
+    const aisle = normalizeAisleName(rawAisle, name);
     if (!byAisle[aisle]) byAisle[aisle] = new Map();
-    const normKey = name.toLowerCase().trim();
+    const normKey = customId || name.toLowerCase().trim();
     if (byAisle[aisle].has(normKey)) {
       const existing = byAisle[aisle].get(normKey);
       if (dayShort && !existing.days.includes(dayShort)) existing.days.push(dayShort);
     } else {
-      const id = `${state.week}_${normKey.replace(/[^a-z0-9]+/g, '_').slice(0, 36)}`;
-      byAisle[aisle].set(normKey, { id, name, days: dayShort ? [dayShort] : [] });
+      const id = customId || `${state.week}_${normKey.replace(/[^a-z0-9]+/g, '_').slice(0, 36)}`;
+      byAisle[aisle].set(normKey, { id, name, days: dayShort ? [dayShort] : [], isCustom: Boolean(customId) });
     }
   };
 
   // 1. Custom user items first
   (state.customItems[state.week] || []).forEach((ci) => {
-    if (!byAisle['Added by Us']) byAisle['Added by Us'] = new Map();
-    byAisle['Added by Us'].set(ci.id, { id: ci.id, name: ci.name, days: ['Added'] });
+    addRow('Added by Us', ci.name, 'Added', ci.id);
   });
 
   // 2. Gather items from the 7 active dinners
@@ -3455,15 +3675,17 @@ function computeDynamicAisles() {
     addRow('Emerson Backup Stash (Optional)', 'Chicken nuggets, hot dogs, or personal pizza stash', 'Backup Nights');
   }
 
+  const orderedKeys = [...aisleOrder, ...Object.keys(byAisle).filter((k) => !aisleOrder.includes(k))];
   const result = [];
-  aisleOrder.forEach((aisleName) => {
+  orderedKeys.forEach((aisleName) => {
     if (byAisle[aisleName] && byAisle[aisleName].size > 0) {
       result.push({
         aisle: aisleName,
         items: Array.from(byAisle[aisleName].values()).map((it) => ({
           id: it.id,
           name: it.name,
-          days: it.days.join(' · ')
+          days: it.days.join(' · '),
+          isCustom: it.isCustom
         }))
       });
     }
@@ -3492,7 +3714,7 @@ function renderGroceries() {
 
     card.innerHTML = `
       <h3 class="aisle-title">
-        <span>${group.aisle}</span>
+        <span>${escapeHtml(group.aisle)}</span>
         <span class="aisle-count">${groupChecked}/${group.items.length}</span>
       </h3>
       <div class="check-list"></div>
@@ -3510,16 +3732,32 @@ function renderGroceries() {
       cb.onchange = () => {
         if (cb.checked) state.checked.add(item.id);
         else state.checked.delete(item.id);
-        scheduleCloudPush();
+        scheduleCloudPush({ groceries: true });
         renderGroceries();
       };
 
       const textSpan = document.createElement('span');
       textSpan.className = 'check-text';
+      textSpan.style.flex = '1';
       textSpan.innerHTML = `${escapeHtml(item.name)}${item.days ? `<span class="check-days">${escapeHtml(item.days)}</span>` : ''}`;
 
       row.appendChild(cb);
       row.appendChild(textSpan);
+
+      if (item.isCustom) {
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.textContent = '×';
+        delBtn.title = 'Remove custom item';
+        delBtn.style.cssText = 'border:none; background:transparent; color:var(--ink-muted); font-size:1.05rem; cursor:pointer; padding:0 4px; line-height:1;';
+        delBtn.onclick = (ev) => {
+          ev.preventDefault();
+          ev.stopPropagation();
+          removeCustomItem(item.id);
+        };
+        row.appendChild(delBtn);
+      }
+
       listEl.appendChild(row);
     });
 
@@ -3532,7 +3770,7 @@ function renderGroceries() {
   document.getElementById('progress-label').textContent = `${checkedCount} of ${total} in cart`;
   document.getElementById('desktop-grocery-count').textContent = remaining;
   document.getElementById('mobile-grocery-count').textContent = remaining;
-  document.getElementById('pantry-pills').innerHTML = PANTRY_STAPLES.map((p) => `<span class="pantry-pill">${p}</span>`).join('');
+  document.getElementById('pantry-pills').innerHTML = PANTRY_STAPLES.map((p) => `<span class="pantry-pill">${escapeHtml(p)}</span>`).join('');
 }
 
 function addCustomItem(e) {
@@ -3546,14 +3784,23 @@ function addCustomItem(e) {
     name: val
   });
   input.value = '';
-  scheduleCloudPush();
+  scheduleCloudPush({ groceries: true });
   renderGroceries();
   showToast(`Added "${val}"`);
 }
 
+function removeCustomItem(itemId) {
+  if (!state.customItems[state.week]) return;
+  state.customItems[state.week] = state.customItems[state.week].filter((i) => i.id !== itemId);
+  state.checked.delete(itemId);
+  scheduleCloudPush({ groceries: true });
+  renderGroceries();
+  showToast('Removed custom item');
+}
+
 function uncheckAll() {
   computeDynamicAisles().forEach((g) => g.items.forEach((i) => state.checked.delete(i.id)));
-  scheduleCloudPush();
+  scheduleCloudPush({ groceries: true });
   renderGroceries();
   showToast('Reset cart checkmarks');
 }
@@ -3561,30 +3808,92 @@ function uncheckAll() {
 /* ---------- Ratings & Recipe Vault View ---------- */
 
 function updateReviewCounts() {
-  const all = Object.values(getAllRecipesMap());
+  const all = Object.values(getAllRecipesMap()).filter((m) => m.id !== 'v_eatout');
   const count = all.filter((m) => hasReviewContent(getReview(m.id))).length;
   document.getElementById('desktop-review-count').textContent = count;
   document.getElementById('mobile-review-count').textContent = count;
+  const kickerEl = document.getElementById('cookbook-total-kicker');
+  if (kickerEl) {
+    kickerEl.textContent = `In-App Cookbook · ${all.length} Complete 4-Serving Recipes`;
+  }
+}
+
+function setVaultFilter(filterId) {
+  state.vaultFilter = filterId;
+  renderReviewsView();
+}
+
+function setVaultSearch(query) {
+  state.vaultSearch = String(query || '');
+  renderReviewsView();
 }
 
 function renderReviewsView() {
-  const all = Object.values(getAllRecipesMap());
+  const all = Object.values(getAllRecipesMap()).filter((m) => m.id !== 'v_eatout');
   const reviewedCount = all.filter((m) => hasReviewContent(getReview(m.id))).length;
   document.getElementById('reviews-count-label').textContent = `${reviewedCount} of ${all.length} recipes rated`;
+  const kickerEl = document.getElementById('cookbook-total-kicker');
+  if (kickerEl) {
+    kickerEl.textContent = `In-App Cookbook · ${all.length} Complete 4-Serving Recipes`;
+  }
+
+  const aiCount = all.filter((m) => m.source === 'Chef AI' || m.source === 'Custom').length;
+  const filterBar = document.getElementById('vault-filter-bar');
+  if (filterBar) {
+    const vf = state.vaultFilter || 'all';
+    const pills = [
+      { id: 'all', label: `All (${all.length})` },
+      { id: 'ai', label: `Chef AI & Custom (${aiCount})` },
+      { id: 'vault', label: 'Swap Vault' },
+      { id: 'rated', label: `Rated (${reviewedCount})` },
+      { id: 'quick', label: 'Quick ≤25m' },
+      { id: 'oven', label: 'Oven' },
+      { id: 'slow', label: 'Slow Cooker' }
+    ];
+    filterBar.innerHTML = pills.map((p) => `
+      <button type="button" class="filter-chip ${vf === p.id ? 'active' : ''}"
+        onclick="setVaultFilter('${p.id}')">${escapeHtml(p.label)}</button>
+    `).join('');
+  }
+
+  const q = (state.vaultSearch || '').trim().toLowerCase();
+  const vf = state.vaultFilter || 'all';
+  const filtered = all.filter((m) => {
+    if (vf === 'ai' && m.source !== 'Chef AI' && m.source !== 'Custom') return false;
+    if (vf === 'vault' && m.source !== 'Swap Vault') return false;
+    if (vf === 'rated' && !hasReviewContent(getReview(m.id))) return false;
+    if ((vf === 'quick' || vf === 'oven' || vf === 'slow') && m.category !== vf) return false;
+    if (q) {
+      const hay = `${m.title} ${m.blurb || ''} ${(m.ingredients || []).join(' ')} ${m.source || ''}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
 
   const container = document.getElementById('review-cards');
   container.innerHTML = '';
 
-  // Show rated first, then Vault, then Week 2 / Week 1
-  const sorted = [...all].sort((a, b) => {
+  if (!filtered.length) {
+    container.innerHTML = `<div class="feed-card" style="grid-column:1/-1; color:var(--ink-muted); font-size:0.9rem;">No recipes match this filter — tap "All" or generate a new Low-FODMAP recipe with Chef AI!</div>`;
+    return;
+  }
+
+  // Show Chef AI / Custom and rated first, then Swap Vault, then Week 2 / Week 1
+  const sorted = [...filtered].sort((a, b) => {
     const ha = hasReviewContent(getReview(a.id)) ? 1 : 0;
     const hb = hasReviewContent(getReview(b.id)) ? 1 : 0;
     if (hb !== ha) return hb - ha;
+    const sRank = (s) => (s === 'Chef AI' || s === 'Custom') ? 2 : (s === 'Swap Vault' ? 1 : 0);
+    if (sRank(b.source) !== sRank(a.source)) return sRank(b.source) - sRank(a.source);
     return (getReview(b.id).stars || 0) - (getReview(a.id).stars || 0);
   });
 
+  const activeSlots = getActiveSlots();
+  const wkLabel = (getAllWeeksMap()[state.week] || BASE_WEEKS.w2).label;
+
   sorted.forEach((m) => {
     const r = getReview(m.id);
+    const slotIdx = activeSlots.indexOf(m.id);
     const card = document.createElement('div');
     card.className = 'review-card';
     card.onclick = () => openRecipe(m.id, null);
@@ -3593,21 +3902,24 @@ function renderReviewsView() {
     card.innerHTML = `
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <span style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--terracotta); font-weight:700;">
-          ${m.source} · ${m.pace}
+          ${escapeHtml(m.source)} · ${escapeHtml(m.pace)}${m.nutrition ? ` · ${m.nutrition.calories} cal` : ''}
         </span>
         <span style="font-size:0.84rem; color:${r.stars ? 'var(--terracotta)' : 'var(--ink-muted)'}; font-weight:600;">
           ${starsStr}
         </span>
       </div>
-      <div style="font-family:var(--font-serif); font-size:1.08rem; font-weight:500;">${m.title}</div>
+      <div style="font-family:var(--font-serif); font-size:1.08rem; font-weight:500;">${escapeHtml(m.title)}</div>
+      ${slotIdx !== -1 ? `
+        <div><span class="dietary-note" style="background:var(--terracotta-soft); color:var(--terracotta); font-weight:700;">On ${escapeHtml(wkLabel)}: ${DAYS_OF_WEEK[slotIdx]}</span></div>
+      ` : ''}
       ${(r.verdict || r.emerson) ? `
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          ${r.verdict ? `<span class="dietary-note" style="background:var(--surface-warm); color:var(--ink);">${r.verdict}</span>` : ''}
-          ${r.emerson ? `<span class="dietary-note">${r.emerson}</span>` : ''}
+          ${r.verdict ? `<span class="dietary-note" style="background:var(--surface-warm); color:var(--ink);">${escapeHtml(r.verdict)}</span>` : ''}
+          ${r.emerson ? `<span class="dietary-note">${escapeHtml(r.emerson)}</span>` : ''}
         </div>
       ` : ''}
-      <div style="font-size:0.84rem; color:var(--ink-secondary);">
-        ${r.notes && r.notes.trim() ? escapeHtml(r.notes.trim()) : 'Tap to rate, add family notes, or inspect recipe…'}
+      <div style="font-size:0.83rem; color:var(--ink-secondary);">
+        ${r.notes && r.notes.trim() ? escapeHtml(r.notes.trim()) : 'Tap for full 4-serving recipe, nutrition, rating, or to put on menu →'}
       </div>
     `;
     container.appendChild(card);
@@ -3641,14 +3953,14 @@ function submitFeedback(e) {
     author: state.feedbackAuthor,
     context: wkLabel,
     text,
-    status: state.syncOnline ? 'Synced to AI Inbox' : 'Saved Locally'
+    status: state.syncOnline ? 'Queued for Cloud Chef AI' : 'Saved Locally'
   };
 
   state.feedback.unshift(item);
   input.value = '';
-  scheduleCloudPush(item);
-  renderAIView();
-  showToast(state.syncOnline ? 'Sent directly to Chef AI Inbox!' : 'Saved to Feedback Feed!');
+  pushFeedbackOnlyToCloud(item);
+  renderAll();
+  showToast('Sent to Chef AI! Menu & recipe updates will appear in ~15 seconds.');
 }
 
 function renderAIView() {
@@ -3831,12 +4143,17 @@ function doPost(e) {
 function openCreateRecipeModal(targetDayIdx = null, mode = null) {
   if (mode) state.createMode = mode;
   const activeMode = state.createMode || 'ai';
+  const wkLabel = getAllWeeksMap()[state.week].label;
   const dayOptions = [
     `<option value="vault" ${targetDayIdx === null ? 'selected' : ''}>Save to Swap Vault Only</option>`,
-    ...DAYS_OF_WEEK.map((d, idx) => `<option value="${idx}" ${targetDayIdx === idx ? 'selected' : ''}>Put on ${d} (${getAllWeeksMap()[state.week].label})</option>`)
+    ...DAYS_OF_WEEK.map((d, idx) => `<option value="${idx}" ${targetDayIdx === idx ? 'selected' : ''}>Put on ${d} (${escapeHtml(wkLabel)})</option>`)
   ].join('');
 
   const photoChoices = [
+    { key: 'v_deep_dish_pizza', label: 'Thick-Crust / Deep-Dish Pizza' },
+    { key: 'v_pizzas', label: 'Crispy Thin-Crust Pizza' },
+    { key: 'v_mac_cheese', label: 'Creamy Cheddar Mac & Cheese' },
+    { key: 'v_smash_burgers', label: 'Burgers & Crispy Fries' },
     { key: 'v_steakbites', label: 'Steak & Potatoes' },
     { key: 'sun', label: 'Roast Chicken' },
     { key: 'v_tenders', label: 'Crispy Chicken' },
@@ -3845,8 +4162,7 @@ function openCreateRecipeModal(targetDayIdx = null, mode = null) {
     { key: 'thu', label: 'Pasta & Greens' },
     { key: 'wed', label: 'Tacos / Fajitas' },
     { key: 'v_weddingsoup', label: 'Cozy Soup / Stew' },
-    { key: 'v_pizzas', label: 'Crispy Pizza' },
-    { key: 'mon', label: 'Shrimp / Seafood' }
+    { key: 'mon', label: 'Shrimp / Scampi' }
   ];
 
   const drawer = document.getElementById('create-drawer-content');
@@ -3857,7 +4173,7 @@ function openCreateRecipeModal(targetDayIdx = null, mode = null) {
           <div class="kicker">Custom Family Kitchen</div>
           <h2 class="drawer-title" style="font-size:1.45rem;">New Recipe on the Fly</h2>
           <p style="margin:5px 0 0; font-size:0.84rem; color:var(--ink-secondary);">
-            Have Chef AI adapt any craving to your Low-FODMAP &amp; Emerson rules, or quick-add your own meal in seconds.
+            Have Chef AI generate a complete 4-serving US Imperial recipe (~15s), or quick-add your own meal instantly.
           </p>
         </div>
         <button type="button" class="btn-secondary" style="padding:6px 12px;" onclick="closeCreateRecipeModal()">Close</button>
@@ -3875,7 +4191,7 @@ function openCreateRecipeModal(targetDayIdx = null, mode = null) {
           <div>
             <h4 style="margin-bottom:6px;">What do you want to make?</h4>
             <textarea id="fly-ai-prompt" class="notes-textarea" required
-              placeholder="e.g., 'Crispy pan-seared salmon with lemon-butter rice and roasted green beans' or 'Slow-cooker shredded chicken tacos (no tomato, zero spice)' or 'Adapt NYT Cooking sheet-pan kielbasa & potatoes'"></textarea>
+              placeholder="e.g., 'Thick-crust Chicago-style deep-dish pizza' or 'Creamy aged-cheddar mac &amp; cheese with seared chicken' or 'Slow-cooker maple-Dijon pulled pork sandwiches'"></textarea>
           </div>
           <div class="form-grid-2">
             <div>
@@ -3892,7 +4208,7 @@ function openCreateRecipeModal(targetDayIdx = null, mode = null) {
             </div>
           </div>
           <div style="font-size:0.78rem; color:var(--ink-muted);">
-            Chef AI automatically enforces: no onion/garlic cloves/celery/peas, zero spice, hard cheeses &amp; butter only, Emerson notes, and aisle-sorted groceries.
+            Chef AI generates 4 servings in US Imperial units with step-by-step instructions, nutrition facts, and strict Low-FODMAP compliance (no onion/garlic cloves/celery/peas, zero spice, hard aged cheeses &amp; butter only).
           </div>
           <div style="display:flex; justify-content:flex-end; gap:8px;">
             <button type="submit" class="btn-primary">✦ Generate Low-FODMAP Recipe</button>
@@ -3935,14 +4251,14 @@ function openCreateRecipeModal(targetDayIdx = null, mode = null) {
             </div>
           </div>
           <div>
-            <h4 style="margin-bottom:6px;">Groceries Needed (one per line or comma-separated)</h4>
+            <h4 style="margin-bottom:6px;">Ingredients &amp; Groceries (US Imperial, one per line or comma-separated)</h4>
             <textarea id="fly-manual-groceries" class="notes-textarea"
-              placeholder="e.g., 2 ribeye steaks, 3 russet potatoes, 1 head broccoli"></textarea>
+              placeholder="e.g., 1.5 lb ribeye steaks, 2 lb russet potatoes, 12 oz broccoli florets, 3 tbsp salted butter"></textarea>
           </div>
           <div>
-            <h4 style="margin-bottom:6px;">Prep / Low-FODMAP Notes (optional)</h4>
-            <input id="fly-manual-notes" class="add-item-input" style="width:100%; border-radius:8px;" type="text"
-              placeholder="e.g., Season with garlic powder, kosher salt &amp; herb butter" />
+            <h4 style="margin-bottom:6px;">Cooking Instructions / Notes (optional, one step per line)</h4>
+            <textarea id="fly-manual-notes" class="notes-textarea" style="min-height:68px;"
+              placeholder="e.g., Season steaks with kosher salt, black pepper &amp; garlic powder; sear in butter 4 mins per side and serve with baked potatoes."></textarea>
           </div>
           <div style="display:flex; justify-content:flex-end; gap:8px;">
             <button type="submit" class="btn-primary">Save &amp; Update Groceries Now</button>
@@ -3962,8 +4278,8 @@ function closeCreateRecipeModal() {
 }
 
 function guessAisleForIngredient(rawName) {
-  const s = rawName.toLowerCase();
-  if (/(chicken|beef|steak|sirloin|ribeye|pork|turkey|shrimp|salmon|fish|sausage|bacon|meat)/.test(s)) return 'Meat & Seafood';
+  const s = String(rawName || '').toLowerCase();
+  if (/(chicken|beef|steak|sirloin|ribeye|pork|turkey|shrimp|sausage|pepperoni|bacon|meat)/.test(s)) return 'Meat & Seafood';
   if (/(butter|parmesan|pecorino|cheddar|cheese|egg)/.test(s)) return 'Dairy & Eggs (Hard Cheese & Butter)';
   if (/(potato|broccoli|spinach|carrot|lettuce|romaine|bean|pepper|lemon|lime|orange|scallion|ginger|cabbage|slaw|herb)/.test(s)) return 'Produce';
   return 'Pantry, Pasta & Grains';
@@ -3987,38 +4303,49 @@ function submitQuickManualRecipe(e) {
     .filter(Boolean)
     .map((name) => ({ aisle: guessAisleForIngredient(name), name }));
 
+  const customSteps = notes
+    ? notes.split(/\n+/).map((s) => s.trim()).filter(Boolean)
+    : ['Prep ingredients in US Imperial portions (4 servings), season with kosher salt, black pepper, and garlic powder, and cook until golden and tender.'];
+
   const id = 'user_' + Date.now().toString(36);
   const newRecipe = {
     id,
     source: 'Custom',
+    servings: 4,
+    prepTime: '15 mins',
+    cookTime: category === 'slow' ? '4–6 hrs' : '20 mins',
     imgKey,
     pace: paceLabels[category] || 'Custom',
     category,
-    time: category === 'slow' ? '15m AM · Slow Cook' : '≤45m total',
+    time: category === 'slow' ? '15m AM · Slow Cook' : '15m prep · 20m cook',
     title,
-    blurb: notes || 'Custom family dinner added on the fly — Low-FODMAP & synced to your Grocery List.',
-    nytTitle: `${title} — Family Custom Recipe`,
-    nytSearch: title,
-    repurposeBadge: 'Custom Recipe',
-    repurposeNote: notes || 'Added on the fly.',
-    swaps: [notes || 'Season with garlic powder, onion powder, scallion greens, butter, or hard cheeses (no onion/garlic cloves/spice).'],
-    ingredients: grocItems.length ? grocItems.map((g) => g.name) : ['See pantry & fridge staples'],
+    blurb: customSteps[0] || 'Custom 4-serving family dinner added on the fly — Low-FODMAP & synced to your Grocery List.',
+    sourceName: 'Family Custom Recipe (4 Servings)',
+    sourceUrl: '',
+    repurposeBadge: 'Custom · 4 Servings',
+    repurposeNote: notes || 'Custom 4-serving recipe added on the fly.',
+    nutrition: { calories: 540, protein: '36g', carbs: '42g', fat: '22g', saturatedFat: '8g', fiber: '4g', sodium: '620mg' },
+    swaps: ['Seasoned with Low-FODMAP pantry staples (garlic powder, onion powder, scallion greens, butter, or hard aged cheeses — zero onion/garlic cloves/spice).'],
+    ingredients: grocItems.length ? grocItems.map((g) => g.name) : ['4 servings — see household pantry & fridge staples'],
+    steps: customSteps,
     groceries: grocItems,
-    emerson: isBackup ? 'Easy backup option OK tonight.' : 'Family & Emerson friendly — serve components separate.',
+    emerson: isBackup ? 'Easy backup option OK tonight.' : 'Family & Emerson friendly — keep components separate on plate.',
     emersonShort: isBackup ? 'Easy Backup OK' : 'Emerson Friendly',
     emersonBackup: isBackup
   };
 
   state.userMeals[id] = newRecipe;
+  let changedWeek = null;
   if (dayVal !== 'vault') {
     const dayIdx = parseInt(dayVal, 10);
     const slots = [...getActiveSlots()];
     slots[dayIdx] = id;
     state.slots[state.week] = slots;
+    changedWeek = state.week;
   }
 
   closeCreateRecipeModal();
-  scheduleCloudPush();
+  scheduleCloudPush({ slotWeek: changedWeek, userMeals: true });
   renderAll();
   showToast(dayVal !== 'vault'
     ? `Added "${title}" to ${DAYS_OF_WEEK[parseInt(dayVal, 10)]} & updated Groceries!`
@@ -4047,9 +4374,9 @@ function submitAIRecipeOnTheFly(e) {
 
   state.feedback.unshift(item);
   closeCreateRecipeModal();
-  scheduleCloudPush(item);
+  pushFeedbackOnlyToCloud(item);
   renderAll();
-  showToast('Sent to Cloud Chef AI! New recipe & groceries will sync automatically.');
+  showToast(`Chef AI is generating "${promptText}" (~15s) — will appear automatically!`);
 }
 
 /* ---------- Share Link (Includes Swaps, Groceries, Custom Recipes, Ratings & Sync URL!) ---------- */

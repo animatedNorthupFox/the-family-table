@@ -12,8 +12,8 @@
     "2026-12-13T16:29:52.304Z": "\u2713 Applied by Chef AI (Wed \u2192 Slow-Cooker Wedding Soup)",
     "2026-12-17T01:11:01.761Z": "\u2713 Auto-Added Mac & Cheese with Chicken to Swap Vault",
     "2026-12-17T01:13:41.611Z": "\u2713 Auto-Placed Mac & Cheese on Monday of Week 2",
-    "2026-12-17T01:26:24.859Z": "\u2713 Auto-Applied by Chef AI (Added thick crust pizza for Friday night)",
-    "2026-12-17T01:28:05.870Z": "\u2713 Auto-Applied by Chef AI (Created custom Chicago-style thick-crust pizza for Week 1 Saturday)"
+    "2026-12-17T01:26:24.859Z": "\u2713 Auto-Placed Thick-Crust Pan Pizza on Week 2 Friday",
+    "2026-12-17T01:28:05.870Z": "\u2713 Auto-Placed Chicago Deep-Dish Skillet Pizza on Week 1 Saturday"
   },
   "aiOverrides": {
     "customMeals": {
@@ -187,71 +187,169 @@
         "emersonShort": "Emerson Favorite",
         "emersonBackup": false
       },
-      "custom_thick_crust_pizza": {
-        "id": "custom_thick_crust_pizza",
+      "custom_thick_crust_pan_pizza": {
+        "id": "custom_thick_crust_pan_pizza",
         "source": "Chef AI",
         "servings": 4,
-        "prepTime": "20 mins",
-        "cookTime": "25 mins",
-        "imgKey": "v_pizzas",
-        "pace": "Oven",
+        "prepTime": "15 mins",
+        "cookTime": "20 mins",
+        "imgKey": "v_deep_dish_pizza",
+        "pace": "Oven \u00b7 \u226445m",
         "category": "oven",
-        "time": "20m prep \u00b7 25m cook",
-        "title": "Emerson's Thick-Crust Chicago-Style Deep-Dish Pizza",
-        "blurb": "A buttery, golden low-FODMAP thick-crust deep-dish pizza loaded with mozzarella, aged sharp cheddar, and savory pepperoni\u2014completely free of onions, garlic cloves, and canned tomato sauces!",
+        "time": "15m prep \u00b7 20m cook",
+        "title": "Crispy-Edge Aged-Cheddar & Parmesan Thick-Crust Pan Pizza",
+        "blurb": "Detroit/Sicilian-style golden thick-crust pan pizza baked in olive oil and butter with lacy caramelized aged white & yellow sharp cheddar frico edges, a light savory tomato-paste oregano glaze, and crispy cupped pepperoni.",
         "sourceName": "Chef AI Original (Low-FODMAP)",
         "sourceUrl": "",
         "repurposeBadge": "Chef AI \u00b7 4 Servings",
-        "repurposeNote": "Created for Saturday night Week 1 Chicago-style pizza request",
+        "repurposeNote": "Tucking shredded aged sharp cheddar right against the oiled baking pan walls creates crispy, lacy cheese edges without a gram of mozzarella.",
         "nutrition": {
-          "calories": 640,
-          "protein": "28g",
-          "carbs": "65g",
-          "fat": "30g",
-          "saturatedFat": "12g",
+          "calories": 610,
+          "protein": "27g",
+          "carbs": "58g",
+          "fat": "29g",
+          "saturatedFat": "13g",
           "fiber": "3g",
-          "sodium": "720mg"
+          "sodium": "740mg"
         },
         "ingredients": [
-          "1 pre-made low-FODMAP thick pizza dough or 2 thick pre-baked crusts",
-          "2 tbsp tomato paste",
+          "1 lb refrigerated pizza dough ball (regular or gluten-free), brought to room temperature for 20 minutes",
+          "2 tbsp extra-virgin olive oil, divided",
           "2 tbsp salted butter, melted",
-          "1 tbsp olive oil",
-          "0.5 tsp garlic powder",
-          "0.5 tsp dried oregano",
-          "3 cups (12 oz) shredded low-moisture mozzarella cheese",
-          "1 cup shredded aged sharp cheddar cheese",
-          "5 oz sliced pepperoni"
+          "2 tbsp tomato paste (weekly Low-FODMAP allowance)",
+          "2 tbsp warm water",
+          "1/2 tsp garlic powder",
+          "1/2 tsp onion powder",
+          "3/4 tsp dried oregano",
+          "2 cups (8 oz) shredded aged white sharp cheddar cheese",
+          "1 cup (4 oz) shredded aged yellow sharp cheddar cheese",
+          "1/2 cup (1.5 oz) finely grated Parmesan cheese",
+          "4 oz sliced pepperoni (optional \u2014 keep half plain cheese for Emerson if preferred)"
         ],
         "steps": [
-          "Preheat your oven to 425\u00b0F (220\u00b0C) and lightly grease a 9-inch deep-dish round cake pan or cast-iron skillet with olive oil.",
-          "Press the thick pizza dough evenly into the bottom and up the sides of the prepared pan.",
-          "In a small bowl, whisk together the tomato paste, melted salted butter, olive oil, garlic powder, and dried oregano to create a rich, savory low-FODMAP sauce.",
-          "Spread the seasoned tomato paste mixture evenly across the base of the dough.",
-          "Layer the shredded mozzarella and aged sharp cheddar cheeses directly over the sauce.",
-          "Arrange the pepperoni slices in an even layer across the top of the cheese.",
-          "Bake in the preheated oven for 20 to 25 minutes until the deep-dish crust is golden-brown and crispy and the cheese is bubbling and melted. Slice into 4 portions and serve hot!"
+          "Position an oven rack on the lowest rung and preheat oven to 450\u00b0F.",
+          "Coat the bottom and corners of a 9x13-inch metal baking pan with 1 1/2 tbsp olive oil and 1 tbsp melted salted butter.",
+          "Stretch and press the room-temperature pizza dough evenly to the edges of the pan (if it springs back, let it rest 5 minutes and press again into the corners).",
+          "Whisk together the tomato paste, 2 tbsp warm water, remaining 1/2 tbsp olive oil, remaining 1 tbsp melted butter, garlic powder, onion powder, and dried oregano until smooth.",
+          "Scatter the shredded aged white cheddar and aged yellow cheddar evenly over the dough all the way against the metal walls of the pan so the edges caramelize into a crispy cheese crust.",
+          "Spoon small dollops of the seasoned tomato-paste glaze over the cheese, sprinkle with finely grated Parmesan, and arrange pepperoni slices on top.",
+          "Bake on the bottom rack at 450\u00b0F for 18 to 20 minutes until the bottom crust is crisp and golden and the cheese edges are bubbly and caramelized. Rest 3 minutes, loosen edges with a spatula, slice into 8 thick squares (4 servings), and serve!"
         ],
         "swaps": [
-          "Add green bell peppers or cooked ground turkey as desired.",
-          "Use certified gluten-free thick pizza crust if needed."
+          "100% hard aged cheeses & butter only (aged white cheddar, aged yellow cheddar, Parmesan, and salted butter \u2014 zero mozzarella).",
+          "Uses just 2 tbsp tomato paste whisked with melted butter, olive oil, garlic powder, onion powder, and oregano \u2014 zero canned marinara, zero onion/garlic cloves, zero spice."
         ],
         "groceries": [
           {
             "aisle": "Pantry, Pasta & Grains",
-            "name": "Thick pizza dough or crust"
+            "name": "Refrigerated pizza dough (1 lb ball)"
           },
           {
             "aisle": "Pantry, Pasta & Grains",
-            "name": "Tomato paste"
+            "name": "Tomato paste (small can/tube)"
           },
           {
             "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
-            "name": "Mozzarella cheese (12 oz)"
+            "name": "Aged white sharp cheddar cheese (8 oz)"
           },
           {
             "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
-            "name": "Aged sharp cheddar cheese (4 oz)"
+            "name": "Aged yellow sharp cheddar cheese (4 oz)"
+          },
+          {
+            "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
+            "name": "Parmesan cheese (grated)"
+          },
+          {
+            "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
+            "name": "Salted butter"
+          },
+          {
+            "aisle": "Meat & Seafood",
+            "name": "Sliced pepperoni (4 oz)"
+          }
+        ],
+        "emerson": "Friday pizza night home run! Easy to leave half plain cheese and half pepperoni so Emerson gets his exact slice.",
+        "emersonShort": "Emerson Favorite",
+        "emersonBackup": false
+      },
+      "custom_chicago_deep_dish_pizza": {
+        "id": "custom_chicago_deep_dish_pizza",
+        "source": "Chef AI",
+        "servings": 4,
+        "prepTime": "20 mins",
+        "cookTime": "25 mins",
+        "imgKey": "v_deep_dish_pizza",
+        "pace": "Oven \u00b7 \u226445m",
+        "category": "oven",
+        "time": "20m prep \u00b7 25m cook",
+        "title": "Buttery Cast-Iron Chicago-Style Deep-Dish Skillet Pizza",
+        "blurb": "A golden, cornmeal-kissed butter crust pressed up the sides of a 10-inch cast-iron skillet, layered Chicago-style with aged white & yellow sharp cheddar, Pecorino-Parmesan, and crispy pepperoni.",
+        "sourceName": "Chef AI Original (Low-FODMAP)",
+        "sourceUrl": "",
+        "repurposeBadge": "Chef AI \u00b7 4 Servings",
+        "repurposeNote": "Pressing dough into a buttered, cornmeal-dusted 10-inch cast-iron skillet gives authentic Chicago bakery crunch in 25 minutes.",
+        "nutrition": {
+          "calories": 645,
+          "protein": "29g",
+          "carbs": "60g",
+          "fat": "32g",
+          "saturatedFat": "15g",
+          "fiber": "3g",
+          "sodium": "760mg"
+        },
+        "ingredients": [
+          "1 lb refrigerated pizza dough ball (or 1 1/4 lb thick dough), room temperature",
+          "3 tbsp salted butter, softened/melted and divided",
+          "2 tbsp yellow cornmeal (for classic crunchy Chicago skillet crust)",
+          "1 tbsp extra-virgin olive oil",
+          "2 tbsp tomato paste",
+          "2 tbsp low-FODMAP chicken broth or warm water",
+          "1/2 tsp garlic powder",
+          "1/2 tsp onion powder",
+          "3/4 tsp dried oregano",
+          "2 cups (8 oz) shredded aged white sharp cheddar cheese",
+          "1 cup (4 oz) shredded aged yellow sharp cheddar cheese",
+          "1/2 cup (1.5 oz) finely grated Parmesan or Pecorino Romano cheese",
+          "5 oz sliced pepperoni (or cooked mild Italian-herb ground pork)"
+        ],
+        "steps": [
+          "Preheat oven to 425\u00b0F with a rack in the lower-middle position.",
+          "Brush the bottom and 1 1/2 inches up the sides of a 10-inch cast-iron skillet generously with 2 tbsp softened salted butter, then sprinkle evenly with the 2 tbsp yellow cornmeal.",
+          "Press the pizza dough into the bottom and 1 1/2 inches up the sides of the buttered cast-iron skillet to form a sturdy deep-dish shell.",
+          "Layer the shredded aged white cheddar and aged yellow cheddar directly across the bottom of the dough shell (classic reverse Chicago layering keeps the crust crisp!).",
+          "Whisk together the tomato paste, 2 tbsp broth or water, 1 tbsp melted salted butter, 1 tbsp olive oil, garlic powder, onion powder, and dried oregano until smooth, then dot and swirl lightly over the cheese.",
+          "Top evenly with the sliced pepperoni and sprinkle with the finely grated Parmesan or Pecorino Romano.",
+          "Bake at 425\u00b0F for 23 to 25 minutes until the deep-dish cornmeal-butter crust is rich golden brown and the cheese center is bubbling. Cool in the skillet for 5 minutes before lifting out 4 hearty deep-dish slices!"
+        ],
+        "swaps": [
+          "Strictly Low-FODMAP hard aged cheeses & salted butter only \u2014 zero mozzarella, zero ricotta, zero fresh garlic/onion.",
+          "Minimal tomato rule respected: uses just 2 tbsp tomato paste emulsified with butter, olive oil, and oregano instead of heavy crushed tomato sauce."
+        ],
+        "groceries": [
+          {
+            "aisle": "Pantry, Pasta & Grains",
+            "name": "Refrigerated pizza dough (1 lb ball)"
+          },
+          {
+            "aisle": "Pantry, Pasta & Grains",
+            "name": "Yellow cornmeal"
+          },
+          {
+            "aisle": "Pantry, Pasta & Grains",
+            "name": "Tomato paste (small can/tube)"
+          },
+          {
+            "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
+            "name": "Aged white sharp cheddar cheese (8 oz)"
+          },
+          {
+            "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
+            "name": "Aged yellow sharp cheddar cheese (4 oz)"
+          },
+          {
+            "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
+            "name": "Parmesan or Pecorino Romano cheese"
           },
           {
             "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
@@ -262,13 +360,13 @@
             "name": "Sliced pepperoni (5 oz)"
           }
         ],
-        "emerson": "A comforting Chicago-style deep-dish pizza favorite tailored safely for Emerson without garlic cloves or onion.",
+        "emerson": "Pizza lover\u2019s dream! Crispy buttery deep-dish crust with mild aged cheeses and pepperoni \u2014 zero hidden onions, veggies, or spice.",
         "emersonShort": "Emerson Favorite",
         "emersonBackup": false
       }
     },
     "customWeeks": {},
-    "chefBanner": "Added Emerson's thick-crust Chicago-style pizza to Saturday of Week 1!"
+    "chefBanner": "Added Thick-Crust Pan Pizza to Week 2 Friday & Chicago-Style Deep-Dish Skillet Pizza to Week 1 Saturday (100% hard-cheese Low-FODMAP, 4 servings)!"
   },
   "lastWatcherRun": "2026-12-17T01:28:22.866520+00:00"
 }
