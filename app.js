@@ -125,15 +125,15 @@ const BASE_RECIPES = {
       },
       {
         "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
-        "name": "Parmesan cheese wedge"
+        "name": "Parmesan cheese (2 oz / 1/2 cup grated)"
       },
       {
         "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
-        "name": "Salted butter (1 stick)"
+        "name": "Salted butter (8 tbsp / 1 stick)"
       },
       {
         "aisle": "Pantry, Pasta & Grains",
-        "name": "Low-FODMAP chicken broth (1 carton)"
+        "name": "Low-FODMAP chicken broth (8 oz / 1 cup)"
       }
     ],
     "emerson": "Huge family favorite — crispy roast chicken, buttery mashed potatoes, and sweet roasted carrots plated in 100% separate sections.",
@@ -288,15 +288,19 @@ const BASE_RECIPES = {
       },
       {
         "aisle": "Produce",
-        "name": "Carrots (for shredding — check staples)"
+        "name": "Carrots (2 medium — check staples)"
       },
       {
         "aisle": "Produce",
-        "name": "Scallions (green tops)"
+        "name": "Scallions, green tops only (1 bunch)"
       },
       {
         "aisle": "Pantry, Pasta & Grains",
-        "name": "Crispy rice noodles + sliced almonds"
+        "name": "Crispy chow mein / rice noodles (1 cup)"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Sliced toasted almonds (1/2 cup)"
       }
     ],
     "emerson": "Easy Backup Night: Serve Emerson a deconstructed plate of shredded chicken, carrot sticks, and crunchy noodles/chips, or an aged-cheddar quesadilla.",
@@ -367,19 +371,23 @@ const BASE_RECIPES = {
       },
       {
         "aisle": "Produce",
-        "name": "Oranges (2) & Limes (2)"
+        "name": "Oranges (2)"
       },
       {
         "aisle": "Produce",
-        "name": "Green bell peppers (2)"
+        "name": "Limes (2)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Green bell peppers (2 medium)"
       },
       {
         "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
-        "name": "Aged sharp cheddar (8 oz)"
+        "name": "Aged sharp cheddar cheese (8 oz)"
       },
       {
         "aisle": "Pantry, Pasta & Grains",
-        "name": "Corn tortillas (1 pack)"
+        "name": "Corn tortillas, 6-inch (12-count pack)"
       }
     ],
     "emerson": "Taco night hit! Emerson builds his own plate with separate warm corn tortillas, crispy mild pork, shredded aged cheddar, and crisp lettuce.",
@@ -452,11 +460,11 @@ const BASE_RECIPES = {
       },
       {
         "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
-        "name": "Pecorino Romano & Parmesan (~1 cup grated)"
+        "name": "Parmesan / Pecorino Romano cheese (3.5 oz / 1 cup grated)"
       },
       {
         "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
-        "name": "Unsalted butter"
+        "name": "Unsalted butter (3 tbsp)"
       },
       {
         "aisle": "Pantry, Pasta & Grains",
@@ -604,31 +612,35 @@ const BASE_RECIPES = {
     "groceries": [
       {
         "aisle": "Meat & Seafood",
-        "name": "Ground turkey, 93/7 lean (1.5 lb)"
+        "name": "Lean ground turkey, 93/7 (1.5 lb)"
       },
       {
         "aisle": "Produce",
-        "name": "Baby potatoes (1.5 lb)"
+        "name": "Baby Yukon Gold potatoes (1.5 lb)"
       },
       {
         "aisle": "Produce",
-        "name": "Broccoli (1 large head — check staples)"
+        "name": "Broccoli (1 large head, ~1 lb — check staples)"
       },
       {
         "aisle": "Produce",
-        "name": "Fresh flat-leaf parsley (optional)"
+        "name": "Fresh flat-leaf parsley (1 small bunch, optional)"
       },
       {
         "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
-        "name": "Parmesan cheese & 1 egg"
+        "name": "Parmesan cheese (2 oz / 1/2 cup grated)"
+      },
+      {
+        "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
+        "name": "Large eggs (1)"
       },
       {
         "aisle": "Pantry, Pasta & Grains",
-        "name": "Tomato paste — small tube (1.5 tbsp)"
+        "name": "Panko breadcrumbs, GF or regular (1/3 cup)"
       },
       {
         "aisle": "Pantry, Pasta & Grains",
-        "name": "Panko breadcrumbs, GF or regular (⅓ cup)"
+        "name": "Tomato paste (1.5 tbsp — small tube)"
       }
     ],
     "emerson": "Saturday comfort classic with 100% separate components on the plate: tender Parmesan meatballs, crispy roasted potatoes, and broccoli.",
@@ -702,11 +714,11 @@ const BASE_RECIPES = {
       },
       {
         "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
-        "name": "Salted butter (1 stick)"
+        "name": "Salted butter (8 tbsp / 1 stick)"
       },
       {
         "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
-        "name": "Parmesan cheese wedge (for grating)"
+        "name": "Parmesan cheese (2 oz / 1/2 cup grated)"
       },
       {
         "aisle": "Pantry, Pasta & Grains",
@@ -775,7 +787,7 @@ const BASE_RECIPES = {
     "groceries": [
       {
         "aisle": "Meat & Seafood",
-        "name": "Lean ground beef, 90/10 or 85/15 (1.5 lb)"
+        "name": "Lean ground beef, 90/10 (1.5 lb)"
       },
       {
         "aisle": "Produce",
@@ -783,7 +795,7 @@ const BASE_RECIPES = {
       },
       {
         "aisle": "Produce",
-        "name": "Scallions (1 bunch — green tops only)"
+        "name": "Scallions, green tops only (1 bunch)"
       },
       {
         "aisle": "Produce",
@@ -795,7 +807,11 @@ const BASE_RECIPES = {
       },
       {
         "aisle": "Pantry, Pasta & Grains",
-        "name": "Reduced-sodium soy sauce (or GF tamari), toasted sesame oil & sesame seeds"
+        "name": "Low-sodium soy sauce or GF tamari (1/3 cup)"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Toasted sesame seeds (1 tbsp)"
       }
     ],
     "emerson": "Loves Chinese food! Plate the mild sweet-savory beef, plain white rice, and steamed broccoli completely separate side-by-side.",
@@ -865,19 +881,23 @@ const BASE_RECIPES = {
     "groceries": [
       {
         "aisle": "Produce",
-        "name": "Carrots (2 medium, for julienning — check staples)"
+        "name": "Carrots (2 medium — check staples)"
       },
       {
         "aisle": "Produce",
-        "name": "Romaine lettuce hearts (1 pack — check staples)"
+        "name": "Romaine lettuce hearts (2 heads — check staples)"
       },
       {
         "aisle": "Produce",
-        "name": "Scallions (green tops only)"
+        "name": "Scallions, green tops only (1 bunch)"
       },
       {
         "aisle": "Pantry, Pasta & Grains",
-        "name": "Pure maple syrup & unseasoned rice vinegar (check pantry)"
+        "name": "Pure maple syrup (2 tbsp — check pantry)"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Unseasoned rice vinegar (1 tbsp — check pantry)"
       }
     ],
     "emerson": "Easy Backup Night: Serve plain warmed sliced pork + white rice + carrot sticks separately, or swap in chicken nuggets / hot dog.",
@@ -946,7 +966,7 @@ const BASE_RECIPES = {
     "groceries": [
       {
         "aisle": "Meat & Seafood",
-        "name": "Lean ground beef, 90/10 or 85/15 (2.25 lb — feeds Wed + Fri)"
+        "name": "Lean ground beef, 90/10 (2.25 lb — feeds Wed + Fri)"
       },
       {
         "aisle": "Produce",
@@ -958,27 +978,27 @@ const BASE_RECIPES = {
       },
       {
         "aisle": "Produce",
-        "name": "Scallions (1 bunch — green tops only)"
+        "name": "Scallions, green tops only (1 bunch)"
       },
       {
         "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
-        "name": "Aged sharp cheddar block, 8 oz (shred half tonight, save half for Fri)"
+        "name": "Aged sharp cheddar cheese (4 oz)"
       },
       {
         "aisle": "Pantry, Pasta & Grains",
-        "name": "Tomato paste — small tube (2 tbsp)"
+        "name": "Low-FODMAP beef broth (32 oz / 1 carton)"
       },
       {
         "aisle": "Pantry, Pasta & Grains",
-        "name": "Low-FODMAP beef broth, onion/garlic-free (1 carton, 32 oz)"
-      },
-      {
-        "aisle": "Pantry, Pasta & Grains",
-        "name": "Masa harina or cornstarch + sweet paprika, mild smoked paprika, cumin & cocoa powder"
+        "name": "Tomato paste (2 tbsp — small tube)"
       },
       {
         "aisle": "Pantry, Pasta & Grains",
         "name": "Corn tortilla chips (1 bag)"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Masa harina or cornstarch (2 tbsp)"
       }
     ],
     "emerson": "Emerson specifically loves mild, non-spicy chili! Serve warm in a bowl with shredded aged cheddar and crunchy corn tortilla chips on the side.",
@@ -1054,11 +1074,11 @@ const BASE_RECIPES = {
       },
       {
         "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
-        "name": "Unsalted butter (1 stick)"
+        "name": "Unsalted butter (5 tbsp)"
       },
       {
         "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
-        "name": "Parmesan cheese wedge (for grating)"
+        "name": "Parmesan cheese (2 oz / 1/2 cup grated)"
       },
       {
         "aisle": "Pantry, Pasta & Grains",
@@ -1066,7 +1086,7 @@ const BASE_RECIPES = {
       },
       {
         "aisle": "Pantry, Pasta & Grains",
-        "name": "Low-FODMAP chicken broth, onion/garlic-free (1 carton)"
+        "name": "Low-FODMAP chicken broth (8 oz / 1 cup)"
       },
       {
         "aisle": "Pantry, Pasta & Grains",
@@ -1135,23 +1155,27 @@ const BASE_RECIPES = {
     "groceries": [
       {
         "aisle": "Produce",
-        "name": "Russet baking potatoes (4 large, ~9–10 oz each)"
+        "name": "Russet potatoes (4 large, ~2.25 lb)"
       },
       {
         "aisle": "Produce",
-        "name": "Romaine lettuce heart & 1 carrot (for side salad — check staples)"
+        "name": "Romaine lettuce (1 head — check staples)"
       },
       {
         "aisle": "Produce",
-        "name": "Scallions (green tops only — check from Wed)"
+        "name": "Carrots (1 medium — check staples)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Scallions, green tops only (1/2 bunch)"
       },
       {
         "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
-        "name": "Aged sharp cheddar (5 oz — use second half of Wed block or grab extra)"
+        "name": "Aged sharp cheddar cheese (5 oz)"
       },
       {
         "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
-        "name": "Salted butter (check staples)"
+        "name": "Salted butter (3 tbsp)"
       }
     ],
     "emerson": "Flexible Friday Night: Serve a plain butter-and-melted-cheddar baked potato with warm mild chili in a side cup, OR Friday backup pizza / hot dog.",
@@ -1311,11 +1335,19 @@ const BASE_RECIPES = {
       },
       {
         "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
-        "name": "Parmesan cheese wedge, salted butter & 2 eggs"
+        "name": "Parmesan cheese (3 oz / 3/4 cup grated)"
+      },
+      {
+        "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
+        "name": "Salted butter (3 tbsp)"
+      },
+      {
+        "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
+        "name": "Large eggs (2)"
       },
       {
         "aisle": "Pantry, Pasta & Grains",
-        "name": "Panko breadcrumbs, gluten-free or regular (1 1/4 cups)"
+        "name": "Panko breadcrumbs, GF or regular (1 1/4 cups)"
       }
     ],
     "emerson": "Ultimate family win — homemade crunchy Parmesan chicken tenders and sweet roasted carrot fries plated side-by-side with zero backup needed.",
@@ -1377,19 +1409,27 @@ const BASE_RECIPES = {
     "groceries": [
       {
         "aisle": "Meat & Seafood",
-        "name": "93/7 Lean ground turkey (1.5 lb)"
+        "name": "Lean ground turkey, 93/7 (1.5 lb)"
       },
       {
         "aisle": "Produce",
-        "name": "Fresh green beans (12 oz — check house staples)"
+        "name": "Fresh green beans (12 oz — check staples)"
       },
       {
         "aisle": "Produce",
-        "name": "Scallions (1 bunch, green tops only) & fresh ginger"
+        "name": "Scallions, green tops only (1 bunch)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Fresh ginger root (1 small knob)"
       },
       {
         "aisle": "Pantry, Pasta & Grains",
-        "name": "Jasmine rice (1 1/2 cups dry) & toasted sesame seeds"
+        "name": "Jasmine white rice (1 1/2 cups dry)"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Toasted sesame seeds (1 tbsp)"
       }
     ],
     "emerson": "Sweet-savory takeout-style glaze! Plate the teriyaki turkey, plain fluffy white rice, and crisp green beans in three separate sections on Emerson’s plate.",
@@ -1458,11 +1498,15 @@ const BASE_RECIPES = {
       },
       {
         "aisle": "Produce",
-        "name": "Fresh broccoli crowns (12 oz — check house staples) & fresh parsley"
+        "name": "Broccoli (12 oz crowns — check staples)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Fresh flat-leaf parsley (1 small bunch)"
       },
       {
         "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
-        "name": "Salted butter (1 stick)"
+        "name": "Salted butter (4 tbsp / 1/2 stick)"
       }
     ],
     "emerson": "Steakhouse favorite with three 100% separate components on the plate: tender buttery sirloin bites, crispy golden diced potatoes, and steamed broccoli.",
@@ -1531,15 +1575,27 @@ const BASE_RECIPES = {
       },
       {
         "aisle": "Produce",
-        "name": "Carrots (3 medium) & scallions (green tops only)"
+        "name": "Carrots (3 medium — check staples)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Scallions, green tops only (1 bunch)"
       },
       {
         "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
-        "name": "Aged sharp cheddar block (6 oz) & salted butter"
+        "name": "Aged sharp cheddar cheese (6 oz)"
+      },
+      {
+        "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
+        "name": "Salted butter (3 tbsp)"
       },
       {
         "aisle": "Pantry, Pasta & Grains",
-        "name": "Low-FODMAP chicken broth (1 carton, 32 oz)"
+        "name": "Low-FODMAP chicken broth (32 oz / 1 carton)"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Cornstarch (2 tbsp)"
       }
     ],
     "emerson": "Emerson loves cozy, non-spicy soups! Serve a warm bowl of mild chicken-and-potato chowder topped with extra shredded sharp cheddar (skip the scallion greens on his bowl).",
@@ -1605,15 +1661,27 @@ const BASE_RECIPES = {
       },
       {
         "aisle": "Produce",
-        "name": "Green cabbage (small head or slaw bag), carrots & romaine lettuce"
+        "name": "Shredded green cabbage or slaw mix (14 oz bag)"
       },
       {
         "aisle": "Produce",
-        "name": "Scallions (1 bunch, green tops only) & fresh ginger"
+        "name": "Carrots (2 medium — check staples)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Romaine lettuce (1 head — check staples)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Scallions, green tops only (1 bunch)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Fresh ginger root (1 small knob)"
       },
       {
         "aisle": "Pantry, Pasta & Grains",
-        "name": "Jasmine rice (1 1/2 cups dry)"
+        "name": "Jasmine white rice (1 1/2 cups dry)"
       }
     ],
     "emerson": "Scoop out a portion of savory ginger-soy crispy pork before adding the cabbage slaw to serve alongside plain white rice and carrot sticks, or treat as an easy backup night (chicken nuggets or hot dog).",
@@ -1673,20 +1741,32 @@ const BASE_RECIPES = {
     ],
     "groceries": [
       {
-        "aisle": "Pantry, Pasta & Grains",
-        "name": "6-inch Corn tortillas (1 pack, at least 8 tortillas)"
-      },
-      {
-        "aisle": "Pantry, Pasta & Grains",
-        "name": "Tomato paste — small tube (2 tbsp)"
-      },
-      {
-        "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
-        "name": "Aged sharp cheddar block (8 oz) & Parmesan wedge"
+        "aisle": "Produce",
+        "name": "Fresh baby spinach (5 oz bag — check staples)"
       },
       {
         "aisle": "Produce",
-        "name": "Baby spinach, romaine lettuce & 1 lemon (check house staples)"
+        "name": "Romaine lettuce (1 head — check staples)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Lemon (1)"
+      },
+      {
+        "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
+        "name": "Aged sharp cheddar cheese (8 oz)"
+      },
+      {
+        "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
+        "name": "Parmesan cheese (2 oz / 1/2 cup grated)"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Corn tortillas, 6-inch (8-count pack)"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Tomato paste (2 tbsp — small tube)"
       }
     ],
     "emerson": "Pizza night win! Emerson gets his own crispy personal plain-cheese tortilla bar pizza cut into easy squares with zero greens mixed in.",
@@ -1748,23 +1828,35 @@ const BASE_RECIPES = {
     "groceries": [
       {
         "aisle": "Meat & Seafood",
-        "name": "Lean ground turkey or 90/10 ground beef (1.25 lb, for mini meatballs)"
+        "name": "Lean ground turkey (1.25 lb, for mini meatballs)"
       },
       {
         "aisle": "Produce",
-        "name": "Carrots (3 medium) & baby spinach (1 bag — check house staples)"
+        "name": "Carrots (3 medium — check staples)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Fresh baby spinach (5 oz bag — check staples)"
       },
       {
         "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
-        "name": "Parmesan cheese wedge & 1 egg"
+        "name": "Parmesan cheese (2.5 oz / 3/4 cup grated)"
+      },
+      {
+        "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
+        "name": "Large eggs (1)"
       },
       {
         "aisle": "Pantry, Pasta & Grains",
-        "name": "Low-FODMAP chicken broth (2 cartons, 48 oz total)"
+        "name": "Low-FODMAP chicken broth (48 oz / 6 cups)"
       },
       {
         "aisle": "Pantry, Pasta & Grains",
-        "name": "Small soup pasta (acini di pepe, ditalini, or GF) & plain breadcrumbs"
+        "name": "Small soup pasta, acini di pepe or ditalini (3/4 cup)"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Panko breadcrumbs, GF or regular (1/3 cup)"
       }
     ],
     "emerson": "Emerson loves non-spicy soups and pasta! Ladle mini Parmesan meatballs, tender carrots, golden broth, and tiny pasta pearls into his bowl before stirring the spinach into the main pot.",
@@ -1841,7 +1933,7 @@ const BASE_RECIPES = {
       },
       {
         "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
-        "name": "Salted butter"
+        "name": "Salted butter (2 tbsp)"
       },
       {
         "aisle": "Pantry, Pasta & Grains",
@@ -1911,23 +2003,31 @@ const BASE_RECIPES = {
       },
       {
         "aisle": "Produce",
-        "name": "Broccoli (1 large head — check staples)"
+        "name": "Broccoli (1 large head, ~12 oz — check staples)"
       },
       {
         "aisle": "Produce",
-        "name": "Scallions (2 bunches, green tops only)"
+        "name": "Scallions, green tops only (2 bunches)"
       },
       {
         "aisle": "Produce",
-        "name": "Fresh ginger root"
+        "name": "Fresh ginger root (1 small knob)"
       },
       {
         "aisle": "Pantry, Pasta & Grains",
-        "name": "Jasmine rice (1 1/2 cups dry)"
+        "name": "Jasmine white rice (1 1/2 cups dry)"
       },
       {
         "aisle": "Pantry, Pasta & Grains",
-        "name": "Cornstarch, low-sodium soy sauce & light brown sugar"
+        "name": "Cornstarch (5 tbsp)"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Low-sodium soy sauce or GF tamari (1/3 cup)"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Light brown sugar (3 tbsp)"
       }
     ],
     "emerson": "Huge Chinese-takeout favorite! Sweet-savory mild crispy steak served side-by-side with plain steamed jasmine rice and broccoli (pull Emerson’s beef before tossing in scallion greens if preferred).",
@@ -1992,15 +2092,23 @@ const BASE_RECIPES = {
       },
       {
         "aisle": "Produce",
-        "name": "Fresh baby spinach (1 bag — check staples)"
+        "name": "Lemons (2)"
       },
       {
         "aisle": "Produce",
-        "name": "Lemons (2) & fresh flat-leaf parsley"
+        "name": "Fresh baby spinach (4 oz — check staples)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Fresh flat-leaf parsley (1 small bunch)"
       },
       {
         "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
-        "name": "Salted butter & Parmesan wedge"
+        "name": "Salted butter (4 tbsp / 1/2 stick)"
+      },
+      {
+        "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
+        "name": "Parmesan cheese (2 oz / 2/3 cup grated)"
       },
       {
         "aisle": "Pantry, Pasta & Grains",
@@ -2008,7 +2116,7 @@ const BASE_RECIPES = {
       },
       {
         "aisle": "Pantry, Pasta & Grains",
-        "name": "Low-FODMAP chicken broth"
+        "name": "Low-FODMAP chicken broth (4 oz / 1/2 cup)"
       }
     ],
     "emerson": "Pasta night option with built-in flexibility: set aside a bowl of plain buttered Parmesan linguine before adding the spinach and shrimp, and pair with quick pan-seared chicken tenders or nuggets if Emerson skips shrimp.",
@@ -2078,19 +2186,27 @@ const BASE_RECIPES = {
       },
       {
         "aisle": "Produce",
-        "name": "Fresh green beans (12 oz)"
+        "name": "Fresh green beans (12 oz — check staples)"
       },
       {
         "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
-        "name": "Salted butter"
+        "name": "Salted butter (2 tbsp)"
       },
       {
         "aisle": "Pantry, Pasta & Grains",
-        "name": "Pure maple syrup, Dijon mustard & apple cider vinegar"
+        "name": "Pure maple syrup (1/3 cup)"
       },
       {
         "aisle": "Pantry, Pasta & Grains",
-        "name": "Mild smoked paprika & cornstarch"
+        "name": "Dijon mustard (3 tbsp)"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Apple cider vinegar (1.5 tbsp)"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Cornstarch (2 tsp)"
       }
     ],
     "emerson": "Comfort-food plate with 100% separate components: mild sweet-savory pulled chicken, crispy oven potato wedges, and green beans (optional burger bun or warm corn tortillas on the side).",
@@ -2150,7 +2266,7 @@ const BASE_RECIPES = {
     "groceries": [
       {
         "aisle": "Meat & Seafood",
-        "name": "4 Thick center-cut pork chops (~2 lb total)"
+        "name": "Thick center-cut pork chops (4 chops, ~2 lb)"
       },
       {
         "aisle": "Produce",
@@ -2158,19 +2274,23 @@ const BASE_RECIPES = {
       },
       {
         "aisle": "Produce",
-        "name": "Carrots (1 lb — check house staples)"
+        "name": "Carrots (1 lb — check staples)"
       },
       {
         "aisle": "Produce",
-        "name": "Fresh rosemary & thyme sprigs (or use dried)"
+        "name": "Fresh rosemary & thyme sprigs (1 small pack, or use dried)"
       },
       {
         "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
-        "name": "Salted butter (1 stick) & Parmesan"
+        "name": "Salted butter (6 tbsp / 3/4 stick)"
+      },
+      {
+        "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
+        "name": "Parmesan cheese (1.5 oz / 1/3 cup grated)"
       },
       {
         "aisle": "Pantry, Pasta & Grains",
-        "name": "Low-FODMAP chicken broth"
+        "name": "Low-FODMAP chicken broth (4 oz / 1/2 cup)"
       }
     ],
     "emerson": "Classic meat-and-potatoes winner! Juicy pan-seared pork chop, creamy butter-broth mashed potatoes, and sweet carrots served 100% separate on the plate.",
@@ -2232,7 +2352,7 @@ const BASE_RECIPES = {
     "groceries": [
       {
         "aisle": "Meat & Seafood",
-        "name": "93/7 Ground turkey (1.5 lb)"
+        "name": "Lean ground turkey, 93/7 (1.5 lb)"
       },
       {
         "aisle": "Produce",
@@ -2240,19 +2360,27 @@ const BASE_RECIPES = {
       },
       {
         "aisle": "Produce",
-        "name": "Limes (2) & optional scallion greens"
+        "name": "Limes (2)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Scallions, green tops only (1/2 bunch, optional)"
       },
       {
         "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
-        "name": "Aged sharp cheddar (8 oz block)"
+        "name": "Aged sharp cheddar cheese (6 oz)"
       },
       {
         "aisle": "Pantry, Pasta & Grains",
-        "name": "Corn tortillas (12-count pack)"
+        "name": "Corn tortillas, 6-inch (12-count pack)"
       },
       {
         "aisle": "Pantry, Pasta & Grains",
-        "name": "Tomato paste — small tube (1.5 tbsp) & low-FODMAP chicken broth"
+        "name": "Tomato paste (1.5 tbsp — small tube)"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Low-FODMAP chicken broth (4 oz / 1/2 cup)"
       }
     ],
     "emerson": "Taco night automatic win! Emerson builds his own crispy corn tacos from separate bowls of mild seasoned turkey, shredded aged cheddar, and crisp romaine.",
@@ -2314,27 +2442,35 @@ const BASE_RECIPES = {
     "groceries": [
       {
         "aisle": "Meat & Seafood",
-        "name": "Boneless, skinless chicken breasts or thighs (1.5 lb)"
+        "name": "Boneless, skinless chicken breasts (1.5 lb)"
       },
       {
         "aisle": "Produce",
-        "name": "Carrots (1 lb — check house staples)"
+        "name": "Carrots (12 oz / 4 medium — check staples)"
       },
       {
         "aisle": "Produce",
-        "name": "Lemon (1) & scallions (green tops only)"
+        "name": "Lemon (1)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Scallions, green tops only (1 bunch)"
       },
       {
         "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
-        "name": "Parmesan wedge (with rind) & salted butter"
+        "name": "Parmesan cheese (2 oz wedge + rind)"
+      },
+      {
+        "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
+        "name": "Salted butter (2 tbsp)"
       },
       {
         "aisle": "Pantry, Pasta & Grains",
-        "name": "Low-FODMAP chicken broth (2 cartons, 7 cups)"
+        "name": "Low-FODMAP chicken broth (56 oz / 7 cups)"
       },
       {
         "aisle": "Pantry, Pasta & Grains",
-        "name": "Jasmine rice (3/4 cup dry)"
+        "name": "Jasmine white rice (3/4 cup dry)"
       }
     ],
     "emerson": "Emerson loves cozy non-spicy soups! Mild golden chicken-and-rice broth with tender shredded chicken and carrots — serve scallion greens on the side and add extra grated Parmesan on top.",
@@ -2394,7 +2530,7 @@ const BASE_RECIPES = {
     "groceries": [
       {
         "aisle": "Meat & Seafood",
-        "name": "85/15 Ground beef (1.5 lb)"
+        "name": "Lean ground beef, 85/15 (1.5 lb)"
       },
       {
         "aisle": "Produce",
@@ -2402,11 +2538,19 @@ const BASE_RECIPES = {
       },
       {
         "aisle": "Produce",
-        "name": "Romaine or green leaf lettuce (1 head) & lemon (1)"
+        "name": "Romaine lettuce (1 head — check staples)"
+      },
+      {
+        "aisle": "Produce",
+        "name": "Lemon (1)"
       },
       {
         "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
-        "name": "Aged sharp cheddar (4–6 oz) & salted butter"
+        "name": "Aged sharp cheddar cheese (4 oz)"
+      },
+      {
+        "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
+        "name": "Salted butter (2 tbsp)"
       },
       {
         "aisle": "Pantry, Pasta & Grains",
@@ -2414,7 +2558,11 @@ const BASE_RECIPES = {
       },
       {
         "aisle": "Pantry, Pasta & Grains",
-        "name": "Garlic-free dill pickle chips & yellow/Dijon mustard"
+        "name": "Garlic-free dill pickle chips (1 jar)"
+      },
+      {
+        "aisle": "Pantry, Pasta & Grains",
+        "name": "Dijon or yellow mustard (1 tbsp)"
       }
     ],
     "emerson": "Ultimate burger-and-fries hit! Double cheddar smash burger on a toasted buttered bun alongside crispy homemade oven fries — zero onions, zero tomato, zero backup needed.",
@@ -2452,20 +2600,172 @@ const BASE_RECIPES = {
   }
 };
 
-const BASE_WEEKS = {
-  w1: {
-    label: 'Week 1',
+const SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const EPOCH_SUNDAY_KEY = '2026-12-13';
+const LEGACY_WEEK_MAP = {
+  w1: '2026-12-13',
+  w2: '2026-12-20',
+  w3: '2026-12-27'
+};
+const DEPRECATED_MEAL_IDS = new Set(['custom_thick_crust_pizza']);
+
+const WEEK_ROTATION_TEMPLATES = [
+  {
     heroTitle: 'Crispy Parmesan roast chicken, carnitas tacos & cacio e pepe.',
     heroDesc: 'Built around your NYT Cooking favorites with ≤45m active prep, separate components for Emerson, and 1-tap swapping on every night.',
     defaultSlots: ['w1_sun', 'w1_mon', 'w1_tue', 'w1_wed', 'w1_thu', 'w1_fri', 'w1_sat']
   },
-  w2: {
-    label: 'Week 2',
+  {
     heroTitle: 'Herb-butter pork tenderloin, cozy mild chili & sizzling fajitas.',
     heroDesc: 'Sheet-pan pork tenderloin, 20-minute sesame-ginger beef bowls, Emerson-approved mild chili, lemon-butter chicken cutlets, and onion-free steak fajitas.',
     defaultSlots: ['w2_sun', 'w2_mon', 'w2_tue', 'w2_wed', 'w2_thu', 'w2_fri', 'w2_sat']
+  },
+  {
+    heroTitle: 'Crispy lemon-herb chicken thighs, shrimp scampi & smash burgers.',
+    heroDesc: 'Golden sheet-pan chicken thighs & potatoes, crispy Mongolian flank steak, 20-minute turkey cheddar tacos, slow-cooker maple-Dijon pulled chicken, lemon-butter shrimp scampi, and cast-iron cheddar smash burgers.',
+    defaultSlots: ['v_lemon_thighs', 'v_mongolian_beef', 'v_turkey_tacos', 'v_pulled_chicken', 'v_shrimp_scampi', 'v_smash_burgers', 'v_tenders']
+  },
+  {
+    heroTitle: 'Velvety chicken chowder, rosemary-butter pork chops & steak bites.',
+    heroDesc: 'Slow-cooker chicken & cheddar potato chowder, 20-minute teriyaki turkey rice bowls, crispy egg-roll-in-a-bowl pork skillet, lemony chicken & jasmine rice soup, cast-iron rosemary pork chops, crispy tortilla bar pizzas, and herb-butter sirloin steak bites.',
+    defaultSlots: ['v_chowder', 'v_teriyaki', 'v_eggroll', 'v_chicken_rice_soup', 'v_pork_chops', 'v_pizzas', 'v_steakbites']
   }
-};
+];
+
+function dateToIsoKey(d) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function isoKeyToDate(key) {
+  const parts = String(key || '').split('-').map(Number);
+  if (parts.length !== 3 || !parts[0]) return new Date();
+  return new Date(parts[0], parts[1] - 1, parts[2], 12, 0, 0, 0);
+}
+
+function getSundayOfLocalDate(d = new Date()) {
+  const noon = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12, 0, 0, 0);
+  noon.setDate(noon.getDate() - noon.getDay());
+  return noon;
+}
+
+function addDaysToIsoKey(isoKey, offsetDays) {
+  const d = isoKeyToDate(isoKey);
+  d.setDate(d.getDate() + offsetDays);
+  return dateToIsoKey(d);
+}
+
+function formatMonthDayFromKey(isoKey) {
+  const d = isoKeyToDate(isoKey);
+  return `${SHORT_MONTHS[d.getMonth()]} ${d.getDate()}`;
+}
+
+function formatWeekRangeFromKey(sunKey) {
+  const satKey = addDaysToIsoKey(sunKey, 6);
+  const sDate = isoKeyToDate(sunKey);
+  const eDate = isoKeyToDate(satKey);
+  const sStr = `Sun, ${SHORT_MONTHS[sDate.getMonth()]} ${sDate.getDate()}`;
+  const eStr = `Sat, ${SHORT_MONTHS[eDate.getMonth()]} ${eDate.getDate()}`;
+  return sDate.getFullYear() !== eDate.getFullYear()
+    ? `${sStr}, ${sDate.getFullYear()} – ${eStr}, ${eDate.getFullYear()}`
+    : `${sStr} – ${eStr}, ${sDate.getFullYear()}`;
+}
+
+function formatDayWithDate(sunKey, dayIdx, short = false) {
+  const dayKey = addDaysToIsoKey(sunKey, dayIdx);
+  const md = formatMonthDayFromKey(dayKey);
+  return `${short ? SHORT_DAYS[dayIdx] : DAYS_OF_WEEK[dayIdx]}, ${md}`;
+}
+
+function getCalendarWeekWindow() {
+  const currKey = dateToIsoKey(getSundayOfLocalDate(new Date()));
+  const prevKey = addDaysToIsoKey(currKey, -7);
+  const nextKey = addDaysToIsoKey(currKey, 7);
+  const thirdKey = addDaysToIsoKey(currKey, 14);
+  return {
+    prevKey,
+    currKey,
+    nextKey,
+    thirdKey,
+    activeKeys: [currKey, nextKey, thirdKey],
+    allWindowKeys: [prevKey, currKey, nextKey, thirdKey]
+  };
+}
+
+function normalizeWeekKey(rawKey) {
+  if (!rawKey) return getCalendarWeekWindow().currKey;
+  const s = String(rawKey).trim();
+  if (LEGACY_WEEK_MAP[s]) return LEGACY_WEEK_MAP[s];
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) {
+    return dateToIsoKey(getSundayOfLocalDate(isoKeyToDate(s)));
+  }
+  return getCalendarWeekWindow().currKey;
+}
+
+function migrateWeekKeyedObject(obj) {
+  if (!obj || typeof obj !== 'object') return {};
+  const out = {};
+  // First copy ISO Sunday keys
+  Object.entries(obj).forEach(([k, val]) => {
+    if (/^\d{4}-\d{2}-\d{2}$/.test(k)) {
+      const sunK = normalizeWeekKey(k);
+      out[sunK] = val;
+    }
+  });
+  // Then migrate legacy w1/w2/w3 keys without clobbering existing ISO keys
+  Object.entries(obj).forEach(([k, val]) => {
+    if (LEGACY_WEEK_MAP[k] && !out[LEGACY_WEEK_MAP[k]]) {
+      out[LEGACY_WEEK_MAP[k]] = val;
+    }
+  });
+  return out;
+}
+
+function buildWeekDefinition(sunKey) {
+  const win = getCalendarWeekWindow();
+  const diffWeeks = Math.round((isoKeyToDate(sunKey) - isoKeyToDate(EPOCH_SUNDAY_KEY)) / (7 * 86400000));
+  const rotIdx = ((diffWeeks % WEEK_ROTATION_TEMPLATES.length) + WEEK_ROTATION_TEMPLATES.length) % WEEK_ROTATION_TEMPLATES.length;
+  const tpl = WEEK_ROTATION_TEMPLATES[rotIdx];
+  const customOverride = (state && state.aiOverrides && state.aiOverrides.customWeeks && state.aiOverrides.customWeeks[sunKey]) || {};
+
+  const shortDate = formatMonthDayFromKey(sunKey);
+  const sunLabel = `Sun, ${shortDate}`;
+  const rangeLabel = formatWeekRangeFromKey(sunKey);
+
+  let role = 'upcoming';
+  let tabTag = '';
+  let contextPrefix = 'Upcoming Week';
+  if (sunKey === win.prevKey) {
+    role = 'prev';
+    tabTag = 'Prev';
+    contextPrefix = 'Previous Week';
+  } else if (sunKey === win.currKey) {
+    role = 'current';
+    tabTag = 'This Wk';
+    contextPrefix = 'This Week';
+  } else if (sunKey === win.nextKey) {
+    role = 'next';
+    tabTag = 'Next Wk';
+    contextPrefix = 'Next Week';
+  }
+
+  return {
+    id: sunKey,
+    role,
+    tabTag,
+    shortDate,
+    label: sunLabel,
+    rangeLabel,
+    fullContextLabel: `${contextPrefix} · ${rangeLabel}`,
+    heroTitle: customOverride.heroTitle || tpl.heroTitle,
+    heroDesc: customOverride.heroDesc || tpl.heroDesc,
+    defaultSlots: Array.isArray(customOverride.defaultSlots) && customOverride.defaultSlots.length === 7
+      ? [...customOverride.defaultSlots]
+      : [...tpl.defaultSlots]
+  };
+}
 
 const PANTRY_STAPLES = [
   'Broccoli, spinach, carrots, lettuce, green beans (house staples)',
@@ -2479,18 +2779,17 @@ const STORAGE_KEY = 'family_table_v3_state';
 const SYNC_URL_KEY = 'family_table_sync_url';
 const DEFAULT_SYNC_URL = 'https://script.google.com/macros/s/AKfycbwYxr7ozyLDw6RsYx4-A3NOjw2VO_VITWpqiuNBY8n7sQJpUTxiciOk7B0r7tl5Pa7HDQ/exec';
 
+const INITIAL_WIN = getCalendarWeekWindow();
 let state = {
-  week: 'w2',
+  week: INITIAL_WIN.currKey,
   view: 'menu',
   filter: 'all',
+  groceryDisplayMode: 'combined', // 'combined' | 'by_recipe'
   vaultFilter: 'all',
   vaultSearch: '',
-  slots: {
-    w1: [...BASE_WEEKS.w1.defaultSlots],
-    w2: [...BASE_WEEKS.w2.defaultSlots]
-  },
+  slots: {},
   checked: new Set(),
-  customItems: { w1: [], w2: [] },
+  customItems: {},
   userMeals: {},
   reviews: {},
   feedback: [],
@@ -2514,26 +2813,53 @@ const dirtyTracker = {
 
 /* ---------- Catalog Accessors (Base + User On-the-Fly + AI-Pushed Recipes/Weeks) ---------- */
 
+function sanitizeCustomMealsMap(mealsObj) {
+  const out = {};
+  Object.entries(mealsObj || {}).forEach(([k, v]) => {
+    if (!DEPRECATED_MEAL_IDS.has(k) && v && typeof v === 'object') {
+      out[k] = v;
+    }
+  });
+  return out;
+}
+
 function getAllRecipesMap() {
-  return { ...BASE_RECIPES, ...(state.userMeals || {}), ...(state.aiOverrides.customMeals || {}) };
+  return {
+    ...BASE_RECIPES,
+    ...sanitizeCustomMealsMap(state.userMeals),
+    ...sanitizeCustomMealsMap(state.aiOverrides && state.aiOverrides.customMeals)
+  };
 }
 
 function getAllWeeksMap() {
-  return { ...BASE_WEEKS, ...(state.aiOverrides.customWeeks || {}) };
+  const win = getCalendarWeekWindow();
+  const map = {};
+  win.allWindowKeys.forEach((sunKey) => {
+    map[sunKey] = buildWeekDefinition(sunKey);
+  });
+  return map;
+}
+
+function ensureValidActiveWeek() {
+  const win = getCalendarWeekWindow();
+  const norm = normalizeWeekKey(state.week);
+  state.week = win.allWindowKeys.includes(norm) ? norm : win.currKey;
+  return state.week;
 }
 
 function getRecipe(id) {
+  if (id === 'custom_thick_crust_pizza') id = 'custom_chicago_deep_dish_pizza';
   const map = getAllRecipesMap();
   return map[id] || map.w2_sun;
 }
 
 function getActiveSlots(weekId = state.week) {
-  const weeks = getAllWeeksMap();
-  const def = weeks[weekId] ? weeks[weekId].defaultSlots : BASE_WEEKS.w2.defaultSlots;
-  if (!state.slots[weekId] || state.slots[weekId].length !== 7) {
-    state.slots[weekId] = [...def];
+  const sunKey = normalizeWeekKey(weekId);
+  const wkDef = buildWeekDefinition(sunKey);
+  if (!state.slots[sunKey] || state.slots[sunKey].length !== 7) {
+    state.slots[sunKey] = [...wkDef.defaultSlots];
   }
-  return state.slots[weekId];
+  return state.slots[sunKey];
 }
 
 function getReview(mealId) {
@@ -2578,6 +2904,7 @@ function loadState() {
     } catch (e) {}
   }
 
+  ensureValidActiveWeek();
   updateSyncBadge();
   if (state.syncUrl) {
     pullFromCloud(true);
@@ -2586,26 +2913,40 @@ function loadState() {
 
 function applyExternalState(parsed, opts = {}) {
   if (!parsed) return;
+  const win = getCalendarWeekWindow();
   if ((parsed.w || parsed.week) && (opts.adoptWeek || !dirtyTracker.hasUserSelectedWeek)) {
-    state.week = parsed.w || parsed.week;
+    const candidate = normalizeWeekKey(parsed.w || parsed.week);
+    state.week = win.allWindowKeys.includes(candidate) ? candidate : win.currKey;
+  }
+  if (parsed.gmode || parsed.groceryDisplayMode) {
+    const gm = parsed.gmode || parsed.groceryDisplayMode;
+    if (gm === 'combined' || gm === 'by_recipe') state.groceryDisplayMode = gm;
   }
   if (parsed.s || parsed.slots) {
-    const incomingSlots = parsed.s || parsed.slots;
-    const mergedSlots = { ...state.slots };
+    const incomingSlots = migrateWeekKeyedObject(parsed.s || parsed.slots);
+    const mergedSlots = migrateWeekKeyedObject(state.slots);
     Object.entries(incomingSlots).forEach(([wk, arr]) => {
       // Do not overwrite a week whose slots were locally edited and haven't pushed yet
       if (!dirtyTracker.slotWeeks.has(wk) && Array.isArray(arr) && arr.length === 7) {
-        mergedSlots[wk] = [...arr];
+        mergedSlots[wk] = arr.map((mid) => mid === 'custom_thick_crust_pizza' ? 'custom_chicago_deep_dish_pizza' : mid);
       }
     });
     state.slots = mergedSlots;
   }
   if (!dirtyTracker.groceriesDirty) {
     if (Array.isArray(parsed.c || parsed.checked)) state.checked = new Set(parsed.c || parsed.checked);
-    if (parsed.x || parsed.customItems) state.customItems = { ...state.customItems, ...(parsed.x || parsed.customItems) };
+    if (parsed.x || parsed.customItems) {
+      state.customItems = {
+        ...migrateWeekKeyedObject(state.customItems),
+        ...migrateWeekKeyedObject(parsed.x || parsed.customItems)
+      };
+    }
   }
   if (parsed.m || parsed.userMeals) {
-    state.userMeals = { ...(state.userMeals || {}), ...(parsed.m || parsed.userMeals) };
+    state.userMeals = {
+      ...sanitizeCustomMealsMap(state.userMeals),
+      ...sanitizeCustomMealsMap(parsed.m || parsed.userMeals)
+    };
   }
   if (parsed.r || parsed.reviews) state.reviews = { ...state.reviews, ...(parsed.r || parsed.reviews) };
   if (Array.isArray(parsed.f || parsed.feedback)) state.feedback = parsed.f || parsed.feedback;
@@ -2615,7 +2956,10 @@ function applyExternalState(parsed, opts = {}) {
   if (parsed.customWeeks && typeof parsed.customWeeks === 'object') {
     state.aiOverrides = {
       ...(state.aiOverrides || {}),
-      customWeeks: { ...((state.aiOverrides && state.aiOverrides.customWeeks) || {}), ...parsed.customWeeks }
+      customWeeks: {
+        ...migrateWeekKeyedObject((state.aiOverrides && state.aiOverrides.customWeeks) || {}),
+        ...migrateWeekKeyedObject(parsed.customWeeks)
+      }
     };
   }
   if (parsed.chefBanner) {
@@ -2627,6 +2971,7 @@ function saveToStorage() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({
       week: state.week,
+      groceryDisplayMode: state.groceryDisplayMode,
       slots: state.slots,
       checked: Array.from(state.checked),
       customItems: state.customItems,
@@ -2650,7 +2995,7 @@ let reviewsPushTimer = null;
 let isPushing = false;
 
 function scheduleCloudPush(opts = {}) {
-  if (opts.slotWeek) dirtyTracker.slotWeeks.add(opts.slotWeek);
+  if (opts.slotWeek) dirtyTracker.slotWeeks.add(normalizeWeekKey(opts.slotWeek));
   if (opts.groceries) dirtyTracker.groceriesDirty = true;
   if (opts.userMeals) dirtyTracker.userMealsDirty = true;
   saveToStorage();
@@ -2736,15 +3081,15 @@ async function pullFromCloud(silent = false) {
       const gitOverrides = (watcherData && watcherData.aiOverrides) || {};
       const stateFromSheet = data.state || {};
       state.aiOverrides = {
-        customMeals: {
+        customMeals: sanitizeCustomMealsMap({
           ...(sheetOverrides.customMeals || {}),
           ...(gitOverrides.customMeals || {}),
           ...(stateFromSheet.userMeals || {})
-        },
+        }),
         customWeeks: {
-          ...(sheetOverrides.customWeeks || {}),
-          ...(gitOverrides.customWeeks || {}),
-          ...(stateFromSheet.customWeeks || {})
+          ...migrateWeekKeyedObject(sheetOverrides.customWeeks || {}),
+          ...migrateWeekKeyedObject(gitOverrides.customWeeks || {}),
+          ...migrateWeekKeyedObject(stateFromSheet.customWeeks || {})
         },
         chefBanner: stateFromSheet.chefBanner || gitOverrides.chefBanner || sheetOverrides.chefBanner || ''
       };
@@ -2796,26 +3141,26 @@ async function pushStateToCloud() {
       if (preData && preData.ok && preData.state) cloudState = preData.state;
     } catch (e) {}
 
-    const mergedSlots = { ...(cloudState.slots || {}), ...state.slots };
-    if (cloudState.slots) {
-      Object.entries(cloudState.slots).forEach(([wk, arr]) => {
-        if (!dirtyWeeksSnapshot.has(wk) && Array.isArray(arr) && arr.length === 7) {
-          mergedSlots[wk] = [...arr];
-        }
-      });
-    }
+    const cloudSlotsMigrated = migrateWeekKeyedObject(cloudState.slots || {});
+    const localSlotsMigrated = migrateWeekKeyedObject(state.slots || {});
+    const mergedSlots = { ...cloudSlotsMigrated, ...localSlotsMigrated };
+    Object.entries(cloudSlotsMigrated).forEach(([wk, arr]) => {
+      if (!dirtyWeeksSnapshot.has(wk) && Array.isArray(arr) && arr.length === 7) {
+        mergedSlots[wk] = [...arr];
+      }
+    });
     state.slots = mergedSlots;
 
-    const mergedMeals = {
+    const mergedMeals = sanitizeCustomMealsMap({
       ...(cloudState.userMeals || {}),
       ...((state.aiOverrides && state.aiOverrides.customMeals) || {}),
       ...(state.userMeals || {})
-    };
+    });
     state.userMeals = mergedMeals;
 
     const mergedWeeks = {
-      ...(cloudState.customWeeks || {}),
-      ...((state.aiOverrides && state.aiOverrides.customWeeks) || {})
+      ...migrateWeekKeyedObject(cloudState.customWeeks || {}),
+      ...migrateWeekKeyedObject((state.aiOverrides && state.aiOverrides.customWeeks) || {})
     };
     const mergedApplied = {
       ...(cloudState.appliedNotes || {}),
@@ -2826,10 +3171,10 @@ async function pushStateToCloud() {
 
     const body = {
       state: {
-        week: cloudState.week || state.week,
+        week: normalizeWeekKey(cloudState.week || state.week),
         slots: mergedSlots,
         checked: Array.from(state.checked),
-        customItems: state.customItems,
+        customItems: migrateWeekKeyedObject(state.customItems),
         userMeals: mergedMeals,
         customWeeks: mergedWeeks,
         appliedNotes: mergedApplied,
@@ -2879,20 +3224,44 @@ function updateSyncBadge() {
   }
 }
 
-/* ---------- Navigation & Week Tabs ---------- */
+/* ---------- Navigation & Calendar Sunday Week Tabs ---------- */
 
 function renderWeekTabs() {
+  ensureValidActiveWeek();
+  const win = getCalendarWeekWindow();
   const weeks = getAllWeeksMap();
-  if (!weeks[state.week]) state.week = 'w2';
+
+  const prevSlot = document.getElementById('prev-week-slot');
+  if (prevSlot) {
+    const prevWk = weeks[win.prevKey];
+    const isPrevActive = state.week === win.prevKey;
+    prevSlot.innerHTML = `
+      <button type="button" id="prev-week-btn" class="week-prev-btn ${isPrevActive ? 'active' : ''}"
+        onclick="setWeek('${win.prevKey}')"
+        title="View previous week (${escapeHtml(prevWk.rangeLabel)})">
+        <span aria-hidden="true">←</span>
+        <span>Prev · ${escapeHtml(prevWk.label)}</span>
+      </button>
+    `;
+  }
+
   const container = document.getElementById('week-tabs-container');
-  container.innerHTML = Object.entries(weeks).map(([wkId, wk]) => `
-    <button type="button" class="week-tab ${state.week === wkId ? 'active' : ''}"
-      onclick="setWeek('${wkId}')">${escapeHtml(wk.label)}</button>
-  `).join('');
+  container.innerHTML = win.activeKeys.map((wkId) => {
+    const wk = weeks[wkId];
+    const isActive = state.week === wkId;
+    return `
+      <button type="button" class="week-tab ${isActive ? 'active' : ''}" role="tab" aria-selected="${isActive}"
+        onclick="setWeek('${wkId}')" title="${escapeHtml(wk.rangeLabel)}">
+        <span>${escapeHtml(wk.label)}</span>
+        ${wk.tabTag ? `<span class="week-tab-tag">${escapeHtml(wk.tabTag)}</span>` : ''}
+      </button>
+    `;
+  }).join('');
 }
 
 function setWeek(weekId) {
-  state.week = weekId;
+  state.week = normalizeWeekKey(weekId);
+  ensureValidActiveWeek();
   dirtyTracker.hasUserSelectedWeek = true;
   state.filter = 'all';
   document.querySelectorAll('.filter-chip[data-filter]').forEach((c) => c.classList.toggle('active', c.dataset.filter === 'all'));
@@ -2908,6 +3277,7 @@ function setView(viewName) {
     else btn.removeAttribute('aria-current');
   });
   document.querySelectorAll('.mobile-nav-btn').forEach((btn) => btn.classList.toggle('active', btn.dataset.view === viewName));
+  if (viewName === 'groceries') renderGroceries();
   if (viewName === 'reviews') renderReviewsView();
   if (viewName === 'ai') renderAIView();
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2925,17 +3295,18 @@ function openHeroRecipe() {
 const EXTRA_DEPENDENCIES = {
   w1_fri: [
     { mealId: 'w1_wed', label: 'Wed Carnitas Pork', fallbackAisle: 'Meat & Seafood', fallbackName: 'Diced pork chops or ground pork (1 lb — since Wed Carnitas is off)' },
-    { mealId: 'w1_mon', label: 'Mon Double-Batch Rice', fallbackAisle: 'Pantry, Pasta & Grains', fallbackName: 'Jasmine rice (1.5 cups dry — cook ahead since Mon Rice Bowls are off)' }
+    { mealId: 'w1_mon', label: 'Mon Double-Batch Rice', fallbackAisle: 'Pantry, Pasta & Grains', fallbackName: 'Jasmine white rice (1.5 cups dry — since Mon Rice Bowls are off)' }
   ],
   w1_tue: [
-    { mealId: 'w1_sun', label: 'Sun Roast Chicken', fallbackAisle: 'Meat & Seafood', fallbackName: 'Cooked shredded/rotisserie chicken breast (2–3 cups — since Sun Roast Chicken is off)' }
+    { mealId: 'w1_sun', label: 'Sun Roast Chicken', fallbackAisle: 'Meat & Seafood', fallbackName: 'Cooked shredded/rotisserie chicken breast (1 lb / 3 cups — since Sun Roast Chicken is off)' }
   ],
   w2_tue: [
-    { mealId: 'w2_sun', label: 'Sun Pork Tenderloin', fallbackAisle: 'Meat & Seafood', fallbackName: '1 Pork tenderloin (1.25 lb — sear & slice since Sun Pork is off)' },
-    { mealId: 'w2_mon', label: 'Mon Double-Batch Rice', fallbackAisle: 'Pantry, Pasta & Grains', fallbackName: 'Jasmine rice (1 cup dry — since Mon Beef Bowls are off)' }
+    { mealId: 'w2_sun', label: 'Sun Pork Tenderloin', fallbackAisle: 'Meat & Seafood', fallbackName: 'Pork tenderloin (1.25 lb — sear & slice since Sun Pork is off)' },
+    { mealId: 'w2_mon', label: 'Mon Double-Batch Rice', fallbackAisle: 'Pantry, Pasta & Grains', fallbackName: 'Jasmine white rice (1 cup dry — since Mon Beef Bowls are off)' }
   ],
   w2_fri: [
-    { mealId: 'w2_wed', label: 'Wed Mild Beef Chili', fallbackAisle: 'Meat & Seafood', fallbackName: '1 lb ground beef + 1 tbsp tomato paste & cumin (quick skillet chili since Wed Chili is off)' }
+    { mealId: 'w2_wed', label: 'Wed Mild Beef Chili', fallbackAisle: 'Meat & Seafood', fallbackName: 'Lean ground beef, 90/10 (1.25 lb — quick skillet chili since Wed Chili is off)' },
+    { mealId: 'w2_wed', label: 'Wed Mild Beef Chili', fallbackAisle: 'Pantry, Pasta & Grains', fallbackName: 'Tomato paste (1.5 tbsp — small tube)' }
   ]
 };
 
@@ -2963,30 +3334,42 @@ function getMealActiveDependents(anchorMealId, slots) {
 }
 
 function renderHeroAndBanner() {
+  ensureValidActiveWeek();
+  const win = getCalendarWeekWindow();
   const weeks = getAllWeeksMap();
   const wk = weeks[state.week];
   const slots = getActiveSlots();
   const sunMeal = getRecipe(slots[0]);
 
   document.getElementById('hero-img').src = IMAGE_SOURCES[sunMeal.imgKey] || IMAGE_SOURCES.w2_sun;
-  document.getElementById('hero-kicker').textContent = `${wk.label} · Sun–Sat`;
+  document.getElementById('hero-kicker').textContent = wk.fullContextLabel;
   document.getElementById('hero-title').textContent = wk.heroTitle;
   document.getElementById('hero-desc').textContent = wk.heroDesc;
+  const sunShortDate = formatMonthDayFromKey(state.week);
   document.getElementById('hero-primary-btn').textContent = sunMeal.id === 'v_eatout'
-    ? 'Sunday: No Cooked Meal'
-    : `Sunday: ${sunMeal.title.split('&')[0].trim()}`;
+    ? `Sun, ${sunShortDate}: No Cooked Meal`
+    : `Sun, ${sunShortDate}: ${sunMeal.title.split('&')[0].trim()}`;
+
+  const headingEl = document.getElementById('lineup-section-heading');
+  if (headingEl) {
+    headingEl.textContent = wk.role === 'prev'
+      ? `Previous Week (${wk.label})`
+      : (wk.role === 'current' ? `This Week’s Lineup (${wk.label})` : `Menu for Week of ${wk.label}`);
+  }
 
   const defSlots = wk.defaultSlots || slots;
   const swapCount = slots.filter((id, i) => id !== defSlots[i]).length;
   const noCookCount = slots.filter((id) => id === 'v_eatout').length;
   const cookedCount = 7 - noCookCount;
 
-  document.getElementById('week-meta-label').textContent = noCookCount > 0
-    ? `${cookedCount} cooked dinner${cookedCount === 1 ? '' : 's'} · ${noCookCount} night${noCookCount === 1 ? '' : 's'} off · Groceries auto-adjusted`
-    : (swapCount > 0 ? `${swapCount} custom swap${swapCount > 1 ? 's' : ''} active · Groceries auto-updated` : 'Tap ✕ No Meal or ⇄ Swap on any night');
+  const prefixMeta = wk.role === 'prev' ? `Previous Week (${wk.rangeLabel}) · ` : `${wk.rangeLabel} · `;
+  document.getElementById('week-meta-label').textContent = prefixMeta + (noCookCount > 0
+    ? `${cookedCount} cooked dinner${cookedCount === 1 ? '' : 's'} · ${noCookCount} night${noCookCount === 1 ? '' : 's'} off`
+    : (swapCount > 0 ? `${swapCount} custom swap${swapCount > 1 ? 's' : ''} active` : '3 weeks ahead + 1 week back'));
 
-  // Inspect active links & broken links across the 7 slots
+  // Inspect active links & broken links across the 7 slots (deduplicate by dayIdx+mealId)
   const activeLinks = [];
+  const seenWarnDays = new Set();
   const adjustedWarnings = [];
 
   slots.forEach((id, idx) => {
@@ -3001,8 +3384,10 @@ function renderHeroAndBanner() {
     rules.forEach((r) => {
       const anchorIdx = slots.indexOf(r.mealId);
       if (anchorIdx !== -1) {
-        activeLinks.push(`<strong>${SHORT_DAYS[anchorIdx]}</strong> feeds <strong>${SHORT_DAYS[idx]}</strong>`);
-      } else {
+        const linkStr = `<strong>${SHORT_DAYS[anchorIdx]}</strong> feeds <strong>${SHORT_DAYS[idx]}</strong>`;
+        if (!activeLinks.includes(linkStr)) activeLinks.push(linkStr);
+      } else if (!seenWarnDays.has(`${idx}_${r.mealId}`)) {
+        seenWarnDays.add(`${idx}_${r.mealId}`);
         adjustedWarnings.push({
           dayIdx: idx,
           dayShort: SHORT_DAYS[idx],
@@ -3025,7 +3410,7 @@ function renderHeroAndBanner() {
   const warningHtml = adjustedWarnings.map((w) => `
     <div style="margin-top:8px; padding:9px 12px; border-radius:10px; background:var(--terracotta-soft); border:1px solid rgba(184,74,39,0.28); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
       <span style="font-size:0.82rem; color:var(--ink);">
-        <strong style="color:var(--terracotta);">⚠ ${w.dayShort} (${w.mealTitle})</strong> relied on <em>${w.missingLabel}</em> — standalone ingredients were added to Groceries.
+        <strong style="color:var(--terracotta);">⚠ ${w.dayShort} (${escapeHtml(w.mealTitle)})</strong> relied on <em>${escapeHtml(w.missingLabel)}</em> — standalone ingredients were added to Groceries.
       </span>
       <span style="display:inline-flex; gap:6px; flex-wrap:wrap;">
         <button type="button" class="btn-secondary" style="padding:4px 10px; font-size:0.74rem; background:var(--surface);" onclick="openSwapModal(${w.dayIdx})">⇄ Swap ${w.dayShort}</button>
@@ -3035,15 +3420,23 @@ function renderHeroAndBanner() {
   `).join('');
 
   const summaryBits = [...activeLinks, ...scaledDownNotes];
+  const prevReturnBtnHtml = wk.role === 'prev'
+    ? `<button type="button" class="btn-primary" style="padding:6px 13px; font-size:0.76rem;" onclick="setWeek('${win.currKey}')">This Week (${escapeHtml(weeks[win.currKey].label)}) →</button>`
+    : '';
   banner.innerHTML = `
     <div style="flex:1; min-width:250px;">
-      <div class="kicker">Meal Links &amp; Portion Scaling (${escapeHtml(wk.label)})</div>
+      <div class="kicker">${wk.role === 'prev' ? `Previous Week History (${escapeHtml(wk.rangeLabel)})` : `Meal Links &amp; Portion Scaling (Week of ${escapeHtml(wk.label)})`}</div>
       <div style="font-size:0.85rem; color:var(--ink-secondary); margin-top:4px;">
-        ${summaryBits.length ? summaryBits.join(' &nbsp;·&nbsp; ') : 'All active dinners are standalone — Groceries match your exact cooked nights.'}
+        ${wk.role === 'prev'
+          ? 'Review or rate last week’s dinners — or tap any dish to slot it onto an upcoming week.'
+          : (summaryBits.length ? summaryBits.join(' &nbsp;·&nbsp; ') : 'All active dinners are standalone — Groceries combine automatically across your cooked nights.')}
       </div>
       ${warningHtml}
     </div>
-    ${swapCount > 0 ? `<button type="button" class="btn-secondary" style="padding:6px 13px; font-size:0.76rem;" onclick="resetWeekSwaps()">Reset ${escapeHtml(wk.label)}</button>` : ''}
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      ${swapCount > 0 ? `<button type="button" class="btn-secondary" style="padding:6px 13px; font-size:0.76rem;" onclick="resetWeekSwaps()">Reset ${escapeHtml(wk.shortDate)}</button>` : ''}
+      ${prevReturnBtnHtml}
+    </div>
   `;
 
   // Live Chef AI Status Strip right on the main Menu view
@@ -3090,21 +3483,24 @@ function setNoCookNight(dayIdx) {
     openSwapModal(dayIdx);
     return;
   }
+  const dayDateLabel = formatDayWithDate(state.week, dayIdx, true);
   const dependents = getMealActiveDependents(prevMealId, slots).filter((d) => d.dayIdx !== dayIdx);
   selectSwapMeal(dayIdx, 'v_eatout');
   if (dependents.length > 0) {
     const depNames = dependents.map((d) => SHORT_DAYS[d.dayIdx]).join(', ');
-    showToast(`${DAYS_OF_WEEK[dayIdx]} set to No Cooked Meal · ${depNames} groceries auto-adjusted!`);
+    showToast(`${dayDateLabel} set to No Cooked Meal · ${depNames} groceries auto-adjusted!`);
   } else {
-    showToast(`${DAYS_OF_WEEK[dayIdx]}: No Cooked Meal Tonight (groceries updated)`);
+    showToast(`${dayDateLabel}: No Cooked Meal Tonight (groceries updated)`);
   }
 }
 
 function renderMeals() {
+  ensureValidActiveWeek();
   const weeks = getAllWeeksMap();
   const wk = weeks[state.week];
   const defSlots = wk.defaultSlots || [];
   const slots = getActiveSlots();
+  const todayKey = dateToIsoKey(new Date());
   const grid = document.getElementById('meal-grid');
   grid.innerHTML = '';
 
@@ -3115,6 +3511,11 @@ function renderMeals() {
       if (state.filter === 'emerson' && (m.emersonBackup || isNoCook)) return;
       if (state.filter !== 'emerson' && m.category !== state.filter) return;
     }
+
+    const dayIso = addDaysToIsoKey(state.week, dayIdx);
+    const dayMonthDay = formatMonthDayFromKey(dayIso).toUpperCase();
+    const isToday = dayIso === todayKey;
+    const dayBadgeLabel = `${DAYS_OF_WEEK[dayIdx].toUpperCase()} · ${dayMonthDay}${isToday ? ' · TODAY' : ''}`;
 
     const isSwapped = defSlots[dayIdx] && defSlots[dayIdx] !== mealId;
     const missingDeps = isNoCook ? [] : getMealMissingDependencies(mealId, slots);
@@ -3135,7 +3536,7 @@ function renderMeals() {
     card.innerHTML = `
       <div class="meal-card-media">
         <img src="${IMAGE_SOURCES[m.imgKey] || IMAGE_SOURCES.w2_sun}" alt="${escapeHtml(m.title)}" />
-        <span class="day-badge">${DAYS_OF_WEEK[dayIdx]}</span>
+        <span class="day-badge ${isToday ? 'is-today' : ''}">${dayBadgeLabel}</span>
         ${badgeHtml}
         ${m.repurposeBadge ? `<span class="repurpose-badge">${escapeHtml(m.repurposeBadge)}</span>` : ''}
         <div class="card-action-group">
@@ -3176,7 +3577,7 @@ function renderMeals() {
 function openSwapModal(dayIdx, filter = 'recommended') {
   state.swapTargetIndex = dayIdx;
   state.swapFilter = filter;
-  const dayName = DAYS_OF_WEEK[dayIdx];
+  const dayName = formatDayWithDate(state.week, dayIdx, false);
   const slots = getActiveSlots();
   const currentMeal = getRecipe(slots[dayIdx]);
   const isCurrentlyNoCook = currentMeal.id === 'v_eatout' || currentMeal.isNoCook;
@@ -3377,7 +3778,7 @@ function openRecipe(mealId, dayIdx = null, preserveScroll = false) {
       onclick="toggleMealField('${m.id}', 'emerson', '${v}', ${dayIdx === null ? 'null' : dayIdx})">${v}</button>
   `).join('');
 
-  const dayLabel = dayIdx !== null ? DAYS_OF_WEEK[dayIdx] : m.source;
+  const dayLabel = dayIdx !== null ? formatDayWithDate(state.week, dayIdx, false) : m.source;
   const servingsCount = m.servings || 4;
   const prepLabel = m.prepTime || (m.time ? m.time.split('·')[0].trim() : '≤45 mins');
   const cookLabel = m.cookTime || (m.time && m.time.includes('·') ? m.time.split('·')[1].trim() : 'See steps');
@@ -3415,7 +3816,7 @@ function openRecipe(mealId, dayIdx = null, preserveScroll = false) {
     </div>
   `;
 
-  const activeWeekObj = getAllWeeksMap()[state.week] || BASE_WEEKS.w2;
+  const activeWeekObj = getAllWeeksMap()[state.week] || buildWeekDefinition(state.week);
   const activeSlots = getActiveSlots();
   const quickAssignBarHtml = (dayIdx === null && m.id !== 'v_eatout') ? `
     <div class="drawer-block" style="padding:12px 14px; background:var(--surface-warm);">
@@ -3426,7 +3827,9 @@ function openRecipe(mealId, dayIdx = null, preserveScroll = false) {
         <div style="display:flex; flex-wrap:wrap; gap:6px;">
           ${SHORT_DAYS.map((sd, idx) => {
             const isCurrent = activeSlots[idx] === m.id;
+            const dateTip = formatDayWithDate(state.week, idx, true);
             return `<button type="button" class="filter-chip ${isCurrent ? 'active' : ''}" style="padding:5px 10px; font-size:0.76rem;"
+              title="${escapeHtml(dateTip)}"
               onclick="assignMealFromDrawer('${m.id}', ${idx})">${sd}${isCurrent ? ' ✓' : ''}</button>`;
           }).join('')}
         </div>
@@ -3589,7 +3992,16 @@ function setMealNotes(mealId, value) {
   updateReviewCounts();
 }
 
-/* ---------- Dynamic Auto-Computed Grocery List ---------- */
+/* ---------- Dynamic Auto-Computed Grocery List (Combined & By-Recipe Split Modes) ---------- */
+
+const AISLE_DISPLAY_ORDER = [
+  'Added by Us',
+  'Meat & Seafood',
+  'Produce',
+  'Dairy & Eggs (Hard Cheese & Butter)',
+  'Pantry, Pasta & Grains',
+  'Emerson Backup Stash (Optional)'
+];
 
 function normalizeAisleName(rawAisle, itemName = '') {
   const a = String(rawAisle || '').toLowerCase();
@@ -3606,101 +4018,1003 @@ function normalizeAisleName(rawAisle, itemName = '') {
   return guessAisleForIngredient(itemName);
 }
 
-function computeDynamicAisles() {
-  const slots = getActiveSlots();
-  const aisleOrder = [
-    'Added by Us',
-    'Meat & Seafood',
-    'Produce',
-    'Dairy & Eggs (Hard Cheese & Butter)',
-    'Pantry, Pasta & Grains',
-    'Emerson Backup Stash (Optional)'
+function setGroceryDisplayMode(mode) {
+  state.groceryDisplayMode = mode === 'by_recipe' ? 'by_recipe' : 'combined';
+  saveToStorage();
+  renderGroceries();
+}
+
+const UNICODE_FRACTIONS = {
+  '¼': 0.25, '½': 0.5, '¾': 0.75,
+  '⅓': 1 / 3, '⅔': 2 / 3,
+  '⅛': 0.125, '⅜': 0.375, '⅝': 0.625, '⅞': 0.875
+};
+
+function normalizeNumberText(str) {
+  let s = String(str || '');
+  // Strip lean-meat ratios and non-quantity hyphenated descriptors so they aren't parsed as amounts
+  s = s.replace(/\b(?:80\/20|85\/15|90\/10|93\/7|1-to-1|6-inch|8-inch|10-inch|12-inch|32-oz)\b/gi, ' ');
+  Object.entries(UNICODE_FRACTIONS).forEach(([ch, val]) => {
+    const decStr = String(Math.round(val * 1000) / 1000).slice(1); // e.g. ".5"
+    // "1 ½" or "1½" -> "1.5"
+    s = s.replace(new RegExp(`(\\d+)\\s*${ch}`, 'g'), (_, whole) => String(Number(whole) + val));
+    s = s.replace(new RegExp(ch, 'g'), ` 0${decStr} `);
+  });
+  // Convert mixed fractions "1 1/2" -> "1.5"
+  s = s.replace(/(\d+)\s+(\d+)\/(\d+)/g, (_, w, n, d) => String(Number(w) + Number(n) / Number(d)));
+  // Convert simple fractions "1/2" -> "0.5"
+  s = s.replace(/\b(\d+)\/(\d+)\b/g, (_, n, d) => (Number(d) ? String(Number(n) / Number(d)) : n));
+  // Collapse numeric ranges like "3.5–4" or "12-16" to midpoint for summing
+  s = s.replace(/(\d+(?:\.\d+)?)\s*[–-]\s*(\d+(?:\.\d+)?)(?=\s*(?:lb|oz|cup|tbsp|tsp|head|pack|count)\b)/gi,
+    (_, a, b) => String((Number(a) + Number(b)) / 2));
+  return s;
+}
+
+function extractUnitValue(cleanText, unitRegex) {
+  const re = new RegExp(`(?:~|about\\s+)?(\\d+(?:\\.\\d+)?)\\s*(?:${unitRegex})`, 'i');
+  const m = cleanText.match(re);
+  return m ? parseFloat(m[1]) : null;
+}
+
+function formatImperialNumber(val) {
+  const rounded = Math.round(val * 100) / 100;
+  const whole = Math.floor(rounded + 1e-6);
+  const frac = rounded - whole;
+  const candidates = [
+    [0, ''], [0.125, '⅛'], [0.25, '¼'], [1 / 3, '⅓'], [0.375, '⅜'],
+    [0.5, '½'], [0.625, '⅝'], [2 / 3, '⅔'], [0.75, '¾'], [0.875, '⅞'], [1, '+1']
   ];
-
-  const byAisle = {};
-  const addRow = (rawAisle, name, dayShort, customId = null) => {
-    if (!name || !String(name).trim()) return;
-    const aisle = normalizeAisleName(rawAisle, name);
-    if (!byAisle[aisle]) byAisle[aisle] = new Map();
-    const normKey = customId || name.toLowerCase().trim();
-    if (byAisle[aisle].has(normKey)) {
-      const existing = byAisle[aisle].get(normKey);
-      if (dayShort && !existing.days.includes(dayShort)) existing.days.push(dayShort);
-    } else {
-      const id = customId || `${state.week}_${normKey.replace(/[^a-z0-9]+/g, '_').slice(0, 36)}`;
-      byAisle[aisle].set(normKey, { id, name, days: dayShort ? [dayShort] : [], isCustom: Boolean(customId) });
+  let best = null;
+  let bestDiff = 0.045;
+  candidates.forEach(([f, sym]) => {
+    const diff = Math.abs(frac - f);
+    if (diff < bestDiff) {
+      bestDiff = diff;
+      best = [f, sym];
     }
-  };
+  });
+  if (best) {
+    if (best[1] === '+1') return String(whole + 1);
+    if (best[1] === '') return String(whole);
+    return whole > 0 ? `${whole} ${best[1]}` : best[1];
+  }
+  return String(Number(rounded.toFixed(2)));
+}
 
-  // 1. Custom user items first
-  (state.customItems[state.week] || []).forEach((ci) => {
-    addRow('Added by Us', ci.name, 'Added', ci.id);
+function formatWeightFromOz(totalOz, preferLb = true) {
+  if (totalOz <= 0) return '';
+  if (!preferLb && totalOz < 16) {
+    return `${formatImperialNumber(totalOz)} oz`;
+  }
+  if (totalOz < 16) {
+    return `${formatImperialNumber(totalOz)} oz`;
+  }
+  const lbsDecimal = totalOz / 16;
+  const nearQuarterLb = Math.abs(lbsDecimal * 4 - Math.round(lbsDecimal * 4)) < 0.06;
+  if (preferLb && nearQuarterLb) {
+    return `${Number((Math.round(lbsDecimal * 4) / 4).toFixed(2))} lb`;
+  }
+  const wholeLb = Math.floor(totalOz / 16 + 1e-6);
+  const remOz = Math.round((totalOz - wholeLb * 16) * 10) / 10;
+  if (remOz < 0.2) return `${wholeLb} lb`;
+  if (!preferLb) {
+    return `${wholeLb} lb ${formatImperialNumber(remOz)} oz (${formatImperialNumber(totalOz)} oz)`;
+  }
+  return `${wholeLb} lb ${formatImperialNumber(remOz)} oz`;
+}
+
+const CANONICAL_INGREDIENT_RULES = [
+  // Dairy & Eggs (Hard Cheese & Butter)
+  {
+    key: 'butter',
+    test: (s) => /\bbutter\b/.test(s) && !/peanut|almond|butternut|butterfl/.test(s),
+    label: 'Salted butter',
+    dim: 'butter_tbsp'
+  },
+  {
+    key: 'cheddar_cheese',
+    test: (s) => /\bcheddar\b/.test(s),
+    label: 'Aged sharp cheddar cheese',
+    dim: 'weight_oz'
+  },
+  {
+    key: 'parmesan_pecorino',
+    test: (s) => /\b(parmesan|pecorino)\b/.test(s),
+    label: 'Parmesan / Pecorino Romano cheese',
+    dim: 'weight_oz'
+  },
+  {
+    key: 'eggs',
+    test: (s) => /\beggs?\b/.test(s) && !/egg\s*roll|eggplant|noodle/.test(s),
+    label: 'Large eggs',
+    dim: 'eggs'
+  },
+
+  // Meat & Seafood
+  {
+    key: 'whole_chicken',
+    test: (s) => /\bwhole\s+chicken\b/.test(s),
+    label: 'Whole roasting chicken',
+    dim: 'weight_lb'
+  },
+  {
+    key: 'chicken_tenders',
+    test: (s) => /\bchicken\b.*\btenders?\b|\btenders?\b.*\bchicken\b/.test(s),
+    label: 'Chicken breast tenders',
+    dim: 'weight_lb'
+  },
+  {
+    key: 'chicken_breasts',
+    test: (s) => /\bchicken\b.*\b(breasts?|cutlets?)\b/.test(s),
+    label: 'Boneless, skinless chicken breasts',
+    dim: 'weight_lb'
+  },
+  {
+    key: 'chicken_thighs_bone_in',
+    test: (s) => /\bchicken\s+thighs?\b/.test(s) && /\bbone-in\b/.test(s),
+    label: 'Bone-in, skin-on chicken thighs',
+    dim: 'weight_lb'
+  },
+  {
+    key: 'chicken_thighs_boneless',
+    test: (s) => /\bchicken\s+thighs?\b/.test(s),
+    label: 'Boneless, skinless chicken thighs',
+    dim: 'weight_lb'
+  },
+  {
+    key: 'pork_tenderloin',
+    test: (s) => /\bpork\s+tenderloins?\b/.test(s),
+    label: 'Pork tenderloin',
+    dim: 'weight_lb'
+  },
+  {
+    key: 'pork_shoulder',
+    test: (s) => /\bpork\s+(shoulder|butt)\b/.test(s),
+    label: 'Boneless pork shoulder / butt',
+    dim: 'weight_lb'
+  },
+  {
+    key: 'pork_chops',
+    test: (s) => /\bpork\s+chops?\b/.test(s),
+    label: 'Center-cut pork chops',
+    dim: 'weight_lb'
+  },
+  {
+    key: 'ground_pork',
+    test: (s) => /\bground\s+pork\b/.test(s),
+    label: 'Ground pork',
+    dim: 'weight_lb'
+  },
+  {
+    key: 'pepperoni',
+    test: (s) => /\bpepperoni\b/.test(s),
+    label: 'Sliced pepperoni',
+    dim: 'weight_oz'
+  },
+  {
+    key: 'ground_beef',
+    test: (s) => /\bground\s+beef\b/.test(s),
+    label: 'Lean ground beef',
+    dim: 'weight_lb'
+  },
+  {
+    key: 'ground_turkey',
+    test: (s) => /\bground\s+turkey\b/.test(s),
+    label: 'Lean ground turkey',
+    dim: 'weight_lb'
+  },
+  {
+    key: 'flank_steak',
+    test: (s) => /\b(flank|skirt)\s+steak\b|\bflank\s+or\b/.test(s),
+    label: 'Flank steak',
+    dim: 'weight_lb'
+  },
+  {
+    key: 'sirloin_steak',
+    test: (s) => /\b(sirloin|ribeye|strip)\s+steak\b/.test(s),
+    label: 'Top sirloin steak',
+    dim: 'weight_lb'
+  },
+  {
+    key: 'shrimp',
+    test: (s) => /\bshrimp\b/.test(s),
+    label: 'Raw shrimp, peeled & deveined',
+    dim: 'weight_lb'
+  },
+
+  // Produce
+  {
+    key: 'broccoli',
+    test: (s) => /\bbroccoli\b/.test(s),
+    label: 'Broccoli',
+    dim: 'produce_oz',
+    fallbackUnit: ['heads?|crowns?', 16],
+    stapleNote: true
+  },
+  {
+    key: 'spinach',
+    test: (s) => /\bspinach\b/.test(s),
+    label: 'Fresh baby spinach',
+    dim: 'produce_oz',
+    fallbackUnit: ['bags?', 5],
+    stapleNote: true
+  },
+  {
+    key: 'carrots',
+    test: (s) => /\bcarrots?\b/.test(s),
+    label: 'Carrots',
+    dim: 'produce_oz',
+    fallbackUnit: ['medium|large', 3],
+    stapleNote: true
+  },
+  {
+    key: 'green_beans',
+    test: (s) => /\bgreen\s+beans?\b/.test(s),
+    label: 'Fresh green beans',
+    dim: 'produce_oz',
+    stapleNote: true
+  },
+  {
+    key: 'green_bell_peppers',
+    test: (s) => /\bgreen\s+bell\s+peppers?\b/.test(s),
+    label: 'Green bell peppers',
+    dim: 'count',
+    unitWord: ['medium pepper', 'medium peppers']
+  },
+  {
+    key: 'yukon_potatoes',
+    test: (s) => /\byukon\b.*\bpotatoes?\b/.test(s),
+    label: 'Yukon Gold potatoes',
+    dim: 'weight_lb'
+  },
+  {
+    key: 'russet_potatoes',
+    test: (s) => /\brusset\b.*\bpotatoes?\b/.test(s),
+    label: 'Russet potatoes',
+    dim: 'weight_lb'
+  },
+  {
+    key: 'scallions',
+    test: (s) => /\bscallions?\b/.test(s),
+    label: 'Scallions, green tops only',
+    dim: 'count',
+    countRegex: 'bunch(?:es)?',
+    unitWord: ['bunch', 'bunches']
+  },
+  {
+    key: 'lettuce',
+    test: (s) => /\b(romaine|iceberg|lettuce)\b/.test(s),
+    label: 'Romaine / iceberg lettuce',
+    dim: 'count',
+    countRegex: 'heads?',
+    unitWord: ['head', 'heads'],
+    stapleNote: true
+  },
+  {
+    key: 'cabbage_slaw',
+    test: (s) => /\b(cabbage|slaw)\b/.test(s),
+    label: 'Shredded green cabbage / slaw mix',
+    dim: 'weight_oz'
+  },
+  {
+    key: 'lemons',
+    test: (s) => /\blemons?\b/.test(s) && !/lemon\s+juice/.test(s),
+    label: 'Lemons',
+    dim: 'count',
+    unitWord: ['lemon', 'lemons']
+  },
+  {
+    key: 'limes',
+    test: (s) => /\blimes?\b/.test(s) && !/lime\s+juice/.test(s),
+    label: 'Limes',
+    dim: 'count',
+    unitWord: ['lime', 'limes']
+  },
+  {
+    key: 'oranges',
+    test: (s) => /\boranges?\b/.test(s),
+    label: 'Oranges',
+    dim: 'count',
+    unitWord: ['orange', 'oranges']
+  },
+  {
+    key: 'ginger_root',
+    test: (s) => /\bginger\s+root\b|\bfresh\s+ginger\b/.test(s),
+    label: 'Fresh ginger root',
+    dim: 'count',
+    countRegex: '(?:small\\s+)?knobs?',
+    unitWord: ['small knob', 'small knobs']
+  },
+  {
+    key: 'parsley',
+    test: (s) => /\bparsley\b/.test(s),
+    label: 'Fresh flat-leaf parsley',
+    dim: 'count',
+    countRegex: '(?:small\\s+)?bunch(?:es)?',
+    unitWord: ['small bunch', 'small bunches']
+  },
+  {
+    key: 'fresh_rosemary_thyme',
+    test: (s) => /\bfresh\s+rosemary\b/.test(s),
+    label: 'Fresh rosemary & thyme sprigs',
+    dim: 'count',
+    countRegex: '(?:small\\s+)?packs?',
+    unitWord: ['small pack', 'small packs']
+  },
+
+  // Pantry, Pasta & Grains
+  {
+    key: 'chicken_broth',
+    test: (s) => /\bchicken\s+(broth|stock)\b/.test(s),
+    label: 'Low-FODMAP chicken broth',
+    dim: 'broth_oz'
+  },
+  {
+    key: 'beef_broth',
+    test: (s) => /\bbeef\s+(broth|stock)\b/.test(s),
+    label: 'Low-FODMAP beef broth',
+    dim: 'broth_oz'
+  },
+  {
+    key: 'jasmine_rice',
+    test: (s) => /\b(jasmine|white)\s+rice\b|\bjasmine\s+or\b/.test(s) && !/vinegar|noodle/.test(s),
+    label: 'Jasmine white rice',
+    dim: 'vol_cups',
+    suffix: 'dry'
+  },
+  {
+    key: 'corn_tortillas',
+    test: (s) => /\bcorn\s+tortillas?\b/.test(s) && !/chips/.test(s),
+    label: 'Corn tortillas, 6-inch',
+    dim: 'tortillas'
+  },
+  {
+    key: 'tortilla_chips',
+    test: (s) => /\btortilla\s+chips\b/.test(s),
+    label: 'Corn tortilla chips',
+    dim: 'count',
+    countRegex: 'bags?',
+    unitWord: ['bag', 'bags']
+  },
+  {
+    key: 'elbow_macaroni',
+    test: (s) => /\b(elbow|macaroni)\b/.test(s),
+    label: 'Elbow macaroni pasta',
+    dim: 'weight_oz'
+  },
+  {
+    key: 'penne_pasta',
+    test: (s) => /\bpenne\b/.test(s),
+    label: 'Gluten-free or regular penne pasta',
+    dim: 'weight_oz'
+  },
+  {
+    key: 'long_pasta',
+    test: (s) => /\b(spaghetti|linguine|fettuccine)\b/.test(s),
+    label: 'Gluten-free or regular spaghetti / linguine',
+    dim: 'weight_oz'
+  },
+  {
+    key: 'ramen_noodles',
+    test: (s) => /\bramen\b/.test(s),
+    label: 'Ramen noodles (rice or GF)',
+    dim: 'weight_oz'
+  },
+  {
+    key: 'soup_pasta',
+    test: (s) => /\b(acini|ditalini|soup\s+pasta|orzo)\b/.test(s),
+    label: 'Small soup pasta (acini di pepe or ditalini)',
+    dim: 'vol_cups'
+  },
+  {
+    key: 'pizza_dough',
+    test: (s) => /\bpizza\s+dough\b/.test(s),
+    label: 'Refrigerated pizza dough',
+    dim: 'weight_lb'
+  },
+  {
+    key: 'panko',
+    test: (s) => /\bpanko|breadcrumbs?\b/.test(s),
+    label: 'Panko breadcrumbs (GF or regular)',
+    dim: 'vol_cups'
+  },
+  {
+    key: 'cornstarch',
+    test: (s) => /\bcornstarch\b/.test(s) && !/\bmasa\b/.test(s),
+    label: 'Cornstarch',
+    dim: 'vol_tbsp'
+  },
+  {
+    key: 'cornmeal',
+    test: (s) => /\bcornmeal\b/.test(s),
+    label: 'Yellow cornmeal',
+    dim: 'vol_tbsp'
+  },
+  {
+    key: 'dijon_mustard',
+    test: (s) => /\b(dijon|mustard)\b/.test(s),
+    label: 'Dijon mustard',
+    dim: 'vol_tbsp'
+  },
+  {
+    key: 'soy_sauce',
+    test: (s) => /\b(soy\s+sauce|tamari)\b/.test(s),
+    label: 'Low-sodium soy sauce or GF tamari',
+    dim: 'vol_tbsp'
+  },
+  {
+    key: 'maple_syrup',
+    test: (s) => /\bmaple\s+syrup\b/.test(s),
+    label: 'Pure maple syrup',
+    dim: 'vol_tbsp'
+  },
+  {
+    key: 'brown_sugar',
+    test: (s) => /\bbrown\s+sugar\b/.test(s),
+    label: 'Light brown sugar',
+    dim: 'vol_tbsp'
+  },
+  {
+    key: 'tomato_paste',
+    test: (s) => /\btomato\s+paste\b/.test(s),
+    label: 'Tomato paste',
+    dim: 'vol_tbsp'
+  },
+  {
+    key: 'rice_vinegar',
+    test: (s) => /\brice\s+vinegar\b/.test(s),
+    label: 'Unseasoned rice vinegar',
+    dim: 'vol_tbsp'
+  },
+  {
+    key: 'apple_cider_vinegar',
+    test: (s) => /\bapple\s+cider\s+vinegar\b/.test(s),
+    label: 'Apple cider vinegar',
+    dim: 'vol_tbsp'
+  },
+  {
+    key: 'sesame_seeds',
+    test: (s) => /\bsesame\s+seeds?\b/.test(s),
+    label: 'Toasted sesame seeds',
+    dim: 'vol_tbsp'
+  },
+  {
+    key: 'dried_herbs_blend',
+    test: (s) => /\bdried\s+rosemary\b.*\bgarlic\b/.test(s),
+    label: 'Dried herbs, garlic powder & onion powder (check spice rack)',
+    dim: 'none'
+  }
+];
+
+function matchCanonicalIngredient(itemName) {
+  const low = String(itemName || '').toLowerCase();
+  for (let i = 0; i < CANONICAL_INGREDIENT_RULES.length; i += 1) {
+    if (CANONICAL_INGREDIENT_RULES[i].test(low)) {
+      return CANONICAL_INGREDIENT_RULES[i];
+    }
+  }
+  // Generic fallback for any brand-new custom or Chef AI ingredient:
+  const baseLabel = String(itemName || '')
+    .replace(/\([^)]*\)/g, '')
+    .replace(/—.*$/, '')
+    .replace(/^\s*\d+(?:\.\d+)?\s+/, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const slug = baseLabel.toLowerCase().replace(/ies\b/, 'y').replace(/s\b/, '').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+  let dim = 'none';
+  if (/\b(lb|lbs|pound|oz|ounce)\b/i.test(itemName)) dim = /\b(lb|lbs|pound)\b/i.test(itemName) ? 'weight_lb' : 'weight_oz';
+  else if (/\bcups?\b/i.test(itemName)) dim = 'vol_cups';
+  else if (/\b(tbsp|tsp)\b/i.test(itemName)) dim = 'vol_tbsp';
+  return {
+    key: `generic_${slug || 'item'}`,
+    label: baseLabel || itemName,
+    dim
+  };
+}
+
+function parseQuantityForRule(itemName, rule) {
+  const clean = normalizeNumberText(itemName);
+  const parenMatch = clean.match(/\(([^)]+)\)/);
+  const scope = parenMatch ? parenMatch[1] : clean;
+
+  if (rule.dim === 'weight_lb' || rule.dim === 'weight_oz' || rule.dim === 'produce_oz') {
+    const lbs = extractUnitValue(clean, 'lbs?|pounds?');
+    if (lbs !== null) {
+      return { amount: lbs * 16, shortQty: `${formatImperialNumber(lbs)} lb` };
+    }
+    const oz = extractUnitValue(clean, 'oz|ounces?');
+    if (oz !== null) {
+      return { amount: oz, shortQty: `${formatImperialNumber(oz)} oz` };
+    }
+    if (rule.fallbackUnit) {
+      const fb = extractUnitValue(clean, rule.fallbackUnit[0]);
+      const cnt = fb !== null ? fb : 1;
+      return { amount: cnt * rule.fallbackUnit[1], shortQty: `${formatImperialNumber(cnt * rule.fallbackUnit[1])} oz` };
+    }
+    return { amount: 0, shortQty: '' };
+  }
+
+  if (rule.dim === 'butter_tbsp') {
+    const tbsp = extractUnitValue(clean, 'tbsp|tablespoons?');
+    if (tbsp !== null) return { amount: tbsp, shortQty: `${formatImperialNumber(tbsp)} tbsp` };
+    const sticks = extractUnitValue(clean, 'sticks?');
+    if (sticks !== null) return { amount: sticks * 8, shortQty: `${formatImperialNumber(sticks * 8)} tbsp` };
+    const tsp = extractUnitValue(clean, 'tsp|teaspoons?');
+    if (tsp !== null) return { amount: tsp / 3, shortQty: `${formatImperialNumber(tsp)} tsp` };
+    return { amount: 0, shortQty: '' };
+  }
+
+  if (rule.dim === 'broth_oz') {
+    const oz = extractUnitValue(clean, 'oz|ounces?');
+    if (oz !== null) return { amount: oz, shortQty: `${formatImperialNumber(oz)} oz` };
+    const cups = extractUnitValue(clean, 'cups?');
+    if (cups !== null) return { amount: cups * 8, shortQty: `${formatImperialNumber(cups * 8)} oz` };
+    const cartons = extractUnitValue(clean, 'cartons?|quarts?');
+    if (cartons !== null) return { amount: cartons * 32, shortQty: `${formatImperialNumber(cartons * 32)} oz` };
+    return { amount: 0, shortQty: '' };
+  }
+
+  if (rule.dim === 'eggs') {
+    const doz = extractUnitValue(clean, 'dozens?');
+    if (doz !== null) {
+      const c = Math.round(doz * 12);
+      return { amount: c, shortQty: `${c} eggs` };
+    }
+    const bare = scope.match(/(\d+(?:\.\d+)?)/);
+    if (bare) {
+      const c = Math.round(parseFloat(bare[1]));
+      return { amount: c, shortQty: `${c} egg${c === 1 ? '' : 's'}` };
+    }
+    return { amount: 0, shortQty: '' };
+  }
+
+  if (rule.dim === 'tortillas') {
+    const m1 = clean.match(/(\d+)\s*(?:-count|\+|\s+tortillas?)/i) || clean.match(/pack\s+of\s+(\d+)/i);
+    const c = m1 ? parseInt(m1[1], 10) : 12;
+    return { amount: c, shortQty: `${c} tortillas` };
+  }
+
+  if (rule.dim === 'vol_cups') {
+    const cups = extractUnitValue(clean, 'cups?');
+    if (cups !== null) return { amount: cups, shortQty: `${formatImperialNumber(cups)} cup${cups > 1 ? 's' : ''}` };
+    const tbsp = extractUnitValue(clean, 'tbsp|tablespoons?');
+    if (tbsp !== null) return { amount: tbsp / 16, shortQty: `${formatImperialNumber(tbsp)} tbsp` };
+    return { amount: 0, shortQty: '' };
+  }
+
+  if (rule.dim === 'vol_tbsp') {
+    const tbsp = extractUnitValue(clean, 'tbsp|tablespoons?');
+    if (tbsp !== null) return { amount: tbsp, shortQty: `${formatImperialNumber(tbsp)} tbsp` };
+    const cups = extractUnitValue(clean, 'cups?');
+    if (cups !== null) return { amount: cups * 16, shortQty: `${formatImperialNumber(cups)} cup` };
+    const tsp = extractUnitValue(clean, 'tsp|teaspoons?');
+    if (tsp !== null) return { amount: tsp / 3, shortQty: `${formatImperialNumber(tsp)} tsp` };
+    return { amount: 0, shortQty: '' };
+  }
+
+  if (rule.dim === 'count') {
+    let val = null;
+    if (rule.countRegex) {
+      val = extractUnitValue(clean, rule.countRegex);
+    }
+    if (val === null) {
+      const m = scope.match(/(\d+(?:\.\d+)?)/);
+      val = m ? parseFloat(m[1]) : 1;
+    }
+    const word = rule.unitWord ? (val <= 1.05 ? rule.unitWord[0] : rule.unitWord[1]) : '';
+    return { amount: val, shortQty: `${formatImperialNumber(val)}${word ? ' ' + word : ''}` };
+  }
+
+  return { amount: 0, shortQty: '' };
+}
+
+function formatCombinedGroupDisplay(rule, totalAmount, occurrences) {
+  if (occurrences.length === 1) {
+    return {
+      displayName: occurrences[0].name,
+      breakdown: ''
+    };
+  }
+
+  let qtySummary = '';
+  if (rule.dim === 'weight_lb') {
+    qtySummary = totalAmount > 0 ? `${formatWeightFromOz(totalAmount, true)} total` : `${occurrences.length} recipes`;
+  } else if (rule.dim === 'weight_oz') {
+    qtySummary = totalAmount > 0 ? `${formatWeightFromOz(totalAmount, false)} total` : `${occurrences.length} recipes`;
+  } else if (rule.dim === 'produce_oz') {
+    const wt = totalAmount > 0 ? `${formatWeightFromOz(totalAmount, true)} total` : `${occurrences.length} recipes`;
+    qtySummary = rule.stapleNote ? `${wt} (check staples)` : wt;
+  } else if (rule.dim === 'butter_tbsp') {
+    if (totalAmount > 0) {
+      const sticks = totalAmount / 8;
+      const stickNote = totalAmount >= 4 ? ` (${formatImperialNumber(sticks)} stick${sticks > 1.05 ? 's' : ''})` : '';
+      qtySummary = `${formatImperialNumber(totalAmount)} tbsp${stickNote} total`;
+    }
+  } else if (rule.dim === 'broth_oz') {
+    if (totalAmount > 0) {
+      const cups = totalAmount / 8;
+      const cartons = Math.ceil(totalAmount / 32 - 1e-6);
+      qtySummary = `${formatImperialNumber(totalAmount)} oz (${formatImperialNumber(cups)} cup${cups > 1.05 ? 's' : ''} · ${cartons} × 32-oz carton${cartons > 1 ? 's' : ''}) total`;
+    }
+  } else if (rule.dim === 'eggs') {
+    if (totalAmount > 0) {
+      const n = Math.round(totalAmount);
+      const dozNote = n === 6 ? ' (½ dozen)' : (n === 12 ? ' (1 dozen)' : (n > 12 ? ` (${Math.ceil(n / 12)} dozen cartons)` : ''));
+      qtySummary = `${n} eggs${dozNote} total`;
+    }
+  } else if (rule.dim === 'tortillas') {
+    if (totalAmount > 0) {
+      qtySummary = `${Math.round(totalAmount)} tortillas total`;
+    }
+  } else if (rule.dim === 'vol_cups') {
+    if (totalAmount > 0) {
+      const suf = rule.suffix ? ` ${rule.suffix}` : '';
+      qtySummary = `${formatImperialNumber(totalAmount)} cup${totalAmount > 1.05 ? 's' : ''}${suf} total`;
+    }
+  } else if (rule.dim === 'vol_tbsp') {
+    if (totalAmount > 0) {
+      if (totalAmount >= 8) {
+        qtySummary = `${formatImperialNumber(totalAmount)} tbsp (${formatImperialNumber(totalAmount / 16)} cup) total`;
+      } else {
+        qtySummary = `${formatImperialNumber(totalAmount)} tbsp total`;
+      }
+    }
+  } else if (rule.dim === 'count') {
+    if (totalAmount > 0) {
+      const word = rule.unitWord ? (Math.abs(totalAmount - 1) < 1e-3 ? rule.unitWord[0] : rule.unitWord[1]) : '';
+      const base = `${formatImperialNumber(totalAmount)}${word ? ' ' + word : ''} total`;
+      qtySummary = rule.stapleNote ? `${base} (check staples)` : base;
+    }
+  }
+
+  const displayName = qtySummary
+    ? `${rule.label} — ${qtySummary}`
+    : `${rule.label} (needed for ${occurrences.length} dinners)`;
+
+  const parts = occurrences.map((occ) => {
+    let note = occ.parsedQty.shortQty;
+    const lowName = occ.name.toLowerCase();
+    if (rule.key === 'cheddar_cheese') {
+      if (lowName.includes('white')) note = `${note ? note + ' ' : ''}white`.trim();
+      else if (lowName.includes('yellow')) note = `${note ? note + ' ' : ''}yellow`.trim();
+    }
+    return note ? `${occ.dayShort} (${note})` : occ.dayShort;
   });
 
-  // 2. Gather items from the 7 active dinners
+  return {
+    displayName,
+    breakdown: `Combined across ${occurrences.length} entries: ${parts.join(' · ')}`
+  };
+}
+
+function collectWeekRawGroceryOccurrences(weekId = state.week) {
+  const sunKey = normalizeWeekKey(weekId);
+  const slots = getActiveSlots(sunKey);
+  const customItems = (state.customItems[sunKey] || []).map((ci) => ({
+    id: ci.id,
+    subIds: [ci.id],
+    legacyIds: [ci.id],
+    aisle: 'Added by Us',
+    name: ci.name,
+    days: 'Added',
+    isCustom: true
+  }));
+
+  const mealOccurrences = [];
   let hasBackupNight = false;
+
   slots.forEach((mealId, dayIdx) => {
     const m = getRecipe(mealId);
-    if (m.id === 'v_eatout' || m.isNoCook) return;
-    const dShort = SHORT_DAYS[dayIdx];
+    if (!m || m.id === 'v_eatout' || m.isNoCook) return;
+    const dayShort = SHORT_DAYS[dayIdx];
+    const dayDateShort = formatDayWithDate(sunKey, dayIdx, true);
     if (m.emersonBackup) hasBackupNight = true;
 
+    const rawList = [];
     (m.groceries || []).forEach((g) => {
-      let itemName = g.name;
+      if (!g || !g.name || !String(g.name).trim()) return;
+      let itemName = String(g.name).trim();
       // Reverse portion scaling when a linked leftover night is set to No Cooked Meal / swapped out:
       if (m.id === 'w1_sun' && itemName.includes('Whole chicken') && !slots.includes('w1_tue')) {
-        itemName = 'Whole chicken (3.5–4 lb — scaled for Sunday only)';
+        itemName = 'Whole chicken (3.75 lb — scaled for Sunday only)';
       } else if (m.id === 'w1_wed' && itemName.includes('pork shoulder') && !slots.includes('w1_fri')) {
         itemName = 'Boneless pork shoulder / butt (2.5 lb — scaled for Wed tacos only)';
       } else if (m.id === 'w1_mon' && itemName.toLowerCase().includes('jasmine') && !slots.includes('w1_fri')) {
-        itemName = 'Jasmine or long-grain white rice (1 cup dry — single batch)';
+        itemName = 'Jasmine white rice (1 cup dry — single batch)';
       } else if (m.id === 'w2_sun' && itemName.includes('2 Pork tenderloins') && !slots.includes('w2_tue')) {
-        itemName = '1 Pork tenderloin (~1.25 lb — scaled for Sunday only)';
+        itemName = '1 Pork tenderloin (1.25 lb — scaled for Sunday only)';
       } else if (m.id === 'w2_mon' && itemName.toLowerCase().includes('jasmine') && !slots.includes('w2_tue')) {
-        itemName = 'Jasmine or long-grain white rice (1 cup dry — single batch)';
+        itemName = 'Jasmine white rice (1 cup dry — single batch)';
       } else if (m.id === 'w2_wed' && itemName.toLowerCase().includes('ground beef') && !slots.includes('w2_fri')) {
-        itemName = 'Ground beef for chili (1.25 lb — scaled for Wed only)';
+        itemName = 'Lean ground beef, 90/10 (1.25 lb — scaled for Wed only)';
       }
-      addRow(g.aisle, itemName, dShort);
+      rawList.push({ rawAisle: g.aisle, name: itemName, isAdjusted: false });
     });
 
-    // Forward dependency adjustment: if an anchor meal was turned off/swapped, auto-add standalone ingredients!
+    // Forward dependency adjustment when an anchor meal was turned off/swapped
     const missingDeps = getMealMissingDependencies(mealId, slots);
     missingDeps.forEach((dep) => {
-      addRow(dep.fallbackAisle, dep.fallbackName, `${dShort} (Adjusted)`);
+      rawList.push({ rawAisle: dep.fallbackAisle, name: dep.fallbackName, isAdjusted: true });
+    });
+
+    rawList.forEach((entry, idx) => {
+      const aisle = normalizeAisleName(entry.rawAisle, entry.name);
+      const slug = entry.name.toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 28);
+      const occId = `${sunKey}_d${dayIdx}_g${idx}_${slug}`;
+      const legacyId = `${sunKey}_${entry.name.toLowerCase().trim().replace(/[^a-z0-9]+/g, '_').slice(0, 36)}`;
+      const rule = matchCanonicalIngredient(entry.name);
+      const parsedQty = parseQuantityForRule(entry.name, rule);
+
+      mealOccurrences.push({
+        occId,
+        legacyId,
+        aisle,
+        name: entry.name,
+        isAdjusted: entry.isAdjusted,
+        dayIdx,
+        dayShort: entry.isAdjusted ? `${dayShort} (Adjusted)` : dayShort,
+        dayShortPlain: dayShort,
+        dayDateShort,
+        mealId: m.id,
+        mealTitle: m.title,
+        rule,
+        parsedQty
+      });
     });
   });
 
-  if (hasBackupNight) {
-    addRow('Emerson Backup Stash (Optional)', 'Chicken nuggets, hot dogs, or personal pizza stash', 'Backup Nights');
+  const backupId = `${sunKey}_emerson_backup_stash`;
+  const backupItem = hasBackupNight ? {
+    id: backupId,
+    subIds: [backupId],
+    legacyIds: [`${sunKey}_chicken_nuggets_hot_dogs_or_personal`],
+    aisle: 'Emerson Backup Stash (Optional)',
+    name: 'Chicken nuggets, hot dogs, or personal pizza stash',
+    days: 'Backup Nights',
+    isCustom: false
+  } : null;
+
+  return { sunKey, customItems, mealOccurrences, backupItem };
+}
+
+function isRowChecked(item) {
+  const subs = item.subIds || [item.id];
+  if (subs.length > 0 && subs.every((sid) => state.checked.has(sid))) return true;
+  if (item.legacyIds && item.legacyIds.length > 0 && item.legacyIds.every((lid) => state.checked.has(lid))) return true;
+  return false;
+}
+
+function countRowCheckedParts(item) {
+  const subs = item.subIds || [item.id];
+  let cnt = 0;
+  subs.forEach((sid) => {
+    if (state.checked.has(sid)) cnt += 1;
+  });
+  return { done: cnt, total: subs.length };
+}
+
+function setRowCheckedState(item, shouldCheck) {
+  const subs = item.subIds || [item.id];
+  subs.forEach((sid) => {
+    if (shouldCheck) state.checked.add(sid);
+    else state.checked.delete(sid);
+  });
+  (item.legacyIds || []).forEach((lid) => {
+    if (!shouldCheck) state.checked.delete(lid);
+  });
+}
+
+function buildCombinedAisles(weekId = state.week) {
+  const { sunKey, customItems, mealOccurrences, backupItem } = collectWeekRawGroceryOccurrences(weekId);
+  const byAisle = {};
+
+  if (customItems.length > 0) {
+    byAisle['Added by Us'] = customItems;
   }
 
-  const orderedKeys = [...aisleOrder, ...Object.keys(byAisle).filter((k) => !aisleOrder.includes(k))];
+  const groupedByAisle = {};
+  mealOccurrences.forEach((occ) => {
+    if (!groupedByAisle[occ.aisle]) groupedByAisle[occ.aisle] = new Map();
+    const map = groupedByAisle[occ.aisle];
+    const cKey = occ.rule.key;
+    if (!map.has(cKey)) {
+      map.set(cKey, {
+        rule: occ.rule,
+        totalAmount: 0,
+        occurrences: []
+      });
+    }
+    const grp = map.get(cKey);
+    grp.totalAmount += occ.parsedQty.amount || 0;
+    grp.occurrences.push(occ);
+  });
+
+  Object.entries(groupedByAisle).forEach(([aisle, map]) => {
+    byAisle[aisle] = Array.from(map.values()).map((grp) => {
+      const { displayName, breakdown } = formatCombinedGroupDisplay(grp.rule, grp.totalAmount, grp.occurrences);
+      const uniqueDays = [];
+      grp.occurrences.forEach((o) => {
+        if (!uniqueDays.includes(o.dayShort)) uniqueDays.push(o.dayShort);
+      });
+      return {
+        id: `${sunKey}_comb_${grp.rule.key}`,
+        subIds: grp.occurrences.map((o) => o.occId),
+        legacyIds: grp.occurrences.map((o) => o.legacyId),
+        name: displayName,
+        breakdown,
+        days: uniqueDays.join(' · '),
+        occurrenceCount: grp.occurrences.length,
+        isCustom: false
+      };
+    });
+  });
+
+  if (backupItem) {
+    byAisle['Emerson Backup Stash (Optional)'] = [backupItem];
+  }
+
+  const orderedKeys = [...AISLE_DISPLAY_ORDER, ...Object.keys(byAisle).filter((k) => !AISLE_DISPLAY_ORDER.includes(k))];
   const result = [];
   orderedKeys.forEach((aisleName) => {
-    if (byAisle[aisleName] && byAisle[aisleName].size > 0) {
+    if (byAisle[aisleName] && byAisle[aisleName].length > 0) {
       result.push({
         aisle: aisleName,
-        items: Array.from(byAisle[aisleName].values()).map((it) => ({
-          id: it.id,
-          name: it.name,
-          days: it.days.join(' · '),
-          isCustom: it.isCustom
-        }))
+        mode: 'combined',
+        items: byAisle[aisleName]
       });
     }
   });
   return result;
 }
 
-function renderGroceries() {
-  const wk = getAllWeeksMap()[state.week];
-  document.getElementById('grocery-kicker').textContent = `${wk.label} · Auto-Synced to Your 7 Active Dinners`;
+function buildByRecipeAisles(weekId = state.week) {
+  const { customItems, mealOccurrences, backupItem } = collectWeekRawGroceryOccurrences(weekId);
+  const result = [];
 
+  if (customItems.length > 0) {
+    result.push({
+      aisle: 'Added by Us',
+      mode: 'flat',
+      items: customItems
+    });
+  }
+
+  const aisleRecipeMap = {};
+  mealOccurrences.forEach((occ) => {
+    if (!aisleRecipeMap[occ.aisle]) aisleRecipeMap[occ.aisle] = new Map();
+    const rMap = aisleRecipeMap[occ.aisle];
+    const rKey = `d${occ.dayIdx}_${occ.mealId}`;
+    if (!rMap.has(rKey)) {
+      rMap.set(rKey, {
+        dayIdx: occ.dayIdx,
+        dayDateLabel: occ.dayDateShort.toUpperCase(),
+        mealId: occ.mealId,
+        mealTitle: occ.mealTitle,
+        items: []
+      });
+    }
+    rMap.get(rKey).items.push({
+      id: occ.occId,
+      subIds: [occ.occId],
+      legacyIds: [occ.legacyId],
+      name: occ.name,
+      days: occ.isAdjusted ? 'Adjusted' : '',
+      isCustom: false
+    });
+  });
+
+  AISLE_DISPLAY_ORDER.forEach((aisleName) => {
+    if (aisleName === 'Added by Us' || aisleName === 'Emerson Backup Stash (Optional)') return;
+    const rMap = aisleRecipeMap[aisleName];
+    if (rMap && rMap.size > 0) {
+      const recipeGroups = Array.from(rMap.values()).sort((a, b) => a.dayIdx - b.dayIdx);
+      const flatItems = [];
+      recipeGroups.forEach((rg) => rg.items.forEach((it) => flatItems.push(it)));
+      result.push({
+        aisle: aisleName,
+        mode: 'by_recipe',
+        recipeGroups,
+        items: flatItems
+      });
+    }
+  });
+
+  if (backupItem) {
+    result.push({
+      aisle: 'Emerson Backup Stash (Optional)',
+      mode: 'flat',
+      items: [backupItem]
+    });
+  }
+
+  return result;
+}
+
+// Backwards-compatible helper returning the active mode's aisle groups
+function computeDynamicAisles() {
+  return state.groceryDisplayMode === 'by_recipe'
+    ? buildByRecipeAisles(state.week)
+    : buildCombinedAisles(state.week);
+}
+
+function createGroceryCheckRow(item) {
+  const isChecked = isRowChecked(item);
+  const parts = countRowCheckedParts(item);
+  const isPartial = !isChecked && parts.done > 0 && parts.total > 1;
+
+  const row = document.createElement('label');
+  row.className = `check-row ${isChecked ? 'checked' : ''}`;
+
+  const cb = document.createElement('input');
+  cb.type = 'checkbox';
+  cb.checked = isChecked;
+  cb.onchange = () => {
+    setRowCheckedState(item, cb.checked);
+    scheduleCloudPush({ groceries: true });
+    renderGroceries();
+  };
+
+  const textSpan = document.createElement('span');
+  textSpan.className = 'check-text';
+  textSpan.style.flex = '1';
+  textSpan.innerHTML = `${escapeHtml(item.name)}${item.days ? `<span class="check-days">${escapeHtml(item.days)}</span>` : ''}${isPartial ? `<span class="partial-cart-pill">${parts.done}/${parts.total} in cart</span>` : ''}${item.breakdown ? `<span class="combined-breakdown">${escapeHtml(item.breakdown)}</span>` : ''}`;
+
+  row.appendChild(cb);
+  row.appendChild(textSpan);
+
+  if (item.isCustom) {
+    const delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.textContent = '×';
+    delBtn.title = 'Remove custom item';
+    delBtn.style.cssText = 'border:none; background:transparent; color:var(--ink-muted); font-size:1.05rem; cursor:pointer; padding:0 4px; line-height:1;';
+    delBtn.onclick = (ev) => {
+      ev.preventDefault();
+      ev.stopPropagation();
+      removeCustomItem(item.id);
+    };
+    row.appendChild(delBtn);
+  }
+
+  return row;
+}
+
+function renderGroceries() {
+  ensureValidActiveWeek();
+  const wk = getAllWeeksMap()[state.week] || buildWeekDefinition(state.week);
+  const isByRecipe = state.groceryDisplayMode === 'by_recipe';
+
+  document.getElementById('grocery-kicker').textContent = `${wk.fullContextLabel} · Auto-Synced to Your 7 Active Dinners`;
+
+  const combBtn = document.getElementById('gmode-combined-btn');
+  const recBtn = document.getElementById('gmode-recipe-btn');
+  const modeDesc = document.getElementById('grocery-mode-desc');
+  if (combBtn && recBtn) {
+    combBtn.classList.toggle('active', !isByRecipe);
+    combBtn.setAttribute('aria-selected', String(!isByRecipe));
+    recBtn.classList.toggle('active', isByRecipe);
+    recBtn.setAttribute('aria-selected', String(isByRecipe));
+  }
+
+  const combinedAisles = buildCombinedAisles(state.week);
+  const byRecipeAisles = buildByRecipeAisles(state.week);
+  let mergedSavings = 0;
+  combinedAisles.forEach((g) => g.items.forEach((it) => {
+    if ((it.occurrenceCount || 1) > 1) mergedSavings += 1;
+  }));
+
+  if (modeDesc) {
+    modeDesc.textContent = isByRecipe
+      ? 'Showing separate ingredients grouped by recipe inside each aisle category'
+      : (mergedSavings > 0
+        ? `Weekly ingredients combined & totaled (${mergedSavings} shared staples merged across recipes)`
+        : 'Weekly ingredients combined & totaled across all active dinners');
+  }
+
+  const aisles = isByRecipe ? byRecipeAisles : combinedAisles;
   const container = document.getElementById('aisle-grid');
   container.innerHTML = '';
 
-  const aisles = computeDynamicAisles();
   let total = 0;
   let checkedCount = 0;
 
@@ -3708,58 +5022,44 @@ function renderGroceries() {
     const card = document.createElement('div');
     card.className = 'aisle-card';
 
-    const groupChecked = group.items.filter((i) => state.checked.has(i.id)).length;
+    const groupChecked = group.items.filter((i) => isRowChecked(i)).length;
     total += group.items.length;
     checkedCount += groupChecked;
 
-    card.innerHTML = `
-      <h3 class="aisle-title">
-        <span>${escapeHtml(group.aisle)}</span>
-        <span class="aisle-count">${groupChecked}/${group.items.length}</span>
-      </h3>
-      <div class="check-list"></div>
-    `;
-
-    const listEl = card.querySelector('.check-list');
-    group.items.forEach((item) => {
-      const isChecked = state.checked.has(item.id);
-      const row = document.createElement('label');
-      row.className = `check-row ${isChecked ? 'checked' : ''}`;
-
-      const cb = document.createElement('input');
-      cb.type = 'checkbox';
-      cb.checked = isChecked;
-      cb.onchange = () => {
-        if (cb.checked) state.checked.add(item.id);
-        else state.checked.delete(item.id);
-        scheduleCloudPush({ groceries: true });
-        renderGroceries();
-      };
-
-      const textSpan = document.createElement('span');
-      textSpan.className = 'check-text';
-      textSpan.style.flex = '1';
-      textSpan.innerHTML = `${escapeHtml(item.name)}${item.days ? `<span class="check-days">${escapeHtml(item.days)}</span>` : ''}`;
-
-      row.appendChild(cb);
-      row.appendChild(textSpan);
-
-      if (item.isCustom) {
-        const delBtn = document.createElement('button');
-        delBtn.type = 'button';
-        delBtn.textContent = '×';
-        delBtn.title = 'Remove custom item';
-        delBtn.style.cssText = 'border:none; background:transparent; color:var(--ink-muted); font-size:1.05rem; cursor:pointer; padding:0 4px; line-height:1;';
-        delBtn.onclick = (ev) => {
-          ev.preventDefault();
-          ev.stopPropagation();
-          removeCustomItem(item.id);
-        };
-        row.appendChild(delBtn);
-      }
-
-      listEl.appendChild(row);
-    });
+    if (group.mode === 'by_recipe' && group.recipeGroups) {
+      card.innerHTML = `
+        <h3 class="aisle-title">
+          <span>${escapeHtml(group.aisle)}</span>
+          <span class="aisle-count">${groupChecked}/${group.items.length}</span>
+        </h3>
+        <div class="recipe-group-list"></div>
+      `;
+      const rgContainer = card.querySelector('.recipe-group-list');
+      group.recipeGroups.forEach((rg) => {
+        const block = document.createElement('div');
+        block.className = 'recipe-group-block';
+        block.innerHTML = `
+          <div class="recipe-group-header">
+            <span class="recipe-group-title">${escapeHtml(rg.mealTitle)}</span>
+            <span class="recipe-group-day">${escapeHtml(rg.dayDateLabel)}</span>
+          </div>
+          <div class="check-list"></div>
+        `;
+        const listEl = block.querySelector('.check-list');
+        rg.items.forEach((item) => listEl.appendChild(createGroceryCheckRow(item)));
+        rgContainer.appendChild(block);
+      });
+    } else {
+      card.innerHTML = `
+        <h3 class="aisle-title">
+          <span>${escapeHtml(group.aisle)}</span>
+          <span class="aisle-count">${groupChecked}/${group.items.length}</span>
+        </h3>
+        <div class="check-list"></div>
+      `;
+      const listEl = card.querySelector('.check-list');
+      group.items.forEach((item) => listEl.appendChild(createGroceryCheckRow(item)));
+    }
 
     container.appendChild(card);
   });
@@ -3799,7 +5099,7 @@ function removeCustomItem(itemId) {
 }
 
 function uncheckAll() {
-  computeDynamicAisles().forEach((g) => g.items.forEach((i) => state.checked.delete(i.id)));
+  buildCombinedAisles(state.week).forEach((g) => g.items.forEach((item) => setRowCheckedState(item, false)));
   scheduleCloudPush({ groceries: true });
   renderGroceries();
   showToast('Reset cart checkmarks');
@@ -3889,7 +5189,8 @@ function renderReviewsView() {
   });
 
   const activeSlots = getActiveSlots();
-  const wkLabel = (getAllWeeksMap()[state.week] || BASE_WEEKS.w2).label;
+  const wkObj = getAllWeeksMap()[state.week] || buildWeekDefinition(state.week);
+  const wkLabel = wkObj.label;
 
   sorted.forEach((m) => {
     const r = getReview(m.id);
@@ -3910,7 +5211,7 @@ function renderReviewsView() {
       </div>
       <div style="font-family:var(--font-serif); font-size:1.08rem; font-weight:500;">${escapeHtml(m.title)}</div>
       ${slotIdx !== -1 ? `
-        <div><span class="dietary-note" style="background:var(--terracotta-soft); color:var(--terracotta); font-weight:700;">On ${escapeHtml(wkLabel)}: ${DAYS_OF_WEEK[slotIdx]}</span></div>
+        <div><span class="dietary-note" style="background:var(--terracotta-soft); color:var(--terracotta); font-weight:700;">On ${escapeHtml(wkLabel)}: ${escapeHtml(formatDayWithDate(state.week, slotIdx, true))}</span></div>
       ` : ''}
       ${(r.verdict || r.emerson) ? `
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
@@ -3947,11 +5248,11 @@ function submitFeedback(e) {
   const text = input.value.trim();
   if (!text) return;
 
-  const wkLabel = getAllWeeksMap()[state.week].label;
+  const wkObj = getAllWeeksMap()[state.week] || buildWeekDefinition(state.week);
   const item = {
     ts: new Date().toISOString(),
     author: state.feedbackAuthor,
-    context: wkLabel,
+    context: `${wkObj.label} (${state.week})`,
     text,
     status: state.syncOnline ? 'Queued for Cloud Chef AI' : 'Saved Locally'
   };
@@ -4001,15 +5302,15 @@ function renderAIView() {
 }
 
 async function copyFullSnapshotForAI() {
-  const wk = getAllWeeksMap()[state.week];
+  const wk = getAllWeeksMap()[state.week] || buildWeekDefinition(state.week);
   const slots = getActiveSlots();
-  const lines = [`THE FAMILY TABLE — SNAPSHOT FOR CHEF AI (${wk.label})`, ''];
+  const lines = [`THE FAMILY TABLE — SNAPSHOT FOR CHEF AI (${wk.fullContextLabel})`, ''];
 
   lines.push('ACTIVE 7-DAY LINEUP (INCLUDING SWAPS):');
   slots.forEach((id, idx) => {
     const m = getRecipe(id);
     const wasSwapped = wk.defaultSlots && wk.defaultSlots[idx] !== id;
-    lines.push(`• ${SHORT_DAYS[idx]}: ${m.title}${wasSwapped ? ' [SWAPPED IN]' : ''}`);
+    lines.push(`• ${formatDayWithDate(state.week, idx, true)}: ${m.title}${wasSwapped ? ' [SWAPPED IN]' : ''}`);
   });
   lines.push('');
 
@@ -4143,10 +5444,9 @@ function doPost(e) {
 function openCreateRecipeModal(targetDayIdx = null, mode = null) {
   if (mode) state.createMode = mode;
   const activeMode = state.createMode || 'ai';
-  const wkLabel = getAllWeeksMap()[state.week].label;
   const dayOptions = [
     `<option value="vault" ${targetDayIdx === null ? 'selected' : ''}>Save to Swap Vault Only</option>`,
-    ...DAYS_OF_WEEK.map((d, idx) => `<option value="${idx}" ${targetDayIdx === idx ? 'selected' : ''}>Put on ${d} (${escapeHtml(wkLabel)})</option>`)
+    ...DAYS_OF_WEEK.map((_, idx) => `<option value="${idx}" ${targetDayIdx === idx ? 'selected' : ''}>Put on ${escapeHtml(formatDayWithDate(state.week, idx, false))}</option>`)
   ].join('');
 
   const photoChoices = [
@@ -4348,7 +5648,7 @@ function submitQuickManualRecipe(e) {
   scheduleCloudPush({ slotWeek: changedWeek, userMeals: true });
   renderAll();
   showToast(dayVal !== 'vault'
-    ? `Added "${title}" to ${DAYS_OF_WEEK[parseInt(dayVal, 10)]} & updated Groceries!`
+    ? `Added "${title}" to ${formatDayWithDate(state.week, parseInt(dayVal, 10), true)} & updated Groceries!`
     : `Saved "${title}" to your Swap Vault!`);
 }
 
@@ -4358,16 +5658,17 @@ function submitAIRecipeOnTheFly(e) {
   if (!promptText) return;
   const dayVal = document.getElementById('fly-ai-day').value;
   const paceVal = document.getElementById('fly-ai-pace').value;
-  const wkLabel = getAllWeeksMap()[state.week].label;
+  const wkObj = getAllWeeksMap()[state.week] || buildWeekDefinition(state.week);
+  const wkLabel = wkObj.label;
   const targetDesc = dayVal === 'vault'
     ? 'save into Swap Vault'
-    : `put on ${DAYS_OF_WEEK[parseInt(dayVal, 10)]} of ${wkLabel} (day index ${dayVal})`;
+    : `put on ${formatDayWithDate(state.week, parseInt(dayVal, 10), false)} of week ${state.week} (day index ${dayVal})`;
 
   const structuredText = `[NEW_RECIPE week=${state.week} day=${dayVal} pace=${paceVal}] Create a brand-new Low-FODMAP recipe on the fly (${paceVal}) and ${targetDesc}: ${promptText}`;
   const item = {
     ts: new Date().toISOString(),
     author: state.feedbackAuthor,
-    context: `${wkLabel} · New Recipe`,
+    context: `${wkLabel} (${state.week}) · New Recipe`,
     text: structuredText,
     status: 'Queued for Cloud Chef AI'
   };
@@ -4388,6 +5689,7 @@ function buildSyncUrl() {
   });
   const payload = {
     w: state.week,
+    gmode: state.groceryDisplayMode,
     s: state.slots,
     c: Array.from(state.checked),
     x: state.customItems,
@@ -4422,14 +5724,31 @@ async function shareWebsite() {
 }
 
 async function copyGroceryText() {
-  const wk = getAllWeeksMap()[state.week];
-  const lines = [`THE FAMILY TABLE — ${wk.label.toUpperCase()} GROCERIES`, ''];
+  const wk = getAllWeeksMap()[state.week] || buildWeekDefinition(state.week);
+  const modeTag = state.groceryDisplayMode === 'by_recipe' ? 'BY RECIPE IN CATEGORY' : 'COMBINED WEEKLY TOTALS';
+  const lines = [`THE FAMILY TABLE — GROCERIES (${wk.rangeLabel.toUpperCase()} · ${modeTag})`, ''];
   computeDynamicAisles().forEach((g) => {
-    const rem = g.items.filter((i) => !state.checked.has(i.id));
-    if (rem.length) {
-      lines.push(g.aisle.toUpperCase());
-      rem.forEach((i) => lines.push(`• ${i.name}${i.days ? ` (${i.days})` : ''}`));
-      lines.push('');
+    if (g.mode === 'by_recipe' && g.recipeGroups) {
+      const groupLines = [];
+      g.recipeGroups.forEach((rg) => {
+        const rem = rg.items.filter((i) => !isRowChecked(i));
+        if (rem.length) {
+          groupLines.push(`  [${rg.dayDateLabel} — ${rg.mealTitle}]`);
+          rem.forEach((i) => groupLines.push(`  • ${i.name}${i.days ? ` (${i.days})` : ''}`));
+        }
+      });
+      if (groupLines.length) {
+        lines.push(g.aisle.toUpperCase());
+        lines.push(...groupLines);
+        lines.push('');
+      }
+    } else {
+      const rem = g.items.filter((i) => !isRowChecked(i));
+      if (rem.length) {
+        lines.push(g.aisle.toUpperCase());
+        rem.forEach((i) => lines.push(`• ${i.name}${i.days ? ` (${i.days})` : ''}`));
+        lines.push('');
+      }
     }
   });
   await copyText(lines.join('\n').trim(), 'Grocery list copied!');

@@ -19,7 +19,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261217-v6" />
+  <link rel="stylesheet" href="styles.css?v=20261219-v7" />
 </head>
 <body>
 
@@ -50,10 +50,13 @@
       </div>
     </div>
 
-    <!-- Week Switcher Bar -->
+    <!-- Week Switcher Bar (1 Previous Week + 3 Active Calendar Sunday Weeks) -->
     <div class="week-bar">
       <div class="week-bar-inner">
-        <div id="week-tabs-container" class="week-tabs" role="tablist" aria-label="Select week"></div>
+        <div class="week-nav-group">
+          <div id="prev-week-slot"></div>
+          <div id="week-tabs-container" class="week-tabs" role="tablist" aria-label="Select week by Sunday date"></div>
+        </div>
         <span id="week-meta-label" class="week-meta-label">Tap ⇄ Swap on any night to change dinners</span>
       </div>
     </div>
@@ -68,7 +71,7 @@
           <img id="hero-img" src="images/w2_sun.jpg" alt="Featured Sunday dinner" />
         </div>
         <div class="hero-content">
-          <div id="hero-kicker" class="kicker">Week 2 · Sun–Sat</div>
+          <div id="hero-kicker" class="kicker">This Week · Sun–Sat</div>
           <h1 id="hero-title" class="hero-title">Herb-butter pork tenderloin, cozy mild chili &amp; sizzling fajitas.</h1>
           <p id="hero-desc" class="hero-desc"></p>
           <div class="dietary-strip">
@@ -90,7 +93,7 @@
 
       <div class="menu-controls">
         <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-          <h2 class="section-heading">This Week’s Lineup</h2>
+          <h2 id="lineup-section-heading" class="section-heading">This Week’s Lineup</h2>
           <button type="button" class="btn-secondary" style="padding:6px 13px; font-size:0.78rem;" onclick="openCreateRecipeModal(null)">+ New Recipe</button>
         </div>
         <div class="filter-bar" role="tablist" aria-label="Filter dinners">
@@ -120,6 +123,24 @@
           <button type="button" class="btn-secondary" onclick="uncheckAll()">Reset</button>
           <button type="button" class="btn-secondary" onclick="copyGroceryText()">Copy List</button>
           <button type="button" class="btn-primary" onclick="shareWebsite()">Share to Wife’s iPhone</button>
+        </div>
+      </div>
+
+      <!-- Shopping Display Split Toggle: Combined Ingredients vs Separate in Each Category by Recipe -->
+      <div class="grocery-mode-bar">
+        <div class="grocery-mode-copy">
+          <span class="grocery-mode-title">Shopping Display</span>
+          <span id="grocery-mode-desc" class="grocery-mode-desc">Weekly ingredients combined &amp; totaled across all active dinners</span>
+        </div>
+        <div class="grocery-mode-toggle" role="tablist" aria-label="Shopping display mode">
+          <button type="button" id="gmode-combined-btn" class="gmode-btn active" role="tab" aria-selected="true"
+            onclick="setGroceryDisplayMode('combined')">
+            ⊕ Combined Ingredients
+          </button>
+          <button type="button" id="gmode-recipe-btn" class="gmode-btn" role="tab" aria-selected="false"
+            onclick="setGroceryDisplayMode('by_recipe')">
+            ☷ By Recipe in Category
+          </button>
         </div>
       </div>
 
@@ -198,14 +219,14 @@
         </div>
 
         <div class="prompt-pills">
-          <button type="button" class="filter-chip" onclick="prefillPrompt('Build Week 3 around our 4–5 star Keepers and add 2 new sheet-pan or slow-cooker ideas: ')">+ Plan Week 3</button>
-          <button type="button" class="filter-chip" onclick="prefillPrompt('Schedule tweak for next week (busy nights): ')">+ Schedule Change</button>
+          <button type="button" class="filter-chip" onclick="prefillPrompt('Refresh this week around our 4–5 star Keepers and add 2 new sheet-pan or slow-cooker ideas: ')">+ Refresh Active Week</button>
+          <button type="button" class="filter-chip" onclick="prefillPrompt('Schedule tweak for this week (busy nights): ')">+ Schedule Change</button>
           <button type="button" class="filter-chip" onclick="prefillPrompt('Craving / new NYT Cooking dish to adapt Low-FODMAP: ')">+ Craving / New Dish</button>
           <button type="button" class="filter-chip" onclick="prefillPrompt('Emerson update: ')">+ Emerson Note</button>
         </div>
 
         <textarea id="ai-feedback-input" class="notes-textarea" style="min-height:92px;"
-          placeholder="e.g., 'Loved the pork tenderloin and mild chili! Next week Thursday is super busy, let’s do slow cooker on Thursday and skip shrimp.'"></textarea>
+          placeholder="e.g., 'Loved the pork tenderloin and mild chili! Thursday is super busy, let’s do slow cooker on Thursday and skip shrimp.'"></textarea>
 
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
           <span id="ai-sync-hint" style="font-size:0.78rem; color:var(--ink-muted);">Saves to your family feed &amp; AI Inbox.</span>
@@ -263,6 +284,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=20261217-v6"></script>
+  <script src="app.js?v=20261219-v7"></script>
 </body>
 </html>

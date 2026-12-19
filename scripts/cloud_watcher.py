@@ -18,6 +18,61 @@ SYNC_URL = os.environ.get(
 )
 STATE_FILE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "cloud_watcher_state.json")
 
+LEGACY_WEEK_MAP = {
+    "w1": "2026-12-13",
+    "w2": "2026-12-20",
+    "w3": "2026-12-27",
+}
+DEPRECATED_MEAL_IDS = {"custom_thick_crust_pizza"}
+
+
+def get_sunday_iso(dt: datetime.date = None) -> str:
+    if dt is None:
+        # Align with US household calendar day (UTC-8 baseline)
+        dt = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=8)).date()
+    days_since_sunday = (dt.weekday() + 1) % 7
+    sun = dt - datetime.timedelta(days=days_since_sunday)
+    return sun.isoformat()
+
+
+def get_calendar_window() -> dict:
+    curr_sun = datetime.date.fromisoformat(get_sunday_iso())
+    return {
+        "prevWeekSunday": (curr_sun - datetime.timedelta(days=7)).isoformat(),
+        "thisWeekSunday": curr_sun.isoformat(),
+        "nextWeekSunday": (curr_sun + datetime.timedelta(days=7)).isoformat(),
+        "thirdWeekSunday": (curr_sun + datetime.timedelta(days=14)).isoformat(),
+    }
+
+
+def normalize_week_key(raw_key: str) -> str:
+    if not raw_key:
+        return get_sunday_iso()
+    s = str(raw_key).strip()
+    if s in LEGACY_WEEK_MAP:
+        return LEGACY_WEEK_MAP[s]
+    try:
+        dt = datetime.date.fromisoformat(s[:10])
+        return get_sunday_iso(dt)
+    except Exception:
+        return get_sunday_iso()
+
+
+def migrate_week_dict(obj: dict) -> dict:
+    if not isinstance(obj, dict):
+        return {}
+    out = {}
+    for k, v in obj.items():
+        ks = str(k).strip()
+        if len(ks) == 10 and ks[4] == "-" and ks[7] == "-":
+            out[normalize_week_key(ks)] = v
+    for k, v in obj.items():
+        ks = str(k).strip()
+        if ks in LEGACY_WEEK_MAP and LEGACY_WEEK_MAP[ks] not in out:
+            out[LEGACY_WEEK_MAP[ks]] = v
+    return out
+
+
 SYSTEM_PROMPT = """You are Chef AI for "The Family Table", a custom family dinner app.
 Household: 2 Adults + Emerson (age 15, picky eater; prefers separate components; likes non-spicy chili/soups, pasta, pizza, tacos, Chinese food; 2-3 backup nights/wk OK).
 Max active prep: 45 minutes.
@@ -32,7 +87,8 @@ STRICT LOW-FODMAP & DIETARY RULES (NEVER VIOLATE):
 - House staples always on hand: broccoli, spinach, carrots, lettuce, green beans. Also great: green bell peppers, potatoes, rice, GF/regular pasta, corn tortillas.
 - Approved proteins ONLY: chicken (breasts, thighs, whole), ground turkey, pork, pepperoni, steak, ground beef, shrimp, eggs (NO salmon/fish).
 - Every recipe MUST be planned for **4 servings** (`"servings": 4`) using **100% US Imperial measurements ONLY** (`lb`, `oz`, `cups`, `tbsp`, `tsp`, `pinch`, `inches`, `°F` — NEVER include metric grams/ml/Celsius, not even in parentheses like `(220°C)`!).
-- Check each post's `context` (e.g., `"Week 2"` -> apply day changes to `"w2"`, `"Week 1"` -> apply day changes to `"w1"`) and `[NEW_RECIPE week=<wk> day=<0..6|vault> ...]` tags so updates always target the exact requested week and day!
+- CALENDAR WEEK KEYS: Weeks in `slots` and `updatedSlots` are keyed by **ISO Sunday dates** (`"YYYY-MM-DD"`, e.g., `"2026-12-13"`, `"2026-12-20"`, `"2026-12-27"`), corresponding to the Sunday of each week (`calendarWindow` shows `prevWeekSunday`, `thisWeekSunday`, `nextWeekSunday`, `thirdWeekSunday`). Check each post's `context` (e.g. `"Sun, Dec 20 (2026-12-20)"`) and `[NEW_RECIPE week=<YYYY-MM-DD> day=<0..6|vault> ...]` tags so updates always target the exact requested Sunday week key and day!
+- ATOMIC GROCERIES RULE: Every object in `"groceries"` MUST be **one single atomic ingredient** with its explicit US Imperial quantity in parentheses — e.g. `{"aisle": "Dairy & Eggs (Hard Cheese & Butter)", "name": "Salted butter (3 tbsp)"}` and `{"aisle": "Dairy & Eggs (Hard Cheese & Butter)", "name": "Parmesan cheese (2 oz / 1/2 cup grated)"}`. NEVER combine two different ingredients on a single grocery line with `&` or `+` (never write `"Parmesan & 1 egg"` or `"Cheddar & butter"`), so the app can sum shared ingredients across the week!
 - NEVER reuse an ID that already exists in `existingCustomMeals` when creating a new recipe—give every new recipe its own unique `"custom_<descriptive_slug>"` ID!
 
 BUILT-IN MEAL IDS (slots array is ALWAYS 7 meal IDs for [Sun, Mon, Tue, Wed, Thu, Fri, Sat]):
@@ -79,18 +135,18 @@ If creating a brand-new recipe not in the built-in list, it MUST be a complete, 
   "ingredients": ["1.5 lb ...", "2 tbsp salted butter", "1 tsp kosher salt", "...(8-12 complete US Imperial ingredients with Low-FODMAP swaps already baked in)"],
   "steps": ["Step 1 instructions in °F and US Imperial...", "Step 2...", "...(5-7 clear, straightforward cooking steps)"],
   "swaps": ["..."],
-  "groceries": [{"aisle": "Meat & Seafood | Produce | Dairy & Eggs (Hard Cheese & Butter) | Pantry, Pasta & Grains", "name": "..."}],
+  "groceries": [{"aisle": "Meat & Seafood | Produce | Dairy & Eggs (Hard Cheese & Butter) | Pantry, Pasta & Grains", "name": "Single ingredient name (US Imperial amount)"}],
   "emerson": "...", "emersonShort": "Emerson Favorite | Easy Backup OK", "emersonBackup": false
 }
-If creating a brand-new week (e.g. Week 3 -> key "w3"), add it under `newCustomWeeks`:
+If customizing a calendar week's hero metadata, add it under `newCustomWeeks` keyed by its ISO Sunday date `"YYYY-MM-DD"`:
 {
-  "w3": { "label": "Week 3", "heroTitle": "...", "heroDesc": "...", "defaultSlots": ["...", ...(7 IDs)] }
+  "2026-12-27": { "heroTitle": "...", "heroDesc": "...", "defaultSlots": ["...", ...(7 IDs)] }
 }
 
 Respond ONLY with valid JSON matching this structure:
 {
-  "activeWeek": "w1 or w2 or w3...",
-  "updatedSlots": { "w1": [7 IDs], "w2": [7 IDs] },
+  "activeWeek": "YYYY-MM-DD",
+  "updatedSlots": { "YYYY-MM-DD": [7 IDs] },
   "newCustomMeals": {},
   "newCustomWeeks": {},
   "chefBanner": "Concise 1-sentence confirmation of the updates made for the family.",
@@ -179,8 +235,9 @@ def smart_rule_engine(payload_obj: dict) -> dict:
     """Zero-key deterministic natural-language Chef Engine fallback."""
     import re
     cur = payload_obj.get("currentState") or {}
-    wk = cur.get("week") or "w2"
-    slots_map = {k: list(v) for k, v in (cur.get("slots") or {}).items()}
+    cal_win = get_calendar_window()
+    wk = normalize_week_key(cur.get("week") or cal_win["thisWeekSunday"])
+    slots_map = {k: list(v) for k, v in migrate_week_dict(cur.get("slots") or {}).items()}
     if wk not in slots_map:
         slots_map[wk] = ["w2_sun", "w2_mon", "w2_tue", "w2_wed", "w2_thu", "w2_fri", "w2_sat"]
 
@@ -192,10 +249,21 @@ def smart_rule_engine(payload_obj: dict) -> dict:
     for post in payload_obj.get("newPostsToApply") or []:
         ts = post.get("ts", "")
         raw_text = post.get("text", "")
+        ctx = post.get("context", "")
         low = raw_text.lower()
 
-        # Check if asking to build Week 3
-        if "week 3" in low:
+        target_wk = wk
+        m_tag = re.search(r"week=([0-9]{4}-[0-9]{2}-[0-9]{2}|w[1-3])", raw_text)
+        m_ctx = re.search(r"([0-9]{4}-[0-9]{2}-[0-9]{2})", ctx)
+        if m_tag:
+            target_wk = normalize_week_key(m_tag.group(1))
+        elif m_ctx:
+            target_wk = normalize_week_key(m_ctx.group(1))
+        if target_wk not in slots_map:
+            slots_map[target_wk] = ["w2_sun", "w2_mon", "w2_tue", "w2_wed", "w2_thu", "w2_fri", "w2_sat"]
+
+        # Check if asking to refresh third/upcoming week
+        if "week 3" in low or "upcoming week" in low:
             keepers = [
                 mid for mid, r in reviews.items()
                 if (r.get("stars", 0) >= 4 or r.get("verdict") == "Keeper") and mid != "v_eatout"
@@ -206,17 +274,17 @@ def smart_rule_engine(payload_obj: dict) -> dict:
                 if m not in dedup:
                     dedup.append(m)
             w3_slots = dedup[:7]
-            new_weeks["w3"] = {
-                "label": "Week 3",
+            third_key = cal_win["thirdWeekSunday"]
+            new_weeks[third_key] = {
                 "heroTitle": "Family Keepers & fresh Vault favorites.",
                 "heroDesc": "Auto-built by Cloud Chef AI around your highest-rated Keepers and Low-FODMAP Vault picks.",
                 "defaultSlots": w3_slots,
             }
-            slots_map["w3"] = list(w3_slots)
-            wk = "w3"
-            msg = "✓ Auto-Built Week 3"
+            slots_map[third_key] = list(w3_slots)
+            wk = third_key
+            msg = f"✓ Auto-Built Week of {third_key}"
             note_statuses[ts] = msg
-            summaries.append("Built Week 3 from your Keepers & Vault favorites")
+            summaries.append(f"Built Week of {third_key} from your Keepers & Vault favorites")
             continue
 
         # Detect target days mentioned in the post
@@ -236,10 +304,10 @@ def smart_rule_engine(payload_obj: dict) -> dict:
         if matched_days and chosen_meal:
             day_names = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
             for d_idx in matched_days:
-                slots_map[wk][d_idx] = chosen_meal
+                slots_map[target_wk][d_idx] = chosen_meal
             d_str = ", ".join(day_names[d] for d in matched_days)
-            note_statuses[ts] = f"✓ Auto-Applied ({d_str} → {chosen_meal})"
-            summaries.append(f"Updated {d_str}")
+            note_statuses[ts] = f"✓ Auto-Applied ({target_wk} {d_str} → {chosen_meal})"
+            summaries.append(f"Updated {d_str} ({target_wk})")
         else:
             note_statuses[ts] = "✓ Logged for Chef AI"
             summaries.append("Logged family feedback note")
@@ -323,11 +391,15 @@ def main():
         and not str(item.get("status", "")).startswith("✓")
     ]
 
+    cal_win = get_calendar_window()
+
     if not pending:
         if os.environ.get("SMOKE_TEST_LLM") == "true":
+            sample_wk = cal_win["nextWeekSunday"]
             sample = call_low_tier_llm(json.dumps({
-                "currentState": {"week": "w2", "slots": {"w2": ["w2_sun","v_eatout","v_eatout","v_weddingsoup","w2_thu","w2_mon","w2_sat"]}},
-                "newPostsToApply": [{"ts": "test", "author": "Husband", "text": "Make a brand new quick 4-serving maple-soy glazed chicken breast & green bean skillet for Friday"}]
+                "calendarWindow": cal_win,
+                "currentState": {"week": sample_wk, "slots": {sample_wk: ["w2_sun","v_eatout","v_eatout","v_weddingsoup","w2_thu","w2_mon","w2_sat"]}},
+                "newPostsToApply": [{"ts": "test", "author": "Husband", "context": f"Sun ({sample_wk})", "text": f"[NEW_RECIPE week={sample_wk} day=5 pace=quick] Make a brand new quick 4-serving maple-soy glazed chicken breast & green bean skillet for Friday"}]
             }))
             print("SMOKE_TEST_SUCCESS:", json.dumps(sample))
             return 0
@@ -335,22 +407,39 @@ def main():
         return 0
 
     print(f"Found {len(pending)} new family post(s) to process!")
-    current_state = cloud_state or {
-        "week": "w2",
+    raw_state = cloud_state or {
+        "week": cal_win["thisWeekSunday"],
         "slots": {
-            "w1": ["w1_sun", "w1_mon", "w1_tue", "w1_wed", "w1_thu", "w1_fri", "w1_sat"],
-            "w2": ["w2_sun", "w2_mon", "w2_tue", "w2_wed", "w2_thu", "w2_fri", "w2_sat"],
+            "2026-12-13": ["w1_sun", "w1_mon", "w1_tue", "w1_wed", "w1_thu", "w1_fri", "w1_sat"],
+            "2026-12-20": ["w2_sun", "w2_mon", "w2_tue", "w2_wed", "w2_thu", "w2_fri", "w2_sat"],
         },
         "checked": [],
-        "customItems": {"w1": [], "w2": []},
+        "customItems": {},
+    }
+    current_state = {
+        **raw_state,
+        "week": normalize_week_key(raw_state.get("week")),
+        "slots": migrate_week_dict(raw_state.get("slots") or {}),
+        "customItems": migrate_week_dict(raw_state.get("customItems") or {}),
     }
     reviews = cloud.get("reviews") or {}
     existing_overrides = watcher_state.get("aiOverrides") or {"customMeals": {}, "customWeeks": {}, "chefBanner": ""}
 
+    existing_meals_clean = {
+        k: v
+        for k, v in {**(existing_overrides.get("customMeals") or {}), **(current_state.get("userMeals") or {})}.items()
+        if k not in DEPRECATED_MEAL_IDS and isinstance(v, dict)
+    }
+    existing_weeks_clean = {
+        **migrate_week_dict(existing_overrides.get("customWeeks") or {}),
+        **migrate_week_dict(current_state.get("customWeeks") or {}),
+    }
+
     prompt_data = json.dumps({
+        "calendarWindow": cal_win,
         "currentState": current_state,
-        "existingCustomMeals": {**(existing_overrides.get("customMeals") or {}), **(current_state.get("userMeals") or {})},
-        "existingCustomWeeks": {**(existing_overrides.get("customWeeks") or {}), **(current_state.get("customWeeks") or {})},
+        "existingCustomMeals": existing_meals_clean,
+        "existingCustomWeeks": existing_weeks_clean,
         "familyRatingsAndNotes": reviews,
         "newPostsToApply": pending,
     }, indent=2)
@@ -399,16 +488,15 @@ def main():
             return "Produce"
         return "Pantry, Pasta & Grains"
 
-    existing_meals_map = {**(existing_overrides.get("customMeals") or {}), **(current_state.get("userMeals") or {})}
     raw_updated_slots = result.get("updatedSlots") or {}
     sanitized_new_meals = {}
-    id_remap = {}
+    id_remap = {"custom_thick_crust_pizza": "custom_chicago_deep_dish_pizza"}
 
     for raw_id, meal in (result.get("newCustomMeals") or {}).items():
-        if not isinstance(meal, dict):
+        if not isinstance(meal, dict) or raw_id in DEPRECATED_MEAL_IDS:
             continue
         final_id = raw_id if str(raw_id).startswith("custom_") else f"custom_{raw_id}"
-        if final_id in existing_meals_map and existing_meals_map[final_id].get("title") != meal.get("title"):
+        if final_id in existing_meals_clean and existing_meals_clean[final_id].get("title") != meal.get("title"):
             suffix = datetime.datetime.now(datetime.timezone.utc).strftime("%H%M%S")
             final_id = f"{final_id}_{suffix}"
             id_remap[raw_id] = final_id
@@ -435,20 +523,24 @@ def main():
         meal["groceries"] = cleaned_groc
         sanitized_new_meals[final_id] = meal
 
-    # Merge updates safely (apply any ID remap if a duplicate ID was de-collided)
-    updated_slots = {**current_state.get("slots", {})}
+    # Merge updates safely under normalized ISO Sunday week keys
+    updated_slots = {
+        wk_k: [id_remap.get(x, x) for x in sl]
+        for wk_k, sl in current_state.get("slots", {}).items()
+        if isinstance(sl, list) and len(sl) == 7
+    }
     for wk_id, sl in raw_updated_slots.items():
         if isinstance(sl, list) and len(sl) == 7:
-            updated_slots[wk_id] = [id_remap.get(x, x) for x in sl]
+            norm_wk = normalize_week_key(wk_id)
+            updated_slots[norm_wk] = [id_remap.get(x, x) for x in sl]
 
     custom_meals = {
-        **existing_meals_map,
+        **existing_meals_clean,
         **sanitized_new_meals,
     }
     custom_weeks = {
-        **(existing_overrides.get("customWeeks") or {}),
-        **(current_state.get("customWeeks") or {}),
-        **(result.get("newCustomWeeks") or {}),
+        **existing_weeks_clean,
+        **migrate_week_dict(result.get("newCustomWeeks") or {}),
     }
     banner = clean_text(result.get("chefBanner") or current_state.get("chefBanner") or existing_overrides.get("chefBanner", ""))
 
@@ -459,14 +551,13 @@ def main():
         processed.add(ts)
         applied_notes[ts] = note_statuses.get(ts, "✓ Auto-Applied by Cloud Chef AI")
 
-    # Keep current week stable unless a brand-new week (e.g. w3) was just created
-    req_week = result.get("activeWeek")
-    new_week = req_week if (req_week and req_week in (result.get("newCustomWeeks") or {})) else current_state.get("week", "w2")
+    req_week = normalize_week_key(result.get("activeWeek")) if result.get("activeWeek") else None
+    new_week = req_week if (req_week and req_week in migrate_week_dict(result.get("newCustomWeeks") or {})) else current_state.get("week", cal_win["thisWeekSunday"])
     new_state = {
-        "week": new_week,
+        "week": normalize_week_key(new_week),
         "slots": updated_slots,
         "checked": current_state.get("checked", []),
-        "customItems": current_state.get("customItems", {"w1": [], "w2": []}),
+        "customItems": current_state.get("customItems", {}),
         "userMeals": custom_meals,
         "customWeeks": custom_weeks,
         "appliedNotes": applied_notes,

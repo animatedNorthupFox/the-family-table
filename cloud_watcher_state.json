@@ -74,7 +74,11 @@
         "groceries": [
           {
             "aisle": "Meat & Seafood",
-            "name": "Chicken breast (1.2 lb)"
+            "name": "Boneless, skinless chicken breasts (1.25 lb)"
+          },
+          {
+            "aisle": "Pantry, Pasta & Grains",
+            "name": "Elbow macaroni pasta (12 oz)"
           },
           {
             "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
@@ -82,27 +86,23 @@
           },
           {
             "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
-            "name": "Parmesan cheese (grated, 0.5 cup)"
+            "name": "Parmesan cheese (1.5 oz / 1/2 cup grated)"
           },
           {
             "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
-            "name": "Salted butter"
+            "name": "Salted butter (2 tbsp)"
           },
           {
             "aisle": "Pantry, Pasta & Grains",
-            "name": "Elbow macaroni pasta (12 oz)"
+            "name": "Low-FODMAP chicken broth (8 oz / 1 cup)"
           },
           {
             "aisle": "Pantry, Pasta & Grains",
-            "name": "Cornstarch"
+            "name": "Cornstarch (1 tbsp)"
           },
           {
             "aisle": "Pantry, Pasta & Grains",
-            "name": "Low-FODMAP chicken broth"
-          },
-          {
-            "aisle": "Pantry, Pasta & Grains",
-            "name": "Dijon mustard"
+            "name": "Dijon mustard (1 tsp)"
           }
         ],
         "emerson": "Emerson's absolute favorite comfort food combo, completely low-FODMAP and gentle on the stomach.",
@@ -166,23 +166,23 @@
           },
           {
             "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
-            "name": "Parmesan cheese (grated)"
+            "name": "Parmesan cheese (1.5 oz / 1/2 cup grated)"
           },
           {
             "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
-            "name": "Salted butter"
+            "name": "Salted butter (2 tbsp)"
           },
           {
             "aisle": "Pantry, Pasta & Grains",
-            "name": "Cornstarch"
+            "name": "Low-FODMAP chicken broth (6 oz / 3/4 cup)"
           },
           {
             "aisle": "Pantry, Pasta & Grains",
-            "name": "Low-FODMAP chicken broth"
+            "name": "Cornstarch (1 tbsp)"
           },
           {
             "aisle": "Pantry, Pasta & Grains",
-            "name": "Dijon mustard"
+            "name": "Dijon mustard (1 tsp)"
           }
         ],
         "emerson": "A massive picky-eater favorite tailored safely for Emerson without any dairy cream or garlic cloves.",
@@ -248,7 +248,7 @@
           },
           {
             "aisle": "Pantry, Pasta & Grains",
-            "name": "Tomato paste (small can/tube)"
+            "name": "Tomato paste (2 tbsp \u2014 small tube)"
           },
           {
             "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
@@ -260,11 +260,11 @@
           },
           {
             "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
-            "name": "Parmesan cheese (grated)"
+            "name": "Parmesan cheese (1.5 oz / 1/2 cup grated)"
           },
           {
             "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
-            "name": "Salted butter"
+            "name": "Salted butter (2 tbsp)"
           },
           {
             "aisle": "Meat & Seafood",
@@ -335,11 +335,11 @@
           },
           {
             "aisle": "Pantry, Pasta & Grains",
-            "name": "Yellow cornmeal"
+            "name": "Yellow cornmeal (2 tbsp)"
           },
           {
             "aisle": "Pantry, Pasta & Grains",
-            "name": "Tomato paste (small can/tube)"
+            "name": "Tomato paste (2 tbsp \u2014 small tube)"
           },
           {
             "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
@@ -351,11 +351,11 @@
           },
           {
             "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
-            "name": "Parmesan or Pecorino Romano cheese"
+            "name": "Parmesan / Pecorino Romano cheese (1.5 oz / 1/2 cup grated)"
           },
           {
             "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
-            "name": "Salted butter"
+            "name": "Salted butter (3 tbsp)"
           },
           {
             "aisle": "Meat & Seafood",
@@ -420,35 +420,35 @@
         "groceries": [
           {
             "aisle": "Meat & Seafood",
-            "name": "Chicken breast (1.25 lb)"
+            "name": "Boneless, skinless chicken breasts (1.25 lb)"
           },
           {
             "aisle": "Pantry, Pasta & Grains",
-            "name": "Ramen noodles (rice or gluten-free, 4 packs)"
+            "name": "Ramen noodles, rice or GF (4 packs, 12 oz total)"
           },
           {
             "aisle": "Produce",
-            "name": "Fresh ginger"
+            "name": "Fresh ginger root (1 small knob)"
           },
           {
             "aisle": "Produce",
-            "name": "Scallions (green tops only)"
+            "name": "Scallions, green tops only (1 bunch)"
           },
           {
             "aisle": "Produce",
-            "name": "Baby spinach"
+            "name": "Fresh baby spinach (2 oz / 2 cups \u2014 check staples)"
           },
           {
             "aisle": "Pantry, Pasta & Grains",
-            "name": "Low-FODMAP chicken broth"
+            "name": "Low-FODMAP chicken broth (32 oz / 4 cups)"
           },
           {
             "aisle": "Pantry, Pasta & Grains",
-            "name": "Gluten-free soy sauce or tamari"
+            "name": "Low-sodium soy sauce or GF tamari (3 tbsp)"
           },
           {
             "aisle": "Dairy & Eggs (Hard Cheese & Butter)",
-            "name": "Eggs (4)"
+            "name": "Large eggs (4)"
           }
         ],
         "emerson": "Warm, comforting noodle soup made completely non-spicy and tailored to Emerson's love for simple ramen components.",
